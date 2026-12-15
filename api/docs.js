@@ -32,15 +32,15 @@ async function canRead(s, path, data) {
 async function checkWrite(s, path, next) {
   if (s.role === 'hq') return;
   const coll = path.split('/')[0];
-  if (coll === 'checks') throw httpError(403, 'Only HQ can confirm payments.');
-  if (coll === 'config') throw httpError(403, 'Only HQ can change the menu.');
+  if (coll === 'checks') throw httpError(403, 'Only HQ can confirm payments. 只有总部可以确认付款。');
+  if (coll === 'config') throw httpError(403, 'Only HQ can change the menu. 只有总部可以更改菜单。');
   if (coll === 'orders') {
     const prev = await getDoc(path);
-    if (prev && prev.outlet !== s.outlet) throw httpError(403, 'This order belongs to another outlet.');
-    if (next && next.outlet !== s.outlet) throw httpError(403, `You can only save orders collected at ${s.outlet}.`);
+    if (prev && prev.outlet !== s.outlet) throw httpError(403, 'This order belongs to another outlet. 此订单属于其他门市。');
+    if (next && next.outlet !== s.outlet) throw httpError(403, `You can only save orders collected at ${s.outlet}. 您只能保存本门市的订单。`);
     return;
   }
-  throw httpError(403, 'Not allowed.');
+  throw httpError(403, 'Not allowed. 不允许。');
 }
 
 export default async function handler(req, res) {
@@ -82,7 +82,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'DELETE') {
-      if (s.role !== 'hq' && path.startsWith('orders/')) throw httpError(403, 'Only HQ can delete orders. Set the status to Cancelled instead.');
+      if (s.role !== 'hq' && path.startsWith('orders/')) throw httpError(403, 'Only HQ can delete orders. Set the status to Cancelled instead. 只有总部可以删除订单，请把状态改为「已取消」。');
       await checkWrite(s, path, null);
       await delDoc(path);
       return send(res, 200, { ok: true });

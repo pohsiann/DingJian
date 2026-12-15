@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     requireSession(req);
     const type = String(req.headers['x-file-type'] || '').toLowerCase();
     const ext = TYPES[type];
-    if (!ext) throw httpError(415, 'Please upload a photo (JPG, PNG, WebP, HEIC) or a PDF.');
+    if (!ext) throw httpError(415, 'Please upload a photo (JPG, PNG, WebP, HEIC) or a PDF. 请上传图片或PDF。');
     const buf = await readRaw(req);
     if (!buf.length) throw httpError(400, 'Empty file');
     const name = `payments/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
@@ -29,7 +29,7 @@ export default async function handler(req, res) {
     }
 
     if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      throw httpError(500, 'File storage not connected. In Vercel, open Storage and add a Blob store to this project.');
+      throw httpError(500, 'File storage not connected. In Vercel, open Storage and add a Blob store to this project. 未连接文件存储。');
     }
     const { put } = await import('@vercel/blob');
     const blob = await put(name, buf, { access: 'public', contentType: type, addRandomSuffix: true });

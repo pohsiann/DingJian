@@ -279,7 +279,8 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 
 <script>
 {
-const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上'};
+const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上','Dang Gui duck':'当归鸭','Roasted chicken':'烧鸡','Roast pork':'烧肉','Char siew':'叉烧','Suckling pig':'乳猪','pcs':'只','kg':'公斤','pigs':'只','9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
+const WK='日一二三四五六';
 const T=v=>ZH[v]?v+' '+ZH[v]:v;
 const opt=(v,sel)=>'<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(T(v))+'</option>';
 const $=s=>document.querySelector(s);
@@ -328,7 +329,7 @@ const ckTime=c=>new Date(c.at).toLocaleString('en-SG',{day:'numeric',month:'shor
 function badge(o,p){const c=checkOf(o,p);
   if(!c)return '<span class="chip Deposit">To check 待核对</span>';
   return c.state==='ok'?'<span class="chip Paid">✓ Received 已收到</span>':'<span class="chip Unpaid">Not received 未收到</span>'}
-function ckLine(o,p){const c=checkOf(o,p);return c?'<span class="mut">'+(c.state==='ok'?'Confirmed':'Marked not received')+' by '+esc(nm(c.by))+', '+esc(ckTime(c))+'</span>':''}
+function ckLine(o,p){const c=checkOf(o,p);return c?'<span class="mut">'+(c.state==='ok'?'Confirmed 已确认':'Marked not received 标记未收到')+' by 由 '+esc(nm(c.by))+', '+esc(ckTime(c))+'</span>':''}
 function ckBtns(o,p){if(!isHQ||!savedPay(o,p))return '';const c=checkOf(o,p),k=esc(o.id)+'|'+esc(p.id);
   return '<span class="ckw">'+(c?'<button type="button" class="ghost ckb" data-ck="'+k+'" data-st="">Undo 撤销</button>':'<button type="button" class="primary ckb" data-ck="'+k+'" data-st="ok">Confirm received 确认收到</button><button type="button" class="ghost danger ckb" data-ck="'+k+'" data-st="missing">Not received 未收到</button>')+'</span>'}
 async function setCheck(oid,pid,state){
@@ -338,7 +339,7 @@ async function setCheck(oid,pid,state){
   render();rerenderOpen();
   if(local){lsSet('cny-checks-v1',checks);return}
   try{if(state)await db.doc('checks/'+k).set(checks[k]);else await db.doc('checks/'+k).delete()}
-  catch(e){if(prev)checks[k]=prev;else delete checks[k];render();rerenderOpen();toast("Not saved — only HQ can confirm payments")}
+  catch(e){if(prev)checks[k]=prev;else delete checks[k];render();rerenderOpen();toast("Not saved — only HQ can confirm payments 只有总部可以确认付款")}
 }
 function rerenderOpen(){if(draft&&!$('#modal').hidden)renderPays();if(payOrder&&!$('#payModal').hidden)renderQ()}
 async function resolveNames(){if(!userNs)return;const ids=[...new Set(Object.values(checks).map(c=>c.by).filter(Boolean))].filter(i=>!names[i]);if(!ids.length)return;
@@ -359,7 +360,7 @@ async function uploadProof(file){
   const r=await assets.upload(blob);return {id:r.id,url:r.url,type:r.contentType||blob.type||file.type,at:Date.now(),by:me};
 }
 async function takeFile(input,done){const f=input.files&&input.files[0];input.value='';if(!f)return;
-  toast('Uploading screenshot…');try{const pr=await uploadProof(f);done(pr);toast('Screenshot attached')}catch(e){toast((e&&e.message)||"Couldn't upload — try again")}}
+  toast('Uploading screenshot… 正在上传截图…');try{const pr=await uploadProof(f);done(pr);toast('Screenshot attached 截图已上传')}catch(e){toast((e&&e.message)||"Couldn't upload — try again 上传失败，请重试")}}
 $('#pFile').addEventListener('change',e=>takeFile(e.target,pr=>{pPend.push(pr);$('#pPend').innerHTML=thumbs(pPend)}));
 $('#qFile').addEventListener('change',e=>takeFile(e.target,pr=>{qPend.push(pr);$('#qPend').innerHTML=thumbs(qPend)}));
 document.addEventListener('change',e=>{const inp=e.target.closest('input[data-att]');if(!inp)return;const[oid,pid]=inp.dataset.att.split('|');
@@ -373,7 +374,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t){e
 $('#lbX').onclick=()=>{$('#lb').hidden=true};$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden){$('#lb').hidden=true;e.stopImmediatePropagation()}},true);
 const sumPays=ps=>ps.reduce((a,p)=>a+(+p.amount||0),0);
-const fmtDay=s=>{if(!s)return 'Date not recorded 未记录日期';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'})};
+const fmtDay=s=>{if(!s)return 'Date not recorded 未记录日期';const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'})+' (周'+WK[dt.getDay()]+')'};
 const payWhen=p=>fmtDay(p.date)+(p.at&&p.date===dstr(new Date(p.at))?', '+new Date(p.at).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'');
 const DEFAULT_DATE='2027-02-05';
 let menu=clone(DEFAULT_MENU),orders=[],db=null,local=false,loaded=false,view='orders',draft=null,lines=[],menuDraft=null,pendingRender=false,lastDate=DEFAULT_DATE,lastOutlet='';
@@ -388,7 +389,7 @@ const EXTRAS=[['head','Need head 要头'],['limbs','Need hand & leg 要手脚']]
 const isBird=i=>/duck|chicken/i.test((i.group||'')+' '+(i.name||''));
 const itemsText=o=>(o.items||[]).filter(i=>i.qty>0).map(i=>i.qty+'× '+label(i)).join(', ');
 const isActive=o=>o.status!=='Cancelled';
-const fmtDate=s=>{if(!s)return 'No date';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const fmtDate=s=>{if(!s)return 'No date 无日期';const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' (周'+WK[dt.getDay()]+')'};
 const slotIdx=s=>{const i=SLOTS.indexOf(s);return i<0?99:i};
 const cmp=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||slotIdx(a.slot)-slotIdx(b.slot)||(a.no||0)-(b.no||0);
 const ono=o=>{const c=codeOf(o.outlet);return (c?c+'-':'#')+String(o.no||0).padStart(3,'0')};
@@ -410,12 +411,12 @@ async function saveOrder(o){
 async function delOrder(id){
   orders=orders.filter(x=>x.id!==id);render();
   if(local){lsSet('cny-orders-v1',orders);return}
-  try{await db.doc('orders/'+id).delete()}catch(e){toast("Couldn't delete — try again")}
+  try{await db.doc('orders/'+id).delete()}catch(e){toast("Couldn't delete — try again 删除失败，请重试")}
 }
 async function saveMenu(m){
   menu=clone(m);render();
-  if(local){lsSet('cny-menu-v1',menu);toast('Menu saved');return}
-  try{await db.doc('config/menu').set({items:menu});toast('Menu saved')}catch(e){toast("Couldn't save the menu — try again")}
+  if(local){lsSet('cny-menu-v1',menu);toast('Menu saved 菜单已保存');return}
+  try{await db.doc('config/menu').set({items:menu});toast('Menu saved 菜单已保存')}catch(e){toast("Couldn't save the menu — try again 菜单保存失败")}
 }
 
 /* ---------- figures ---------- */
@@ -452,7 +453,7 @@ function renderOrders(){
   tb.innerHTML=list.map(o=>{const p=payOf(o),due=total(o)-paidOf(o);return '<tr class="st-'+esc(o.status)+'" data-id="'+esc(o.id)+'">'
     +'<td><span class="no">'+ono(o)+'</span></td>'
     +'<td><b>'+esc(o.name)+'</b>'+(o.phone?'<br><span class="mut">'+esc(o.phone)+'</span>':'')+(orderedOf(o)?'<br><span class="mut">Ordered 下单 '+esc(fmtDay(orderedOf(o)))+'</span>':'')+(o.via||o.takenBy?'<br><span class="mut">'+esc([T(o.via||''),o.takenBy].filter(Boolean).join(' · '))+'</span>':'')+'</td>'
-    +'<td>'+esc(fmtDate(o.date))+'<br><span class="mut">'+esc(o.slot||'')+(o.outlet?' · '+esc(o.outlet):'')+'</span></td>'
+    +'<td>'+esc(fmtDate(o.date))+'<br><span class="mut">'+esc(T(o.slot||''))+(o.outlet?' · '+esc(o.outlet):'')+'</span></td>'
     +'<td><div class="ilist">'+(o.items||[]).filter(i=>i.qty>0).map(i=>'<b>'+i.qty+'×</b><span>'+esc(label(i))+'</span>').join('')+'</div>'+(o.notes?'<br><span class="mut">'+esc(o.notes)+'</span>':'')+'</td>'
     +'<td class="num"><b>'+money(total(o))+'</b></td>'
     +'<td><span class="chip '+p+'">'+T(p)+'</span>'+(due>0.001&&isActive(o)?'<br><span class="mut">'+money(due)+' due</span>':'')+(()=>{const ps=paysOf(o);if(!ps.length)return '';const l=ps[ps.length-1];const tc=ps.filter(p=>!checkOf(o,p)).length,nr=ps.filter(p=>{const c=checkOf(o,p);return c&&c.state==='missing'}).length;return '<br><span class="mut">Last paid 最近付款 '+esc(l.date?fmtDay(l.date):'—')+' · '+esc(T(l.method))+'</span>'+(nr?'<br><span class="chip Unpaid">'+nr+' not received 未收到</span>':tc?'<br><span class="chip Deposit">'+tc+' to check 待核对</span>':'<br><span class="chip Paid">✓ Confirmed 已确认</span>')})()+'</td>'
@@ -464,11 +465,11 @@ function renderOrders(){
   else if(!list.length){em.hidden=false;em.textContent='No orders match these filters. 没有符合的订单。'}
   else em.hidden=true;
   const ns=orders.filter(o=>o.sample).length;$('#sampleNote').hidden=!ns;
-  $('#sampleTxt').textContent=ns+' sample order'+(ns===1?' is':'s are')+' here to show how it works. Remove them before taking real orders.';
+  $('#sampleTxt').textContent=ns+' sample order'+(ns===1?' is':'s are')+' here to show how it works. Remove them before taking real orders. 这些是示例订单，正式接单前请删除。';
 }
 $('#tbody').addEventListener('change',e=>{
   const s=e.target.closest('select.st');if(!s)return;const id=s.closest('tr').dataset.id,o=orders.find(x=>x.id===id);if(!o||o.status===s.value)return;
-  const n=clone(o);n.status=s.value;n.updated=Date.now();s.blur();saveOrder(n);toast(ono(n)+' marked '+n.status);
+  const n=clone(o);n.status=s.value;n.updated=Date.now();s.blur();saveOrder(n);toast(ono(n)+' → '+T(n.status));
 });
 $('#tbody').addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;setTimeout(render,0)}});
 $('#tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const pb=e.target.closest('.pb');if(pb){openPay(tr.dataset.id);return}if(e.target.closest('select'))return;openOrder(tr.dataset.id)});
@@ -478,8 +479,8 @@ $('#empty').addEventListener('click',e=>{if(e.target.id==='emptyNew')openOrder()
 
 let clearArm=0;
 $('#clearSamples').addEventListener('click',e=>{
-  if(Date.now()-clearArm>3000){clearArm=Date.now();e.target.textContent='Tap again to remove';setTimeout(()=>e.target.textContent='Remove sample orders',3000);return}
-  clearArm=0;orders.filter(o=>o.sample).forEach(o=>delOrder(o.id));toast('Sample orders removed');
+  if(Date.now()-clearArm>3000){clearArm=Date.now();e.target.textContent='Tap again to remove 再按一次删除';setTimeout(()=>e.target.textContent='Remove sample orders 删除示例订单',3000);return}
+  clearArm=0;orders.filter(o=>o.sample).forEach(o=>delOrder(o.id));toast('Sample orders removed 示例订单已删除');
 });
 
 $('#copyCsv').addEventListener('click',async()=>{
@@ -488,11 +489,11 @@ $('#copyCsv').addEventListener('click',async()=>{
   const rows=filtered().map(o=>{const ids=menu.map(m=>m.id),other=(o.items||[]).filter(i=>!ids.includes(i.id));
     return [ono(o),orderedOf(o),o.via||'',o.takenBy||'',o.name,o.phone,o.outlet,o.date,o.slot,...menu.map(m=>{const i=(o.items||[]).find(x=>x.id===m.id);return i?i.qty:''}),other.map(i=>i.qty+'x '+label(i)).join('; '),(o.items||[]).filter(i=>isCut(i)||i.head||i.limbs).map(i=>i.qty+'x '+label(i)).join('; '),total(o).toFixed(2),paidOf(o).toFixed(2),(total(o)-paidOf(o)).toFixed(2),payOf(o),paysOf(o).map(p=>(p.date||'no date')+' '+p.method+' '+(+p.amount).toFixed(2)).join('; '),o.status,o.notes]});
   const csv=[head,...rows].map(r=>r.map(q).join(',')).join('\n');
-  try{await navigator.clipboard.writeText(csv);toast(rows.length+' orders copied — paste into Sheets or Excel')}catch(e){toast("Couldn't copy here — try from the full page")}
+  try{await navigator.clipboard.writeText(csv);toast(rows.length+' orders copied 订单已复制')}catch(e){toast("Couldn't copy here 无法复制")}
 });
 
 /* ---------- order form ---------- */
-$('#oSlot').innerHTML=SLOTS.map(s=>'<option>'+s+'</option>').join('');
+$('#oSlot').innerHTML=SLOTS.map(s=>opt(s)).join('');
 $('#oOutlet').innerHTML='<option value="">Choose outlet…</option>'+OUTLETS.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' — '+esc(o[1])+'</option>').join('');
 $('#oStatus').innerHTML=STATUSES.map(s=>opt(s)).join('');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -507,7 +508,7 @@ function openOrder(id){
   (draft.items||[]).forEach(i=>{if(!lines.some(l=>l.id===i.id))lines.push(clone(i))});
   $('#oName').value=draft.name;$('#oPhone').value=draft.phone||'';$('#oDate').value=draft.date||'';$('#oSlot').value=SLOTS.includes(draft.slot)?draft.slot:SLOTS[1];$('#oOutlet').value=draft.outlet||'';if(window.DJ_ME&&DJ_ME.role==='outlet'){$('#oOutlet').value=DJ_ME.outlet;$('#oOutlet').disabled=true}else $('#oOutlet').disabled=false;setTitle();
   $('#oOrdered').value=draft.ordered||'';$('#oVia').value=draft.via||'';$('#oBy').value=draft.takenBy||'';$('#pAmt').value='';$('#pMethod').value=METHODS[0];$('#pDay').value=todayStr();pPend=[];$('#pPend').innerHTML='';$('#pAttL').hidden=!assets;renderPays();$('#oStatus').value=draft.status;$('#oNotes').value=draft.notes||'';
-  $('#oDel').hidden=!ex;$('#oDel').textContent='Delete';$('#oErr').textContent='';
+  $('#oDel').hidden=!ex||!isHQ;$('#oDel').textContent='Delete 删除';$('#oErr').textContent='';
   renderLines();syncDates();$('#modal').hidden=false;setTimeout(()=>$('#oName').focus(),30);
 }
 function previewNo(){const out=$('#oOutlet').value,ex=orders.find(o=>o.id===draft.id);
@@ -539,7 +540,7 @@ function renderPays(){
   if(ex){const t=lines.reduce((a,l)=>a+l.price*(l.qty||0),0),pd=sumPays(ps),st=pd<=0?'Unpaid':pd>=t-0.001?'Paid':'Deposit';
     tb.innerHTML='<span><span class="chip '+st+'">'+T(st)+'</span> '+money(Math.min(pd,t))+' paid of 已付 / 总额 '+money(t)+(ps.length?' · '+ps.length+' payment'+(ps.length===1?'':'s')+', last '+esc(fmtDay(ps[ps.length-1].date))+' '+esc(ps[ps.length-1].method):'')+'</span><u>See payment history 查看付款记录 ↓</u>'}
   $('#oPayH').textContent='Payment history 付款记录'+(ps.length?' ('+ps.length+' payment'+(ps.length===1?'':'s')+', '+money(sumPays(ps))+')':'');
-  $('#oPays').innerHTML=ps.length?ps.map((p,i)=>{const c=checkOf(draft,p);return '<div class="pay"><span>'+esc(payWhen(p))+' · '+esc(T(p.method))+' '+(savedPay(draft,p)?badge(draft,p):'<span class="chip Deposit">Not saved yet</span>')+(c?'<br>'+ckLine(draft,p):'')+'<br>'+thumbs(p.proofs)+attachBtn(draft,p)+'</span><b>'+money(p.amount)+'</b>'+ckBtns(draft,p)+(c&&c.state==='ok'?'':'<button type="button" class="ghost danger" data-rm="'+i+'" aria-label="Remove this payment">Remove</button>')+'</div>'}).join(''):'<p class="mut" style="margin:4px 0">No payments yet. 还没有付款。</p>';
+  $('#oPays').innerHTML=ps.length?ps.map((p,i)=>{const c=checkOf(draft,p);return '<div class="pay"><span>'+esc(payWhen(p))+' · '+esc(T(p.method))+' '+(savedPay(draft,p)?badge(draft,p):'<span class="chip Deposit">Not saved yet 未保存</span>')+(c?'<br>'+ckLine(draft,p):'')+'<br>'+thumbs(p.proofs)+attachBtn(draft,p)+'</span><b>'+money(p.amount)+'</b>'+ckBtns(draft,p)+(c&&c.state==='ok'?'':'<button type="button" class="ghost danger" data-rm="'+i+'" aria-label="Remove this payment">Remove</button>')+'</div>'}).join(''):'<p class="mut" style="margin:4px 0">No payments yet. 还没有付款。</p>';
   renderSum();
 }
 function addPay(){
@@ -567,21 +568,21 @@ $('#of').addEventListener('submit',e=>{
   if(!o.takenBy){$('#oErr').textContent='Add the name of who took this order. 请填写接单员工。';$('#oBy').focus();return}
   const prev=orders.find(x=>x.id===o.id);if(!prev||prev.outlet!==o.outlet)o.no=nextNo(o.outlet);
   o.updated=Date.now();lastDate=o.date;lastOutlet=o.outlet;const isNew=!orders.some(x=>x.id===o.id);
-  saveOrder(o);closeModal();toast((isNew?'Saved ':'Updated ')+ono(o)+' for '+o.name);
+  saveOrder(o);closeModal();toast((isNew?'Saved 已保存 ':'Updated 已更新 ')+ono(o)+' · '+o.name);
 });
 let delArm=0;
 $('#oDel').addEventListener('click',e=>{
-  if(Date.now()-delArm>3000){delArm=Date.now();e.target.textContent='Tap again to delete';setTimeout(()=>{e.target.textContent='Delete'},3000);return}
+  if(Date.now()-delArm>3000){delArm=Date.now();e.target.textContent='Tap again to delete 再按一次删除';setTimeout(()=>{e.target.textContent='Delete 删除'},3000);return}
   delArm=0;const old=orders.find(o=>o.id===draft.id);closeModal();if(!old)return;
-  delOrder(old.id);toast('Deleted '+ono(old),()=>saveOrder(old));
+  delOrder(old.id);toast('Deleted 已删除 '+ono(old),()=>saveOrder(old));
 });
 $('#oCopy').addEventListener('click',async()=>{
   const o=readForm(),t=total(o),p=paidOf(o);
-  const txt='Hi '+(o.name||'there')+', thank you for your CNY 2027 order with Ding Jian 鼎尖 ('+ono(o)+'):\n'
+  const txt='Hi '+(o.name||'there')+', thank you for your CNY 2027 order with Ding Jian 鼎尖 ('+ono(o)+'). 感谢您的新春订购！\n'
     +o.items.map(i=>'• '+i.qty+'× '+label(i)+' — '+money(i.price*i.qty)).join('\n')
-    +'\nTotal: '+money(t)+'\nPaid: '+money(p)+'\nBalance: '+money(t-p)
-    +'\nPickup: '+fmtDate(o.date)+(o.slot?', '+o.slot:'')+(o.outlet?'\nCollect at: '+o.outlet+' — '+outletAddr(o.outlet):'')+(o.notes?'\nNotes: '+o.notes:'')+'\nQuestions? Call 8028 8726\n\nGong xi fa cai! 恭喜发财';
-  try{await navigator.clipboard.writeText(txt);toast('Confirmation copied — paste into WhatsApp or SMS')}catch(e){toast("Couldn't copy here — try from the full page")}
+    +'\nTotal 总额: '+money(t)+'\nPaid 已付: '+money(p)+'\nBalance 余额: '+money(t-p)
+    +'\nPickup 领取: '+fmtDate(o.date)+(o.slot?', '+T(o.slot):'')+(o.outlet?'\nCollect at 领取地点: '+o.outlet+' — '+outletAddr(o.outlet):'')+(o.notes?'\nNotes 备注: '+o.notes:'')+'\nQuestions? Call 8028 8726 如有疑问请致电 8028 8726\n\nGong xi fa cai! 恭喜发财';
+  try{await navigator.clipboard.writeText(txt);toast('Confirmation copied — paste into WhatsApp 确认信息已复制')}catch(e){toast("Couldn't copy here 无法复制")}
 });
 let payOrder=null;
 $('#qMethod').innerHTML=METHODS.map(m=>opt(m)).join('');
@@ -605,7 +606,7 @@ $('#pf').addEventListener('submit',e=>{
   if(a<=0){$('#qErr').textContent='Enter the amount received. 请填写收款金额。';$('#qAmt').focus();return}
   const o=payOrder;o.payments.push({id:newId(),amount:a,method:$('#qMethod').value,date:$('#qDay').value||todayStr(),at:Date.now(),proofs:qPend});qPend=[];$('#qPend').innerHTML='';
   o.paid=Math.round(sumPays(o.payments)*100)/100;o.updated=Date.now();
-  saveOrder(o);closePay();toast(money(a)+' '+(o.payments[o.payments.length-1].method)+' recorded for '+ono(o)+(payOf(o)==='Paid'?' — fully paid':''));
+  saveOrder(o);closePay();toast(money(a)+' '+T(o.payments[o.payments.length-1].method)+' recorded 已记录 · '+ono(o)+(payOf(o)==='Paid'?' — fully paid 已付清':''));
 });
 $('#qClose').onclick=closePay;$('#qCancel').onclick=closePay;
 $('#payModal').addEventListener('click',e=>{if(e.target.id==='payModal')closePay()});
@@ -632,13 +633,13 @@ function renderPrep(){
     const G=groups[g];G.total+=(+i.amt||1)*i.qty;const k=label(i);G.items[k]=(G.items[k]||0)+i.qty}));
   let max=1;order.forEach(g=>Object.values(groups[g].items).forEach(q=>max=Math.max(max,q)));
   $('#pGroups').innerHTML=order.map(g=>{const G=groups[g],its=Object.entries(G.items);
-    return '<div class="grp"><h3>'+esc(g)+'</h3><div class="big">'+fmtN(G.total)+' <small>'+esc(G.gunit)+'</small></div>'
-      +(G.total%1&&G.gunit!=='kg'?'<div class="mut">Prepare '+Math.ceil(G.total)+' '+esc(G.gunit)+'</div>':'')
+    return '<div class="grp"><h3>'+esc(T(g))+'</h3><div class="big">'+fmtN(G.total)+' <small>'+esc(T(G.gunit))+'</small></div>'
+      +(G.total%1&&G.gunit!=='kg'?'<div class="mut">Prepare 准备 '+Math.ceil(G.total)+' '+esc(T(G.gunit))+'</div>':'')
       +(its.length?its.map(([k,q])=>'<div class="row"><span>'+esc(k)+'</span><b>'+q+'</b><div class="track"><i style="width:'+(q/max*100).toFixed(1)+'%"></i></div></div>').join(''):'<div class="mut" style="margin-top:8px">None ordered 无订单</div>')+'</div>'}).join('');
-  const slots={};list.forEach(o=>{const k=(d?'':fmtDate(o.date)+' · ')+(o.slot||'No slot');(slots[k]=slots[k]||[]).push(o)});
+  const slots={};list.forEach(o=>{const k=(d?'':fmtDate(o.date)+' · ')+(o.slot?T(o.slot):'No slot 无时段');(slots[k]=slots[k]||[]).push(o)});
   const keys=Object.keys(slots).sort((a,b)=>cmp(slots[a][0],slots[b][0]));
   $('#pSched').innerHTML=keys.length?keys.map(k=>'<div class="slot"><b>'+esc(k)+'</b><ul>'+slots[k].sort(cmp).map(o=>{const p=payOf(o);
-    return '<li><span class="no">'+ono(o)+'</span> <b>'+esc(o.name)+'</b>'+(o.outlet&&!po?' <span class="mut">@ '+esc(o.outlet)+'</span>':'')+' — '+esc(itemsText(o))+' <span class="chip '+p+'">'+(p==='Paid'?T('Paid'):money(total(o)-paidOf(o))+' due 未付')+'</span>'+(o.status==='Collected'?' <span class="mut">collected</span>':o.status==='Ready'?' <span class="mut">ready</span>':'')+'</li>'}).join('')+'</ul></div>').join(''):'<p class="mut">No orders for this date and outlet. 此日期和门市没有订单。</p>';
+    return '<li><span class="no">'+ono(o)+'</span> <b>'+esc(o.name)+'</b>'+(o.outlet&&!po?' <span class="mut">@ '+esc(o.outlet)+'</span>':'')+' — '+esc(itemsText(o))+' <span class="chip '+p+'">'+(p==='Paid'?T('Paid'):money(total(o)-paidOf(o))+' due 未付')+'</span>'+(o.status==='Collected'?' <span class="mut">collected 已领取</span>':o.status==='Ready'?' <span class="mut">ready 已备好</span>':'')+'</li>'}).join('')+'</ul></div>').join(''):'<p class="mut">No orders for this date and outlet. 此日期和门市没有订单。</p>';
 }
 $('#pDate').addEventListener('input',renderPrep);$('#pOutlet').addEventListener('input',renderPrep);
 
@@ -655,7 +656,7 @@ function renderMenu(){
 $('#mBody').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const m=menuDraft[+e.target.closest('tr').dataset.i];m[k]=['price','amt'].includes(k)?(+e.target.value||0):e.target.value});
 $('#mBody').addEventListener('click',e=>{if(!e.target.closest('.rm'))return;menuDraft.splice(+e.target.closest('tr').dataset.i,1);renderMenu()});
 $('#addItem').onclick=()=>{menuDraft.push({id:'i'+newId(),name:'',unit:'',price:0,group:'',amt:1,gunit:'pcs'});renderMenu();$('#mBody tr:last-child input').focus()};
-$('#saveMenu').onclick=()=>{const m=menuDraft.filter(x=>x.name.trim()).map(x=>({...x,name:x.name.trim(),group:(x.group||x.name).trim()}));if(!m.length){toast('Keep at least one item');return}menuDraft=clone(m);saveMenu(m);renderMenu()};
+$('#saveMenu').onclick=()=>{const m=menuDraft.filter(x=>x.name.trim()).map(x=>({...x,name:x.name.trim(),group:(x.group||x.name).trim()}));if(!m.length){toast('Keep at least one item 请至少保留一项');return}menuDraft=clone(m);saveMenu(m);renderMenu()};
 
 /* ---------- views ---------- */
 function show(v){
@@ -679,7 +680,7 @@ function route(){
 window.addEventListener('hashchange',route);
 $('#obAll').onclick=()=>{location.hash=view};
 $('#oLinks').innerHTML=OUTLETS.map(([n,a])=>'<tr><td><b>'+esc(n)+'</b></td><td class="mut">'+esc(a)+'</td><td><code>'+esc(BASE_URL+'#'+slug(n))+'</code></td><td><button class="ghost cp" data-u="'+esc(BASE_URL+'#'+slug(n))+'">Copy link</button></td></tr>').join('');
-$('#oLinks').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copied — send it to the outlet')}catch(x){toast("Couldn't copy here — select the link and copy it")}});
+$('#oLinks').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copied 链接已复制')}catch(x){toast("Couldn't copy here — select the link and copy it 无法复制，请手动复制链接")}});
 
 function allPays(){
   const out=[];orders.forEach(o=>{if(!isActive(o)&&!paysOf(o).length)return;paysOf(o).forEach(p=>out.push({...p,o}))});
@@ -713,13 +714,13 @@ $('#yBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]'
 let allArm=0;
 $('#yAll').addEventListener('click',async e=>{
   const pn=(window._yList||[]).filter(p=>!checkOf(p.o,p)&&savedPay(p.o,p));if(!pn.length)return;
-  if(Date.now()-allArm>3000){allArm=Date.now();e.target.textContent='Tap again to confirm '+pn.length+' payments ('+money(sumPays(pn))+')';setTimeout(()=>renderPayments(),3000);return}
-  allArm=0;for(const p of pn)await setCheck(p.o.id,p.id,'ok');toast(pn.length+' payments confirmed');
+  if(Date.now()-allArm>3000){allArm=Date.now();e.target.textContent='Tap again to confirm 再按一次确认 '+pn.length+' payments ('+money(sumPays(pn))+')';setTimeout(()=>renderPayments(),3000);return}
+  allArm=0;for(const p of pn)await setCheck(p.o.id,p.id,'ok');toast(pn.length+' payments confirmed 笔付款已确认');
 });
 ['#yDate','#yOutlet','#yMethod','#yCheck'].forEach(x=>$(x).addEventListener('input',renderPayments));
 $('#yCopy').addEventListener('click',async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=[['Date received','Time','Order no','Customer','Phone','Outlet','Method','Amount','Screenshots','HQ check','Checked by','Checked at'],...(window._yList||[]).map(p=>[p.date||'',p.at&&p.date===dstr(new Date(p.at))?new Date(p.at).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'',ono(p.o),p.o.name,p.o.phone,p.o.outlet,p.method,(+p.amount).toFixed(2),(p.proofs||[]).length,(c=>c?(c.state==='ok'?'Confirmed received':'Not received'):'To check')(checkOf(p.o,p)),(c=>c?nm(c.by):'')(checkOf(p.o,p)),(c=>c?ckTime(c):'')(checkOf(p.o,p))])];
-  try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));toast('Payments copied — paste into Sheets or Excel')}catch(e){toast("Couldn't copy here — try from the full page")}});
+  try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));toast('Payments copied 付款记录已复制')}catch(e){toast("Couldn't copy here 无法复制")}});
 function salesRows(){
   const d=$('#sDate').value,fv=$('#sVia').value;
   const list=orders.filter(o=>isActive(o)&&(!d||o.date===d)&&(!fv||(o.via||'Not recorded')===fv)&&(!curOutlet||o.outlet===curOutlet));
@@ -752,7 +753,7 @@ function renderSales(){
 ['#sDate','#sVia'].forEach(x=>$(x).addEventListener('input',renderSales));
 $('#sCopy').addEventListener('click',async()=>{const {rows,groups}=salesRows(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const out=[['Outlet','Orders','Sales','Collected','Confirmed by BackOffice','Balance due',...groups.map(g=>g.g+(g.u?' ('+g.u+')':''))],...rows.map(r=>[r.n,r.cnt,r.sales.toFixed(2),r.paid.toFixed(2),r.conf.toFixed(2),(r.sales-r.paid).toFixed(2),...groups.map(g=>r.qty[g.g]||0)])];
-  try{await navigator.clipboard.writeText(out.map(r=>r.map(q).join(',')).join('\n'));toast('Sales copied — paste into Sheets or Excel')}catch(e){toast("Couldn't copy here — try from the full page")}});
+  try{await navigator.clipboard.writeText(out.map(r=>r.map(q).join(',')).join('\n'));toast('Sales copied 销售数据已复制')}catch(e){toast("Couldn't copy here 无法复制")}});
 function render(){renderFigs();renderOrders();if(view==='prep')renderPrep();if(view==='payments')renderPayments();if(view==='sales')renderSales()}
 
 /* ---------- start ---------- */
@@ -762,14 +763,14 @@ function goLocal(){
   render();
 }
 route();
-const timer=setTimeout(()=>{if(!loaded)$('#empty').textContent='Still connecting to your saved orders…'},10000);
+const timer=setTimeout(()=>{if(!loaded)$('#empty').textContent='Still connecting to your saved orders… 正在连接…'},10000);
 const use=window.claude&&window.claude.use;
 if(!use){clearTimeout(timer);goLocal()}
 else window.claude.use('db').then(d=>{
   if(!d){clearTimeout(timer);goLocal();return}
-  db=d;$('#saveMode').textContent='Orders save automatically and show the same on every device you open this page on.';
+  db=d;$('#saveMode').textContent='Orders save automatically and show the same on every device. 订单自动保存，所有设备同步显示。';
   db.collection('orders').onSnapshot(s=>{clearTimeout(timer);loaded=true;orders=s.docs.map(x=>clone(x.data()));render()},
-    ()=>{clearTimeout(timer);$('#empty').textContent="Couldn't load saved orders. Check your connection; they'll appear when it's back."});
+    ()=>{clearTimeout(timer);$('#empty').textContent="Couldn't load saved orders. Check your connection. 无法加载订单，请检查网络。"});
   db.collection('checks').onSnapshot(s=>{const c={};s.docs.forEach(x=>{const v=x.data();if(v&&v.key)c[v.key]=clone(v)});checks=c;render();rerenderOpen();resolveNames()},()=>{});
   window.claude.use('user').then(async u=>{if(!u)return;userNs=u;try{isHQ=!!(await u.canEdit())}catch(e){}try{me=(await u.id())||''}catch(e){}render();rerenderOpen();resolveNames()}).catch(()=>{});
   db.doc('config/menu').onSnapshot(s=>{if(s.exists){const it=(s.data()||{}).items;if(Array.isArray(it)&&it.length)menu=fixMenu(clone(it))}render()},()=>{});
