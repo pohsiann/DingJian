@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ding Jian CNY 2027 orders</title>
+<script src="/app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0b);--ink:light-dark(#24100f,#f7ebe8);--mut:light-dark(#7d5f5b,#c2a6a2);--line:light-dark(#f0dfdc,#3d2527);--card:light-dark(#fdf6f5,#211213);--red:#b5121b;--deep:#6d0710;--gold:#f5b800;--ok:light-dark(#1d7a46,#5fd396)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC",Georgia,serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border-radius:10px;padding:0 16px;border:1.5px solid transparent;font-weight:600}
+.primary{background:var(--red);color:#fff}.gold{background:var(--gold);color:#3a0508}.ghost{background:transparent;border-color:var(--line)}.danger{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mut{color:var(--mut);font-size:14px}.num{text-align:end;font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+.top{background:var(--red);color:#fff;background-image:radial-gradient(circle at 92% -20%,#e0312b 0,transparent 45%),radial-gradient(circle at 0 120%,var(--deep) 0,transparent 55%)}
+.brand{display:flex;gap:16px;align-items:center;padding:22px 0 18px;flex-wrap:wrap}
+.logo{width:min(420px,100%);height:auto;flex:none;border-radius:14px;box-shadow:0 0 0 2px rgba(245,184,0,.6)}
+@media(max-width:520px){.logo{width:min(340px,100%)}}
+.brand h1{font-size:clamp(28px,4.4vw,44px)}.brand p{margin:6px 0 0;color:#ffd9d3;font-size:15px}
+.brand .t{flex:1 1 260px}.brand .hl{color:var(--gold);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:18px}
+.fig{background:rgba(0,0,0,.18);border-radius:14px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,3.2vw,32px)/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fig small{color:#ffd9d3;font-size:13px}.fig.hot b{color:var(--gold)}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.obar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--gold);color:#3a0508;border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:14px}.obar[hidden]{display:none}.obar span{flex:1 1 200px;font-size:14px}.obar button{background:#3a0508;color:#fff;min-height:38px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{background:transparent;color:#ffe3de;border-radius:12px 12px 0 0;padding:0 18px;flex:none}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><img class="logo" src="logo.jpg" width="600" height="223" alt="鼎尖 Ding Jian Hong Kong Style Charcoal Roasted 港式炭烧烧腊">
+    <div class="t"><h1>Ding Jian CNY 2027 orders</h1><p>Chinese New Year Order - Duck, Roast Pork, Roasted Chicken, Suckling Pig<br>新春预定 - 当归鸭，烧肉，叉烧，烧鸡，乳猪<br><span class="hl">Order Hotline - 8028 8726</span><br><span class="hl">预定热线 - 8028 8726</span></p></div>
+    <button id="newBtn" class="gold">+ New order 新订单</button></div>
+  <div id="outletBar" class="obar" hidden><b id="obName"></b><span id="obAddr"></span><button id="obAll">Show all outlets 显示所有门市</button></div>
+  <div class="figs">
+    <div class="fig"><b id="fOrders">0</b><small>Active orders 有效订单</small></div>
+    <div class="fig"><b id="fValue">$0.00</b><small>Order value 订单总额</small></div>
+    <div class="fig"><b id="fPaid">$0.00</b><small id="fPaidN">Collected 已收款</small></div>
+    <div class="fig hot"><b id="fOwe">$0.00</b><small id="fOweN">Balance due 未付余额</small></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="orders" aria-selected="true">Orders 订单</button>
+    <button role="tab" data-v="prep" aria-selected="false">Kitchen Preparation 厨房准备</button>
+    <button role="tab" data-v="payments" aria-selected="false">Payments 付款</button>
+    <button role="tab" data-v="sales" aria-selected="false">Sales 销售</button>
+    <button role="tab" data-v="menu" aria-selected="false">Menu &amp; outlets 菜单与门市</button>
+  </nav>
+</div></header>
+
+<style>
+main{padding:22px 0 40px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{font-size:28px;flex:1 1 auto}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;gap:10px;margin-bottom:14px}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input{grid-column:1/-1}}
+.note{background:light-dark(#fff4cc,#3a2e05);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+.note span{flex:1 1 240px}.note[hidden]{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}.chips[hidden]{display:none}
+.chips button{flex:none;background:var(--card);border-color:var(--line);font-weight:500;min-height:40px;font-size:15px}.chips button b{margin-inline-start:6px;color:var(--red)}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}.chips button[aria-pressed=true] b{color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:var(--card)}
+.stack tr{border-bottom:1px solid var(--line)}
+td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:100%}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+.Unpaid{background:light-dark(#fde2e1,#4a1416);color:var(--red)}:root[data-theme=dark] .Unpaid{color:#ff8a84}
+.Deposit{background:light-dark(#fff1c2,#3d3006);color:light-dark(#7a5600,#ffd25e)}
+.Paid{background:light-dark(#dcf3e5,#0f3a22);color:var(--ok)}
+#tbody tr,#yBody tr{cursor:pointer}.acts{white-space:nowrap}.acts button{margin:0 4px 4px 0}
+.ilist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px}.ilist b{text-align:end;font-variant-numeric:tabular-nums}
+.no{font-weight:700;color:var(--red)}:root[data-theme=dark] .no{color:#ff8a84}
+.st-Collected,.st-Cancelled{opacity:.55}.st-Cancelled td:nth-child(4){text-decoration:line-through}
+.empty{text-align:center;padding:48px 16px;border:2px dashed var(--line);border-radius:16px;color:var(--mut)}
+.empty button{margin-top:12px}
+.foot{margin-top:18px;font-size:13px;color:var(--mut)}
+</style>
+<main>
+<section id="vOrders"><div class="wrap">
+  <div id="sampleNote" class="note" hidden><span id="sampleTxt">These are sample orders to show how it works.</span><button id="clearSamples" class="ghost">Remove sample orders 删除示例订单</button></div>
+  <div id="oChips" class="chips" role="group" aria-label="Orders by outlet"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search name, phone, order no. 搜索姓名、电话、单号" aria-label="Search orders">
+    <select id="fDate" aria-label="Pickup date"><option value="">All pickup dates 所有领取日期</option></select>
+    <select id="fOutlet" aria-label="Outlet"></select>
+    <select id="fVia" aria-label="Order taken via"></select>
+    <select id="fStatus" aria-label="Status">
+      <option value="all">All statuses 所有状态</option><option value="open">Not yet collected 未领取</option>
+      <option>New</option><option>Confirmed 已确认</option><option>Ready</option><option>Collected 已收款</option><option>Cancelled</option></select>
+    <button id="copyCsv" class="ghost">Copy CSV 复制 CSV</button>
+  </div>
+  <div id="listWrap">
+    <table class="stack"><thead><tr><th>No. 编号</th><th>Customer 顾客</th><th>Pickup 领取</th><th>Items 食品</th><th class="num">Total 总额</th><th>Payment 付款</th><th>Status 状态</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
+  </div>
+  <div id="empty" class="empty">Loading orders… 正在加载订单…</div>
+  <p class="foot" id="saveMode"></p>
+</div></section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:28px}
+.grp{background:var(--card);border-radius:16px;padding:16px;border-top:5px solid var(--red)}
+.grp h3{font-size:20px}.grp .big{font:700 40px/1.1 Inter,sans-serif;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.grp .big small{font-size:16px;font-weight:600;color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:10px;font-size:15px}
+.track{grid-column:1/-1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.slot{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot>b{font-size:15px}.slot ul{margin:0;padding:0;list-style:none}.slot li{padding:3px 0;font-size:15px}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr)}}
+#vPrep h3.sec{font-size:22px;margin:0 0 6px}
+</style>
+<section id="vPrep" hidden><div class="wrap">
+  <div class="bar"><h2>Kitchen Preparation 厨房准备</h2><select id="pDate" aria-label="Prep date" style="width:auto"></select><select id="pOutlet" aria-label="Outlet" style="width:auto"></select></div>
+  <p class="mut" style="margin-top:-6px">Totals of all orders except cancelled ones. Halves and 500g portions are added up so you know how many pieces and kilos to prepare. 已取消的订单不计算在内。半只和500克的分量会自动合计。</p>
+  <div id="pGroups" class="groups"></div>
+  <h3 class="sec">Pickup schedule 领取时间表</h3>
+  <div id="pSched"></div>
+</div></section>
+
+<style>
+.menu input{min-height:40px;padding:6px 10px}
+.menu td{vertical-align:middle}
+.amt{display:flex;gap:6px}
+#oLinks code{font-size:13px;overflow-wrap:anywhere}.amt input:first-child{width:80px;flex:none}
+</style>
+<style>
+.ptot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:20px}
+.pt{background:var(--card);border-radius:14px;padding:12px 14px;border-top:4px solid var(--gold)}.pt.main{border-top-color:var(--red)}
+.pt b{display:block;font:700 26px/1.15 Inter,sans-serif;font-variant-numeric:tabular-nums}.pt small{color:var(--mut);font-size:13px}
+.pbar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--gold)}
+</style>
+<section id="vPay" hidden><div class="wrap">
+  <div class="bar"><h2>Payments 付款</h2>
+    <select id="yDate" aria-label="Payment date" style="width:auto"></select>
+    <select id="yOutlet" aria-label="Outlet" style="width:auto"></select>
+    <select id="yMethod" aria-label="Method" style="width:auto"></select>
+    <select id="yCheck" aria-label="Check status" style="width:auto"><option value="">All payments 所有付款</option><option value="pending">To check 待核对</option><option value="ok">Confirmed received 确认已收</option><option value="missing">Not received 未收到</option></select>
+    <button id="yCopy" class="ghost">Copy CSV 复制 CSV</button><button id="yAll" class="primary" hidden>Confirm all shown 确认全部</button></div>
+  <p class="mut" style="margin-top:-6px">Every payment taken, with the day it was received and how it was paid. Use it to check a customer's payment or to tally each outlet's cash and PayNow at the end of the day. Each payment stays <b>To check 待核对</b> until HQ confirms it was received; only HQ can confirm. 每笔付款在总部确认收到前显示为「待核对」，只有总部可以确认。</p>
+  <p id="yRole" class="mut"></p>
+  <div id="yTot" class="ptot"></div>
+  <table class="stack"><thead><tr><th>Received 收款日期</th><th>Order 订单</th><th>Customer 顾客</th><th>Outlet 门市</th><th>Method 付款方式</th><th class="num">Amount 金额</th><th>Screenshot 截图</th><th>Received by HQ? 总部已收？</th></tr></thead><tbody id="yBody"></tbody></table>
+  <p id="yEmpty" class="mut" hidden>No payments for these filters. 没有符合的付款记录。</p>
+</div></section>
+
+<style>
+.sbars{margin:6px 0 22px}
+.sb{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.sb .tr{height:22px;background:light-dark(#f8f2f1,#1c1011);box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;overflow:hidden;display:flex}
+.sb .tr i{display:block;height:100%}.sb .tr .c{background:var(--ok)}.sb .tr .p{background:var(--gold)}.sb .tr .d{background:light-dark(#e58f88,#8f2c31)}
+.sb b{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.sb{grid-template-columns:minmax(0,1fr) auto}.sb .tr{grid-column:1/-1;grid-row:2}}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:4px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.stab{min-width:860px}.stab td,.stab th{white-space:nowrap}.stab tfoot td{font-weight:700;border-top:2px solid var(--line)}
+</style>
+<section id="vSales" hidden><div class="wrap">
+  <div class="bar"><h2>Sales by outlet 各门市销售</h2>
+    <select id="sDate" aria-label="Pickup date" style="width:auto"></select>
+    <select id="sVia" aria-label="Order taken via" style="width:auto"></select>
+    <button id="sCopy" class="ghost">Copy CSV 复制 CSV</button></div>
+  <p class="mut" style="margin-top:-6px">Sales are the value of all orders not cancelled, counted by collection outlet. Collected is money recorded; confirmed is what BackOffice has checked as received. 销售额按领取门市计算，不含已取消订单。</p>
+  <div id="sTot" class="ptot"></div>
+  <div class="key"><span><i style="background:var(--ok)"></i>Confirmed by BackOffice 后台已确认</span><span><i style="background:var(--gold)"></i>Collected, to check 已收款，待核对</span><span><i style="background:light-dark(#e58f88,#8f2c31)"></i>Balance due 未付余额</span></div>
+  <div id="sBars" class="sbars"></div>
+  <div class="scroll"><table class="stab"><thead id="sHead"></thead><tbody id="sBody"></tbody><tfoot id="sFoot"></tfoot></table></div>
+</div></section>
+
+<section id="vMenu" hidden><div class="wrap">
+  <div class="bar"><h2>Menu &amp; prices 菜单与价格</h2><button id="addItem" class="ghost">+ Add item 添加食品</button><button id="saveMenu" class="primary">Save menu 保存菜单</button></div>
+  <p class="mut" style="margin-top:-6px">Prices are from the Ding Jian CNY 2027 price list. Price changes apply to new orders; orders already taken keep their price. "Counts as" tells the kitchen prep page how to add portions up (a half duck counts as 0.5 pcs). 价格更改只适用于新订单。</p>
+  <table class="stack menu"><thead><tr><th>Item 食品</th><th>Portion 分量</th><th>Price ($) 价格</th><th>Prep group 备货类别</th><th>Counts as 折算为</th><th></th></tr></thead><tbody id="mBody"></tbody></table>
+  <h3 style="font-size:22px;margin:32px 0 6px">Outlet links 门市链接</h3>
+  <p class="mut" style="margin-top:0">Send each outlet its own link. Staff who open it see only that outlet's orders, totals and kitchen prep, and new orders start with that outlet filled in. Staff sign in with their outlet's PIN; an outlet PIN only opens that outlet's orders. Only the HQ PIN can confirm payments and change the menu. 每个门市有自己的链接，员工用门市密码登录。</p>
+  <table class="stack"><thead><tr><th>Outlet 门市</th><th>Address 地址</th><th>Link 链接</th><th></th></tr></thead><tbody id="oLinks"></tbody></table>
+</div></section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(20,4,6,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet header{display:flex;align-items:center;gap:10px;margin-bottom:14px}.sheet header h2{flex:1;font-size:26px}
+.x{background:transparent;font-size:28px;line-height:1;padding:0 12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,label select,label textarea{margin-top:4px;color:var(--ink);font-weight:400}
+.sheet h3{font-size:18px;margin:18px 0 6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.it .nm b{display:block;font-size:15px}.it .nm span{font-size:13px;color:var(--mut)}
+.step{display:flex;align-items:center;gap:4px}.step button{width:44px;padding:0;background:var(--card);border-color:var(--line);font-size:20px}
+.step input{width:56px;text-align:center;padding:8px 4px}
+.it.on{background:light-dark(#fff8e0,#2a2108)}
+.it .xs{display:block}
+.it .xo{display:inline-flex;align-items:center;gap:6px;margin:6px 14px 0 0;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.it .xo input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--red)}
+.sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin-top:14px;font-variant-numeric:tabular-nums}
+.sum b{font-size:20px}
+.sheet footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.sp{flex:1}
+.paytop{display:flex;width:100%;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;text-align:start;background:var(--card);border:1.5px solid var(--line);margin:-4px 0 14px;padding:8px 14px;font-weight:500}.paytop[hidden]{display:none}.paytop u{color:var(--red);font-weight:600}
+.thumb{width:52px;height:52px;padding:0;border-radius:8px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);margin:4px 6px 0 0;font-size:12px;font-weight:700;color:var(--red);vertical-align:top;min-height:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.att{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;margin-top:4px;border:1.5px dashed var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.att:focus-within{outline:3px solid var(--gold)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:30;display:grid;place-items:center;padding:16px}.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:8px;background:#fff}
+.lb .lbb{display:flex;gap:10px;justify-content:center;margin-top:10px}.lb a{color:#fff;align-self:center}
+.padd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:8px}
+@media(max-width:560px){.padd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.padd button{grid-column:1/-1}}
+.lnk{background:none;border:0;padding:0 2px;min-height:36px;color:var(--red);text-decoration:underline;font-weight:600;font-size:14px}:root[data-theme=dark] .lnk{color:#ff8a84}
+.pay{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.pay>span{flex:1 1 220px}.pay b{font-variant-numeric:tabular-nums}
+.pay button{min-height:36px;padding:0 10px;font-size:13px;flex:none}.pay{flex-wrap:wrap}.pay .ckw{display:flex;gap:6px;flex-wrap:wrap}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:1.4em;margin-top:8px}
+.dwrap{position:relative;display:block}
+.dwrap input{color:transparent}
+.dwrap .dshow{position:absolute;left:13.5px;top:calc(50% + 2px);transform:translateY(-50%);pointer-events:none;font-size:16px;font-weight:400;color:var(--ink);white-space:nowrap}
+.dwrap .dshow.ph{color:var(--mut)}
+.dwrap:focus-within input{color:var(--ink)}.dwrap:focus-within .dshow{visibility:hidden}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
+.toast button{background:var(--gold);color:#3a0508;min-height:36px}
+</style>
+<div id="modal" class="ov" hidden><form id="of" class="sheet" novalidate>
+  <header><h2 id="mTitle">New order 新订单</h2><button type="button" class="x" id="mClose" aria-label="Close">×</button></header>
+  <button type="button" id="oPayTop" class="paytop" hidden></button>
+  <div class="g2">
+    <label>Customer name 顾客姓名<input id="oName" autocomplete="off"></label>
+    <label>Phone 电话<input id="oPhone" inputmode="tel" autocomplete="off"></label>
+    <label>Pickup date 领取日期<input id="oDate" type="date"></label>
+    <label>Time slot 领取时间<select id="oSlot"></select></label>
+    <label>Collection outlet 领取门市<select id="oOutlet"></select></label>
+    <label>Order date (when customer ordered) 下单日期<input id="oOrdered" type="date"></label>
+    <label>Order taken via 下单方式<select id="oVia"></select></label>
+    <label>Taken by (staff name) 接单员工<input id="oBy" autocomplete="off" placeholder="e.g. Mei Ling"></label>
+  </div>
+  <h3>Items 食品</h3><div id="oItems"></div>
+  <h3 id="oPayH">Payment history 付款记录</h3>
+  <div id="oPays"></div>
+  <div class="padd">
+    <label>Amount ($) 金额<input id="pAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+    <label>Method 付款方式<select id="pMethod"></select></label>
+    <label>Date received 收款日期<input id="pDay" type="date"></label>
+    <button type="button" id="pAdd" class="ghost">Add payment 添加付款</button>
+  </div>
+  <button type="button" id="pFull" class="lnk">Fill in the full balance 填入全部余额</button>
+  <div class="patt"><label class="att" id="pAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="pFile" accept="image/*,application/pdf" hidden></label><span id="pPend"></span></div>
+  <label style="margin-top:12px">Status 状态<select id="oStatus"></select></label>
+  <label style="margin-top:12px">Notes 备注<textarea id="oNotes" rows="2" placeholder="e.g. sauce separate 例如：酱汁分开"></textarea></label>
+  <div class="sum" id="oSum"></div>
+  <div class="err" id="oErr"></div>
+  <footer><button type="button" id="oDel" class="ghost danger">Delete 删除</button><button type="button" id="oCopy" class="ghost">Copy confirmation 复制确认信息</button><span class="sp"></span><button type="button" class="ghost" id="oCancel">Cancel 取消</button><button class="primary" type="submit">Save order 保存订单</button></footer>
+</form></div>
+<div id="payModal" class="ov" hidden><form id="pf" class="sheet" novalidate style="width:min(520px,100%)">
+  <header><h2 id="qTitle">Add payment 添加付款</h2><button type="button" class="x" id="qClose" aria-label="Close">×</button></header>
+  <p id="qWho" style="margin:0 0 6px"></p>
+  <div class="sum" id="qSum" style="margin-top:0"></div>
+  <h3>Payments so far 已付款项</h3><div id="qPays"></div>
+  <h3>New payment 新付款</h3>
+  <div class="padd">
+    <label>Amount ($) 金额<input id="qAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+    <label>Method 付款方式<select id="qMethod"></select></label>
+    <label style="grid-column:span 2">Date received 收款日期<input id="qDay" type="date"></label>
+  </div>
+  <button type="button" id="qFull" class="lnk">Fill in the full balance 填入全部余额</button>
+  <div class="patt"><label class="att" id="qAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="qFile" accept="image/*,application/pdf" hidden></label><span id="qPend"></span></div>
+  <div class="err" id="qErr"></div>
+  <footer><span class="sp"></span><button type="button" class="ghost" id="qCancel">Cancel 取消</button><button class="primary" type="submit">Save payment 保存付款</button></footer>
+</form></div>
+<div id="lb" class="lb" hidden><div><img id="lbImg" alt="Payment screenshot"><div class="lbb"><a id="lbA" href="#" target="_blank" rel="noopener">Open full size 查看原图</a><button type="button" class="gold" id="lbX">Close 关闭</button></div></div></div>
+<div id="toast" class="toast" hidden><span id="toastTxt"></span><button id="toastBtn" hidden>Undo 撤销</button></div>
+
+<script>
+{
+const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上'};
+const T=v=>ZH[v]?v+' '+ZH[v]:v;
+const opt=(v,sel)=>'<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(T(v))+'</option>';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round((+n||0)*100)/100).toFixed(2);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const unitFix=u=>/^birds?$/i.test(String(u||'').trim())?'pcs':(u||'');
+const fixMenu=m=>m.map(x=>({...x,gunit:unitFix(x.gunit)}));
+const DEFAULT_MENU=[
+  {id:'d1',name:'Dang Gui duck 当归鸭',unit:'whole',price:55,group:'Dang Gui duck',amt:1,gunit:'pcs'},
+  {id:'d2',name:'Dang Gui duck 当归鸭',unit:'half',price:30,group:'Dang Gui duck',amt:0.5,gunit:'pcs'},
+  {id:'c1',name:'Roasted chicken 烧鸡',unit:'whole',price:32,group:'Roasted chicken',amt:1,gunit:'pcs'},
+  {id:'p2',name:'Roast pork 烧肉',unit:'1kg',price:60,group:'Roast pork',amt:1,gunit:'kg'},
+  {id:'p1',name:'Roast pork 烧肉',unit:'500g',price:32,group:'Roast pork',amt:0.5,gunit:'kg'},
+  {id:'s2',name:'Char siew 叉烧',unit:'1kg',price:60,group:'Char siew',amt:1,gunit:'kg'},
+  {id:'s1',name:'Char siew 叉烧',unit:'500g',price:32,group:'Char siew',amt:0.5,gunit:'kg'},
+  {id:'sp',name:'Suckling pig 乳猪',unit:'whole',price:228,group:'Suckling pig',amt:1,gunit:'pigs'}];
+const OUTLETS=[
+  ['Bukit Batok','Blk 440 Bukit Batok West Ave 8, #01-01, S650440','BB'],
+  ['Yishun','Blk 317 Yishun Ave 9, #01-01, S760317','YS'],
+  ['Compassvale','275D Compassvale Link, #01-01, S544275','CV'],
+  ['Serangoon North','147 Serangoon North Ave 1, #01-419, S550147','SN'],
+  ['Woodlands','304 Woodlands Street 31, #01-125, S730304','WL'],
+  ['Tuas','21 Tuas Ave 13, S638988','TS'],
+  ['Bedok Reservoir','740 Bedok Reservoir Road, #01-3143, S470740','BR'],
+  ['Bukit Panjang','101 Bukit Panjang Road, #01-04, Senja-Cashew Community Club, S679910','BP']];
+const BASE_URL=location.origin+'/';
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let curOutlet='';
+const codeOf=n=>(OUTLETS.find(o=>o[0]===n)||[])[2]||'';
+const outletAddr=n=>(OUTLETS.find(o=>o[0]===n)||[])[1]||'';
+const SLOTS=['9–11am','11am–1pm','1–3pm','3–5pm','5–7pm','7–9pm'];
+const STATUSES=['New','Confirmed','Ready','Collected','Cancelled'];
+const METHODS=['Cash','PayNow','Card','Bank transfer'];
+const SOURCES=['HQ hotline','Walk-in at outlet','Phone to outlet','WhatsApp','Other'];
+const dstr=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const todayStr=()=>dstr(new Date());
+const orderedOf=o=>o.ordered||(o.created?dstr(new Date(o.created)):'');
+const paysOf=o=>Array.isArray(o.payments)?o.payments:((+o.paid||0)>0?[{id:'legacy',date:'',at:0,amount:+o.paid,method:'Not recorded'}]:[]);
+let checks={},isHQ=false,me='',userNs=null,names={};
+const ckey=(o,p)=>o.id+'__'+p.id;
+const checkOf=(o,p)=>checks[ckey(o,p)]||null;
+const savedPay=(o,p)=>{const so=orders.find(x=>x.id===o.id);return !!so&&paysOf(so).some(x=>x.id===p.id)};
+const nm=id=>id?(names[id]||'HQ'):'HQ';
+const ckTime=c=>new Date(c.at).toLocaleString('en-SG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function badge(o,p){const c=checkOf(o,p);
+  if(!c)return '<span class="chip Deposit">To check 待核对</span>';
+  return c.state==='ok'?'<span class="chip Paid">✓ Received 已收到</span>':'<span class="chip Unpaid">Not received 未收到</span>'}
+function ckLine(o,p){const c=checkOf(o,p);return c?'<span class="mut">'+(c.state==='ok'?'Confirmed':'Marked not received')+' by '+esc(nm(c.by))+', '+esc(ckTime(c))+'</span>':''}
+function ckBtns(o,p){if(!isHQ||!savedPay(o,p))return '';const c=checkOf(o,p),k=esc(o.id)+'|'+esc(p.id);
+  return '<span class="ckw">'+(c?'<button type="button" class="ghost ckb" data-ck="'+k+'" data-st="">Undo 撤销</button>':'<button type="button" class="primary ckb" data-ck="'+k+'" data-st="ok">Confirm received 确认收到</button><button type="button" class="ghost danger ckb" data-ck="'+k+'" data-st="missing">Not received 未收到</button>')+'</span>'}
+async function setCheck(oid,pid,state){
+  const o=orders.find(x=>x.id===oid);if(!o)return;const p=paysOf(o).find(x=>x.id===pid);if(!p)return;
+  const k=ckey(o,p),prev=checks[k];
+  if(state)checks[k]={key:k,state,orderId:o.id,payId:p.id,amount:+p.amount,method:p.method,by:me,at:Date.now()};else delete checks[k];
+  render();rerenderOpen();
+  if(local){lsSet('cny-checks-v1',checks);return}
+  try{if(state)await db.doc('checks/'+k).set(checks[k]);else await db.doc('checks/'+k).delete()}
+  catch(e){if(prev)checks[k]=prev;else delete checks[k];render();rerenderOpen();toast("Not saved — only HQ can confirm payments")}
+}
+function rerenderOpen(){if(draft&&!$('#modal').hidden)renderPays();if(payOrder&&!$('#payModal').hidden)renderQ()}
+async function resolveNames(){if(!userNs)return;const ids=[...new Set(Object.values(checks).map(c=>c.by).filter(Boolean))].filter(i=>!names[i]);if(!ids.length)return;
+  try{const ps=await userNs.profiles(ids);ids.forEach(i=>{names[i]=(ps&&ps[i]&&ps[i].name)||'Someone'});render();rerenderOpen()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.ckb');if(!b)return;e.stopPropagation();const[oid,pid]=b.dataset.ck.split('|');setCheck(oid,pid,b.dataset.st)},true);
+let assets=null,pPend=[],qPend=[];
+const proofUrl=f=>(f.url&&/^(https:\/\/|\/api\/file\?)/.test(f.url))?f.url:'';
+const isPdf=f=>/pdf/i.test(f.type||'');
+function thumbs(fs){return (fs||[]).map(f=>'<button type="button" class="thumb" data-pv="'+esc(proofUrl(f))+'" data-pdf="'+(isPdf(f)?1:'')+'" aria-label="View payment screenshot">'+(isPdf(f)?'PDF':'<img src="'+esc(proofUrl(f))+'" alt="" loading="lazy">')+'</button>').join('')}
+function attachBtn(o,p){if(!assets||!savedPay(o,p))return '';return '<label class="att">+ Screenshot 截图<input type="file" accept="image/*,application/pdf" data-att="'+esc(o.id)+'|'+esc(p.id)+'" hidden></label>'}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('x')),'image/jpeg',0.85)};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('x'))};img.src=u})}
+async function uploadProof(file){
+  if(!assets)throw new Error('Please sign in again to attach screenshots.');
+  let blob=file;if(/^image\/(png|jpeg|webp|heic|heif)/i.test(file.type)){try{blob=await shrink(file)}catch(e){blob=file}}
+  const r=await assets.upload(blob);return {id:r.id,url:r.url,type:r.contentType||blob.type||file.type,at:Date.now(),by:me};
+}
+async function takeFile(input,done){const f=input.files&&input.files[0];input.value='';if(!f)return;
+  toast('Uploading screenshot…');try{const pr=await uploadProof(f);done(pr);toast('Screenshot attached')}catch(e){toast((e&&e.message)||"Couldn't upload — try again")}}
+$('#pFile').addEventListener('change',e=>takeFile(e.target,pr=>{pPend.push(pr);$('#pPend').innerHTML=thumbs(pPend)}));
+$('#qFile').addEventListener('change',e=>takeFile(e.target,pr=>{qPend.push(pr);$('#qPend').innerHTML=thumbs(qPend)}));
+document.addEventListener('change',e=>{const inp=e.target.closest('input[data-att]');if(!inp)return;const[oid,pid]=inp.dataset.att.split('|');
+  takeFile(inp,pr=>{const so=orders.find(x=>x.id===oid);if(!so)return;const o=clone(so);o.payments=clone(paysOf(o));const p=o.payments.find(x=>x.id===pid);if(!p)return;
+    p.proofs=(p.proofs||[]).concat(pr);o.paid=Math.round(sumPays(o.payments)*100)/100;saveOrder(o);
+    [draft,payOrder].forEach(d=>{if(d&&d.id===oid){const dp=(d.payments||[]).find(x=>x.id===pid);if(dp)dp.proofs=(dp.proofs||[]).concat(pr)}});rerenderOpen()})});
+document.addEventListener('click',e=>{const t=e.target.closest('.thumb');if(t){e.stopPropagation();e.preventDefault();
+    if(t.dataset.pdf){$('#lbImg').hidden=true}else{$('#lbImg').hidden=false;$('#lbImg').src=t.dataset.pv}
+    $('#lbA').href=t.dataset.pv;$('#lb').hidden=false;return}
+  if(e.target.closest('.att'))e.stopPropagation()},true);
+$('#lbX').onclick=()=>{$('#lb').hidden=true};$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden){$('#lb').hidden=true;e.stopImmediatePropagation()}},true);
+const sumPays=ps=>ps.reduce((a,p)=>a+(+p.amount||0),0);
+const fmtDay=s=>{if(!s)return 'Date not recorded 未记录日期';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'})};
+const payWhen=p=>fmtDay(p.date)+(p.at&&p.date===dstr(new Date(p.at))?', '+new Date(p.at).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'');
+const DEFAULT_DATE='2027-02-05';
+let menu=clone(DEFAULT_MENU),orders=[],db=null,local=false,loaded=false,view='orders',draft=null,lines=[],menuDraft=null,pendingRender=false,lastDate=DEFAULT_DATE,lastOutlet='';
+
+const total=o=>(o.items||[]).reduce((a,i)=>a+(+i.price||0)*(+i.qty||0),0);
+const paidOf=o=>Math.min(sumPays(paysOf(o)),total(o));
+const payOf=o=>{const t=total(o),p=sumPays(paysOf(o));return p<=0?'Unpaid':p>=t-0.001?'Paid':'Deposit'};
+const isCut=i=>!!i.cut&&/^Cut/.test(i.cut);
+const label=i=>i.name+(i.unit?' ('+i.unit+')':'')+(isCut(i)?' · Need cut 斩件':'')+(i.head?' · Need head 要头':'')+(i.limbs?' · Need hand & leg 要手脚':'');
+const CUTS=['Cut 斩件','Not cut 不斩'];
+const EXTRAS=[['head','Need head 要头'],['limbs','Need hand & leg 要手脚']];
+const isBird=i=>/duck|chicken/i.test((i.group||'')+' '+(i.name||''));
+const itemsText=o=>(o.items||[]).filter(i=>i.qty>0).map(i=>i.qty+'× '+label(i)).join(', ');
+const isActive=o=>o.status!=='Cancelled';
+const fmtDate=s=>{if(!s)return 'No date';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const slotIdx=s=>{const i=SLOTS.indexOf(s);return i<0?99:i};
+const cmp=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||slotIdx(a.slot)-slotIdx(b.slot)||(a.no||0)-(b.no||0);
+const ono=o=>{const c=codeOf(o.outlet);return (c?c+'-':'#')+String(o.no||0).padStart(3,'0')};
+const nextNo=out=>orders.filter(o=>(o.outlet||'')===(out||'')).reduce((m,o)=>Math.max(m,+o.no||0),0)+1;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg,undo){$('#toastTxt').textContent=msg;const b=$('#toastBtn');b.hidden=!undo;b.onclick=()=>{undo();$('#toast').hidden=true};$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,undo?7000:3000)}
+
+/* ---------- storage ---------- */
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+async function saveOrder(o){
+  const i=orders.findIndex(x=>x.id===o.id);if(i<0)orders.push(o);else orders[i]=o;render();
+  if(local){lsSet('cny-orders-v1',orders);return}
+  try{await db.doc('orders/'+o.id).set(o)}catch(e){const m=e&&e.message||'';toast(m&&!/fetch|network/i.test(m)?m:"Couldn't save — check your connection and try again 保存失败，请检查网络")}
+}
+async function delOrder(id){
+  orders=orders.filter(x=>x.id!==id);render();
+  if(local){lsSet('cny-orders-v1',orders);return}
+  try{await db.doc('orders/'+id).delete()}catch(e){toast("Couldn't delete — try again")}
+}
+async function saveMenu(m){
+  menu=clone(m);render();
+  if(local){lsSet('cny-menu-v1',menu);toast('Menu saved');return}
+  try{await db.doc('config/menu').set({items:menu});toast('Menu saved')}catch(e){toast("Couldn't save the menu — try again")}
+}
+
+/* ---------- figures ---------- */
+function renderFigs(){
+  const a=orders.filter(o=>isActive(o)&&(!curOutlet||o.outlet===curOutlet)),v=a.reduce((s,o)=>s+total(o),0),c=a.reduce((s,o)=>s+paidOf(o),0),n=a.filter(o=>payOf(o)!=='Paid').length;
+  $('#fOrders').textContent=a.length;$('#fValue').textContent=money(v);$('#fPaid').textContent=money(c);$('#fOwe').textContent=money(v-c);
+  $('#fOweN').textContent='Balance due 未付余额 · '+n+' order'+(n===1?'':'s');
+  let pend=0;a.forEach(o=>paysOf(o).forEach(p=>{if(!checkOf(o,p))pend+=+p.amount||0}));
+  $('#fPaidN').textContent=pend>0.001?'Collected 已收款 · '+money(pend)+' to check 待核对':'Collected 已收款 · all confirmed 全部已确认';
+}
+
+/* ---------- orders list ---------- */
+function syncSelect(sel,opts){
+  const key=opts.map(o=>o[0]).join('|');if(sel.dataset.k===key)return;
+  const v=sel.value;sel.innerHTML=opts.map(([val,t])=>'<option value="'+esc(val)+'">'+esc(t)+'</option>').join('');
+  sel.value=opts.some(o=>o[0]===v)?v:opts[0][0];sel.dataset.k=key;
+}
+function filtered(){
+  const q=$('#q').value.trim().toLowerCase(),df=$('#fDate').value,of=$('#fOutlet').value,fv=$('#fVia').value,sf=$('#fStatus').value;
+  return orders.filter(o=>(!df||o.date===df)&&(!of||o.outlet===of)&&(!fv||(o.via||'Not recorded')===fv)&&(sf==='all'||(sf==='open'?!['Collected','Cancelled'].includes(o.status):o.status===sf))&&(!q||[o.name,o.phone,ono(o),o.notes,o.outlet,o.via,o.takenBy,itemsText(o)].join(' ').toLowerCase().includes(q))).sort(cmp);
+}
+function renderOrders(){
+  const tb=$('#tbody');
+  if(document.activeElement&&tb.contains(document.activeElement)&&document.activeElement.tagName==='SELECT'){pendingRender=true;return}
+  const dates=[...new Set(orders.map(o=>o.date).filter(Boolean))].sort();
+  syncSelect($('#fDate'),[['','All pickup dates 所有领取日期'],...dates.map(d=>[d,fmtDate(d)])]);
+  syncSelect($('#fOutlet'),[['','All outlets 所有门市'],...OUTLETS.map(o=>[o[0],o[0]])]);
+  syncSelect($('#fVia'),[['','Taken via: all 所有下单方式'],...SOURCES.map(x=>[x,T(x)]),['Not recorded',T('Not recorded')]]);
+  if(curOutlet)$('#fOutlet').value=curOutlet;$('#fOutlet').disabled=!!curOutlet;
+  const ch=$('#oChips');ch.hidden=!!curOutlet;
+  if(!curOutlet){const act=orders.filter(isActive),fo=$('#fOutlet').value;
+    ch.innerHTML='<button data-o="" aria-pressed="'+(!fo)+'">All<b>'+act.length+'</b></button>'+OUTLETS.map(([n])=>'<button data-o="'+esc(n)+'" aria-pressed="'+(fo===n)+'">'+esc(n)+'<b>'+act.filter(o=>o.outlet===n).length+'</b></button>').join('')}
+  const list=filtered();
+  tb.innerHTML=list.map(o=>{const p=payOf(o),due=total(o)-paidOf(o);return '<tr class="st-'+esc(o.status)+'" data-id="'+esc(o.id)+'">'
+    +'<td><span class="no">'+ono(o)+'</span></td>'
+    +'<td><b>'+esc(o.name)+'</b>'+(o.phone?'<br><span class="mut">'+esc(o.phone)+'</span>':'')+(orderedOf(o)?'<br><span class="mut">Ordered 下单 '+esc(fmtDay(orderedOf(o)))+'</span>':'')+(o.via||o.takenBy?'<br><span class="mut">'+esc([T(o.via||''),o.takenBy].filter(Boolean).join(' · '))+'</span>':'')+'</td>'
+    +'<td>'+esc(fmtDate(o.date))+'<br><span class="mut">'+esc(o.slot||'')+(o.outlet?' · '+esc(o.outlet):'')+'</span></td>'
+    +'<td><div class="ilist">'+(o.items||[]).filter(i=>i.qty>0).map(i=>'<b>'+i.qty+'×</b><span>'+esc(label(i))+'</span>').join('')+'</div>'+(o.notes?'<br><span class="mut">'+esc(o.notes)+'</span>':'')+'</td>'
+    +'<td class="num"><b>'+money(total(o))+'</b></td>'
+    +'<td><span class="chip '+p+'">'+T(p)+'</span>'+(due>0.001&&isActive(o)?'<br><span class="mut">'+money(due)+' due</span>':'')+(()=>{const ps=paysOf(o);if(!ps.length)return '';const l=ps[ps.length-1];const tc=ps.filter(p=>!checkOf(o,p)).length,nr=ps.filter(p=>{const c=checkOf(o,p);return c&&c.state==='missing'}).length;return '<br><span class="mut">Last paid 最近付款 '+esc(l.date?fmtDay(l.date):'—')+' · '+esc(T(l.method))+'</span>'+(nr?'<br><span class="chip Unpaid">'+nr+' not received 未收到</span>':tc?'<br><span class="chip Deposit">'+tc+' to check 待核对</span>':'<br><span class="chip Paid">✓ Confirmed 已确认</span>')})()+'</td>'
+    +'<td><select class="st" aria-label="Status for order '+esc(ono(o))+'">'+STATUSES.map(s=>opt(s,s===o.status)).join('')+'</select></td>'
+    +'<td class="acts"><button class="gold pb">Pay 付款</button><button class="ghost ed">Edit 编辑</button></td></tr>'}).join('');
+  const em=$('#empty');$('#listWrap').hidden=!list.length;
+  if(!loaded){em.hidden=false}
+  else if(!orders.length){em.hidden=false;em.innerHTML='No orders yet. 还没有订单。<br><button class="primary" id="emptyNew">+ Take the first order 新订单</button>'}
+  else if(!list.length){em.hidden=false;em.textContent='No orders match these filters. 没有符合的订单。'}
+  else em.hidden=true;
+  const ns=orders.filter(o=>o.sample).length;$('#sampleNote').hidden=!ns;
+  $('#sampleTxt').textContent=ns+' sample order'+(ns===1?' is':'s are')+' here to show how it works. Remove them before taking real orders.';
+}
+$('#tbody').addEventListener('change',e=>{
+  const s=e.target.closest('select.st');if(!s)return;const id=s.closest('tr').dataset.id,o=orders.find(x=>x.id===id);if(!o||o.status===s.value)return;
+  const n=clone(o);n.status=s.value;n.updated=Date.now();s.blur();saveOrder(n);toast(ono(n)+' marked '+n.status);
+});
+$('#tbody').addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;setTimeout(render,0)}});
+$('#tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const pb=e.target.closest('.pb');if(pb){openPay(tr.dataset.id);return}if(e.target.closest('select'))return;openOrder(tr.dataset.id)});
+$('#oChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fOutlet').value=b.dataset.o;renderOrders()});
+$('#empty').addEventListener('click',e=>{if(e.target.id==='emptyNew')openOrder()});
+['#q','#fDate','#fOutlet','#fVia','#fStatus'].forEach(s=>$(s).addEventListener('input',renderOrders));
+
+let clearArm=0;
+$('#clearSamples').addEventListener('click',e=>{
+  if(Date.now()-clearArm>3000){clearArm=Date.now();e.target.textContent='Tap again to remove';setTimeout(()=>e.target.textContent='Remove sample orders',3000);return}
+  clearArm=0;orders.filter(o=>o.sample).forEach(o=>delOrder(o.id));toast('Sample orders removed');
+});
+
+$('#copyCsv').addEventListener('click',async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const head=['Order no','Order date','Taken via','Taken by','Customer','Phone','Outlet','Pickup date','Time slot',...menu.map(label),'Other items','Need cut / head / hand & leg','Total','Paid','Balance','Payment','Payment history','Status','Notes'];
+  const rows=filtered().map(o=>{const ids=menu.map(m=>m.id),other=(o.items||[]).filter(i=>!ids.includes(i.id));
+    return [ono(o),orderedOf(o),o.via||'',o.takenBy||'',o.name,o.phone,o.outlet,o.date,o.slot,...menu.map(m=>{const i=(o.items||[]).find(x=>x.id===m.id);return i?i.qty:''}),other.map(i=>i.qty+'x '+label(i)).join('; '),(o.items||[]).filter(i=>isCut(i)||i.head||i.limbs).map(i=>i.qty+'x '+label(i)).join('; '),total(o).toFixed(2),paidOf(o).toFixed(2),(total(o)-paidOf(o)).toFixed(2),payOf(o),paysOf(o).map(p=>(p.date||'no date')+' '+p.method+' '+(+p.amount).toFixed(2)).join('; '),o.status,o.notes]});
+  const csv=[head,...rows].map(r=>r.map(q).join(',')).join('\n');
+  try{await navigator.clipboard.writeText(csv);toast(rows.length+' orders copied — paste into Sheets or Excel')}catch(e){toast("Couldn't copy here — try from the full page")}
+});
+
+/* ---------- order form ---------- */
+$('#oSlot').innerHTML=SLOTS.map(s=>'<option>'+s+'</option>').join('');
+$('#oOutlet').innerHTML='<option value="">Choose outlet…</option>'+OUTLETS.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' — '+esc(o[1])+'</option>').join('');
+$('#oStatus').innerHTML=STATUSES.map(s=>opt(s)).join('');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dmy=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return '';const[y,m,d]=s.split('-');return d+' '+MON[+m-1]+' '+y};
+function syncDates(){document.querySelectorAll('.dwrap').forEach(w=>{const i=w.querySelector('input'),s=w.querySelector('.dshow'),t=dmy(i.value);s.textContent=t||'DD MMM YYYY';s.classList.toggle('ph',!t)})}
+['#oDate','#oOrdered','#pDay','#qDay'].forEach(sel=>{const i=$(sel),w=document.createElement('span');w.className='dwrap';i.before(w);w.append(i);const s=document.createElement('span');s.className='dshow';s.setAttribute('aria-hidden','true');w.append(s);['input','change','blur'].forEach(ev=>i.addEventListener(ev,syncDates))});
+function openOrder(id){
+  const ex=id&&orders.find(o=>o.id===id);
+  draft=ex?clone(ex):{id:newId(),no:0,name:'',phone:'',date:lastDate,slot:SLOTS[1],outlet:curOutlet||lastOutlet,status:'New',paid:0,payments:[],notes:'',items:[],created:Date.now(),ordered:todayStr(),via:curOutlet?'Walk-in at outlet':'HQ hotline',takenBy:(window.DJ_ME&&DJ_ME.name)||lsGet('cny-staff-name',''),createdBy:me};
+  draft.payments=clone(paysOf(draft));draft.ordered=orderedOf(draft);
+  lines=menu.map(m=>{const i=(draft.items||[]).find(x=>x.id===m.id);return i?clone(i):{id:m.id,name:m.name,unit:m.unit,price:+m.price,group:m.group,amt:m.amt,gunit:m.gunit,qty:0}});
+  (draft.items||[]).forEach(i=>{if(!lines.some(l=>l.id===i.id))lines.push(clone(i))});
+  $('#oName').value=draft.name;$('#oPhone').value=draft.phone||'';$('#oDate').value=draft.date||'';$('#oSlot').value=SLOTS.includes(draft.slot)?draft.slot:SLOTS[1];$('#oOutlet').value=draft.outlet||'';if(window.DJ_ME&&DJ_ME.role==='outlet'){$('#oOutlet').value=DJ_ME.outlet;$('#oOutlet').disabled=true}else $('#oOutlet').disabled=false;setTitle();
+  $('#oOrdered').value=draft.ordered||'';$('#oVia').value=draft.via||'';$('#oBy').value=draft.takenBy||'';$('#pAmt').value='';$('#pMethod').value=METHODS[0];$('#pDay').value=todayStr();pPend=[];$('#pPend').innerHTML='';$('#pAttL').hidden=!assets;renderPays();$('#oStatus').value=draft.status;$('#oNotes').value=draft.notes||'';
+  $('#oDel').hidden=!ex;$('#oDel').textContent='Delete';$('#oErr').textContent='';
+  renderLines();syncDates();$('#modal').hidden=false;setTimeout(()=>$('#oName').focus(),30);
+}
+function previewNo(){const out=$('#oOutlet').value,ex=orders.find(o=>o.id===draft.id);
+  return (ex&&ex.outlet===out)?ex.no:nextNo(out)}
+function setTitle(){if(!draft)return;const ex=orders.some(o=>o.id===draft.id),out=$('#oOutlet').value;
+  $('#mTitle').textContent=(ex?'Order 订单 ':'New order 新订单 ')+(out?ono({outlet:out,no:previewNo()}):'')}
+$('#oOutlet').addEventListener('input',setTitle);
+function renderLines(){
+  $('#oItems').innerHTML=lines.map((l,i)=>'<div class="it'+(l.qty>0?' on':'')+'" data-i="'+i+'"><div class="nm"><b>'+esc(l.name)+'</b><span>'+esc(l.unit||'')+' · '+money(l.price)+'</span>'+(isBird(l)?'<div class="xs"><label class="xo"><input type="checkbox" class="cutx"'+(isCut(l)?' checked':'')+'>Need cut 斩件</label>'+EXTRAS.map(([k,t])=>'<label class="xo"><input type="checkbox" data-x="'+k+'"'+(l[k]?' checked':'')+'>'+t+'</label>').join('')+'</div>':'')+'</div>'
+    +'<div class="step"><button type="button" data-d="-1" aria-label="Fewer '+esc(label(l))+'">−</button><input type="number" min="0" step="1" inputmode="numeric" value="'+(l.qty||0)+'" aria-label="Quantity of '+esc(label(l))+'"><button type="button" data-d="1" aria-label="More '+esc(label(l))+'">+</button></div>'
+    +'<div class="num lt">'+money(l.price*l.qty)+'</div></div>').join('');
+  renderSum();
+}
+function renderSum(){
+  const t=lines.reduce((a,l)=>a+l.price*(l.qty||0),0),p=draft?sumPays(draft.payments):0;
+  $('#oSum').innerHTML='<span>Total <b>'+money(t)+'</b></span><span>Paid '+money(Math.min(p,t))+'</span><span>Balance <b>'+money(Math.max(0,t-p))+'</b></span>';
+}
+$('#oItems').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const row=b.closest('.it'),l=lines[+row.dataset.i];
+  l.qty=Math.max(0,(+l.qty||0)+(+b.dataset.d));row.querySelector('.step input').value=l.qty;row.querySelector('.lt').textContent=money(l.price*l.qty);row.classList.toggle('on',l.qty>0);renderSum()});
+$('#oItems').addEventListener('input',e=>{const row=e.target.closest('.it');if(!row)return;const l=lines[+row.dataset.i];
+  if(e.target.classList.contains('cutx')){if(e.target.checked)l.cut='Cut 斩件';else delete l.cut;return}
+  if(e.target.dataset.x){if(e.target.checked)l[e.target.dataset.x]=true;else delete l[e.target.dataset.x];return}
+  l.qty=Math.max(0,Math.floor(+e.target.value||0));row.querySelector('.lt').textContent=money(l.price*l.qty);row.classList.toggle('on',l.qty>0);renderSum()});
+$('#oPayTop').onclick=()=>$('#oPayH').scrollIntoView({behavior:'smooth',block:'start'});
+$('#oVia').innerHTML=SOURCES.map(m=>opt(m)).join('');
+$('#pMethod').innerHTML=METHODS.map(m=>opt(m)).join('');
+function renderPays(){
+  const ps=draft.payments,ex=orders.some(o=>o.id===draft.id),tb=$('#oPayTop');tb.hidden=!ex;
+  if(ex){const t=lines.reduce((a,l)=>a+l.price*(l.qty||0),0),pd=sumPays(ps),st=pd<=0?'Unpaid':pd>=t-0.001?'Paid':'Deposit';
+    tb.innerHTML='<span><span class="chip '+st+'">'+T(st)+'</span> '+money(Math.min(pd,t))+' paid of 已付 / 总额 '+money(t)+(ps.length?' · '+ps.length+' payment'+(ps.length===1?'':'s')+', last '+esc(fmtDay(ps[ps.length-1].date))+' '+esc(ps[ps.length-1].method):'')+'</span><u>See payment history 查看付款记录 ↓</u>'}
+  $('#oPayH').textContent='Payment history 付款记录'+(ps.length?' ('+ps.length+' payment'+(ps.length===1?'':'s')+', '+money(sumPays(ps))+')':'');
+  $('#oPays').innerHTML=ps.length?ps.map((p,i)=>{const c=checkOf(draft,p);return '<div class="pay"><span>'+esc(payWhen(p))+' · '+esc(T(p.method))+' '+(savedPay(draft,p)?badge(draft,p):'<span class="chip Deposit">Not saved yet</span>')+(c?'<br>'+ckLine(draft,p):'')+'<br>'+thumbs(p.proofs)+attachBtn(draft,p)+'</span><b>'+money(p.amount)+'</b>'+ckBtns(draft,p)+(c&&c.state==='ok'?'':'<button type="button" class="ghost danger" data-rm="'+i+'" aria-label="Remove this payment">Remove</button>')+'</div>'}).join(''):'<p class="mut" style="margin:4px 0">No payments yet. 还没有付款。</p>';
+  renderSum();
+}
+function addPay(){
+  const a=Math.round((+$('#pAmt').value||0)*100)/100;if(a<=0)return false;
+  const d=$('#pDay').value||todayStr();
+  draft.payments.push({id:newId(),amount:a,method:$('#pMethod').value,date:d,at:Date.now(),proofs:pPend});
+  pPend=[];$('#pPend').innerHTML='';$('#pAmt').value='';renderPays();return true;
+}
+$('#pAdd').onclick=()=>{if(!addPay()){$('#oErr').textContent='Enter the amount received. 请填写收款金额。';$('#pAmt').focus()}else $('#oErr').textContent=''};
+$('#pAmt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPay()}});
+$('#pFull').onclick=()=>{const t=lines.reduce((a,l)=>a+l.price*(l.qty||0),0),bal=Math.max(0,t-sumPays(draft.payments));$('#pAmt').value=bal?bal.toFixed(2):'';$('#pAmt').focus()};
+$('#oPays').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;draft.payments.splice(+b.dataset.rm,1);renderPays()});
+function readForm(){
+  const o=clone(draft);o.name=$('#oName').value.trim();o.phone=$('#oPhone').value.trim();o.date=$('#oDate').value;o.slot=$('#oSlot').value;o.ordered=$('#oOrdered').value;o.via=$('#oVia').value;o.takenBy=$('#oBy').value.trim();if(o.takenBy)lsSet('cny-staff-name',o.takenBy);o.outlet=$('#oOutlet').value;
+  if(+$('#pAmt').value>0)addPay();o.payments=clone(draft.payments);o.paid=Math.round(sumPays(o.payments)*100)/100;o.status=$('#oStatus').value;o.notes=$('#oNotes').value.trim();
+  o.items=lines.filter(l=>l.qty>0).map(clone);return o;
+}
+const closeModal=()=>{$('#modal').hidden=true;draft=null};
+$('#of').addEventListener('submit',e=>{
+  e.preventDefault();const o=readForm();
+  if(!o.name){$('#oErr').textContent='Add the customer’s name. 请填写顾客姓名。';$('#oName').focus();return}
+  if(!o.items.length){$('#oErr').textContent='Add at least one item. 请至少选择一项食品。';return}
+  if(!o.date){$('#oErr').textContent='Pick a pickup date. 请选择领取日期。';$('#oDate').focus();return}
+  if(!o.outlet){$('#oErr').textContent='Choose the collection outlet. 请选择领取门市。';$('#oOutlet').focus();return}
+  if(!o.takenBy){$('#oErr').textContent='Add the name of who took this order. 请填写接单员工。';$('#oBy').focus();return}
+  const prev=orders.find(x=>x.id===o.id);if(!prev||prev.outlet!==o.outlet)o.no=nextNo(o.outlet);
+  o.updated=Date.now();lastDate=o.date;lastOutlet=o.outlet;const isNew=!orders.some(x=>x.id===o.id);
+  saveOrder(o);closeModal();toast((isNew?'Saved ':'Updated ')+ono(o)+' for '+o.name);
+});
+let delArm=0;
+$('#oDel').addEventListener('click',e=>{
+  if(Date.now()-delArm>3000){delArm=Date.now();e.target.textContent='Tap again to delete';setTimeout(()=>{e.target.textContent='Delete'},3000);return}
+  delArm=0;const old=orders.find(o=>o.id===draft.id);closeModal();if(!old)return;
+  delOrder(old.id);toast('Deleted '+ono(old),()=>saveOrder(old));
+});
+$('#oCopy').addEventListener('click',async()=>{
+  const o=readForm(),t=total(o),p=paidOf(o);
+  const txt='Hi '+(o.name||'there')+', thank you for your CNY 2027 order with Ding Jian 鼎尖 ('+ono(o)+'):\n'
+    +o.items.map(i=>'• '+i.qty+'× '+label(i)+' — '+money(i.price*i.qty)).join('\n')
+    +'\nTotal: '+money(t)+'\nPaid: '+money(p)+'\nBalance: '+money(t-p)
+    +'\nPickup: '+fmtDate(o.date)+(o.slot?', '+o.slot:'')+(o.outlet?'\nCollect at: '+o.outlet+' — '+outletAddr(o.outlet):'')+(o.notes?'\nNotes: '+o.notes:'')+'\nQuestions? Call 8028 8726\n\nGong xi fa cai! 恭喜发财';
+  try{await navigator.clipboard.writeText(txt);toast('Confirmation copied — paste into WhatsApp or SMS')}catch(e){toast("Couldn't copy here — try from the full page")}
+});
+let payOrder=null;
+$('#qMethod').innerHTML=METHODS.map(m=>opt(m)).join('');
+function renderQ(){
+  const o=payOrder,t=total(o),pd=sumPays(o.payments);
+  $('#qTitle').textContent='Payment 付款 '+ono(o);
+  $('#qWho').innerHTML='<b>'+esc(o.name)+'</b> <span class="mut">'+esc(itemsText(o))+'</span>';
+  $('#qSum').innerHTML='<span>Total <b>'+money(t)+'</b></span><span>Paid '+money(Math.min(pd,t))+'</span><span>Balance <b>'+money(Math.max(0,t-pd))+'</b></span>';
+  $('#qPays').innerHTML=o.payments.length?o.payments.map(p=>'<div class="pay"><span>'+esc(payWhen(p))+' · '+esc(T(p.method))+' '+badge(o,p)+(checkOf(o,p)?'<br>'+ckLine(o,p):'')+'<br>'+thumbs(p.proofs)+attachBtn(o,p)+'</span><b>'+money(p.amount)+'</b>'+ckBtns(o,p)+'</div>').join(''):'<p class="mut" style="margin:4px 0">No payments yet. 还没有付款。</p>';
+}
+function openPay(id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  payOrder=clone(o);payOrder.payments=clone(paysOf(o));
+  $('#qAmt').value='';$('#qMethod').value=METHODS[0];$('#qDay').value=todayStr();$('#qErr').textContent='';qPend=[];$('#qPend').innerHTML='';$('#qAttL').hidden=!assets;
+  renderQ();syncDates();$('#payModal').hidden=false;setTimeout(()=>$('#qAmt').focus(),30);
+}
+const closePay=()=>{$('#payModal').hidden=true;payOrder=null};
+$('#qFull').onclick=()=>{const bal=Math.max(0,total(payOrder)-sumPays(payOrder.payments));$('#qAmt').value=bal?bal.toFixed(2):'';$('#qAmt').focus()};
+$('#pf').addEventListener('submit',e=>{
+  e.preventDefault();const a=Math.round((+$('#qAmt').value||0)*100)/100;
+  if(a<=0){$('#qErr').textContent='Enter the amount received. 请填写收款金额。';$('#qAmt').focus();return}
+  const o=payOrder;o.payments.push({id:newId(),amount:a,method:$('#qMethod').value,date:$('#qDay').value||todayStr(),at:Date.now(),proofs:qPend});qPend=[];$('#qPend').innerHTML='';
+  o.paid=Math.round(sumPays(o.payments)*100)/100;o.updated=Date.now();
+  saveOrder(o);closePay();toast(money(a)+' '+(o.payments[o.payments.length-1].method)+' recorded for '+ono(o)+(payOf(o)==='Paid'?' — fully paid':''));
+});
+$('#qClose').onclick=closePay;$('#qCancel').onclick=closePay;
+$('#payModal').addEventListener('click',e=>{if(e.target.id==='payModal')closePay()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#payModal').hidden)closePay()});
+$('#mClose').onclick=closeModal;$('#oCancel').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+$('#newBtn').onclick=()=>openOrder();
+
+/* ---------- kitchen prep ---------- */
+const fmtN=n=>Number.isInteger(n)?String(n):n.toFixed(2).replace(/0$/,'');
+function renderPrep(){
+  const act=orders.filter(isActive),dates=[...new Set(act.map(o=>o.date).filter(Boolean))].sort();
+  const t=new Date(),today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const sel=$('#pDate'),first=!sel.dataset.k;
+  syncSelect(sel,[['','All dates 所有日期'],...dates.map(d=>[d,fmtDate(d)])]);
+  if(first&&dates.length)sel.value=dates.find(d=>d>=today)||'';
+  syncSelect($('#pOutlet'),[['','All outlets 所有门市'],...OUTLETS.map(o=>[o[0],o[0]])]);
+  if(curOutlet)$('#pOutlet').value=curOutlet;$('#pOutlet').disabled=!!curOutlet;
+  const d=sel.value,po=$('#pOutlet').value,list=act.filter(o=>(!d||o.date===d)&&(!po||o.outlet===po));
+  const groups={},order=[];
+  menu.forEach(m=>{const g=m.group||m.name;if(!groups[g]){groups[g]={gunit:unitFix(m.gunit),total:0,items:{}};order.push(g)}});
+  list.forEach(o=>(o.items||[]).forEach(i=>{const g=i.group||i.name;if(!groups[g]){groups[g]={gunit:unitFix(i.gunit),total:0,items:{}};order.push(g)}
+    const G=groups[g];G.total+=(+i.amt||1)*i.qty;const k=label(i);G.items[k]=(G.items[k]||0)+i.qty}));
+  let max=1;order.forEach(g=>Object.values(groups[g].items).forEach(q=>max=Math.max(max,q)));
+  $('#pGroups').innerHTML=order.map(g=>{const G=groups[g],its=Object.entries(G.items);
+    return '<div class="grp"><h3>'+esc(g)+'</h3><div class="big">'+fmtN(G.total)+' <small>'+esc(G.gunit)+'</small></div>'
+      +(G.total%1&&G.gunit!=='kg'?'<div class="mut">Prepare '+Math.ceil(G.total)+' '+esc(G.gunit)+'</div>':'')
+      +(its.length?its.map(([k,q])=>'<div class="row"><span>'+esc(k)+'</span><b>'+q+'</b><div class="track"><i style="width:'+(q/max*100).toFixed(1)+'%"></i></div></div>').join(''):'<div class="mut" style="margin-top:8px">None ordered 无订单</div>')+'</div>'}).join('');
+  const slots={};list.forEach(o=>{const k=(d?'':fmtDate(o.date)+' · ')+(o.slot||'No slot');(slots[k]=slots[k]||[]).push(o)});
+  const keys=Object.keys(slots).sort((a,b)=>cmp(slots[a][0],slots[b][0]));
+  $('#pSched').innerHTML=keys.length?keys.map(k=>'<div class="slot"><b>'+esc(k)+'</b><ul>'+slots[k].sort(cmp).map(o=>{const p=payOf(o);
+    return '<li><span class="no">'+ono(o)+'</span> <b>'+esc(o.name)+'</b>'+(o.outlet&&!po?' <span class="mut">@ '+esc(o.outlet)+'</span>':'')+' — '+esc(itemsText(o))+' <span class="chip '+p+'">'+(p==='Paid'?T('Paid'):money(total(o)-paidOf(o))+' due 未付')+'</span>'+(o.status==='Collected'?' <span class="mut">collected</span>':o.status==='Ready'?' <span class="mut">ready</span>':'')+'</li>'}).join('')+'</ul></div>').join(''):'<p class="mut">No orders for this date and outlet. 此日期和门市没有订单。</p>';
+}
+$('#pDate').addEventListener('input',renderPrep);$('#pOutlet').addEventListener('input',renderPrep);
+
+/* ---------- menu editor ---------- */
+function renderMenu(){
+  $('#mBody').innerHTML=menuDraft.map((m,i)=>'<tr data-i="'+i+'">'
+    +'<td><input data-k="name" value="'+esc(m.name)+'" aria-label="Item name"></td>'
+    +'<td><input data-k="unit" value="'+esc(m.unit)+'" aria-label="Portion"></td>'
+    +'<td><input data-k="price" type="number" min="0" step="0.5" inputmode="decimal" value="'+esc(m.price)+'" aria-label="Price"></td>'
+    +'<td><input data-k="group" value="'+esc(m.group)+'" aria-label="Prep group"></td>'
+    +'<td><div class="amt"><input data-k="amt" type="number" min="0" step="0.25" value="'+esc(m.amt)+'" aria-label="Counts as"><input data-k="gunit" value="'+esc(m.gunit)+'" aria-label="Prep unit"></div></td>'
+    +'<td><button class="ghost danger rm" aria-label="Remove '+esc(label(m))+'">Remove</button></td></tr>').join('');
+}
+$('#mBody').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const m=menuDraft[+e.target.closest('tr').dataset.i];m[k]=['price','amt'].includes(k)?(+e.target.value||0):e.target.value});
+$('#mBody').addEventListener('click',e=>{if(!e.target.closest('.rm'))return;menuDraft.splice(+e.target.closest('tr').dataset.i,1);renderMenu()});
+$('#addItem').onclick=()=>{menuDraft.push({id:'i'+newId(),name:'',unit:'',price:0,group:'',amt:1,gunit:'pcs'});renderMenu();$('#mBody tr:last-child input').focus()};
+$('#saveMenu').onclick=()=>{const m=menuDraft.filter(x=>x.name.trim()).map(x=>({...x,name:x.name.trim(),group:(x.group||x.name).trim()}));if(!m.length){toast('Keep at least one item');return}menuDraft=clone(m);saveMenu(m);renderMenu()};
+
+/* ---------- views ---------- */
+function show(v){
+  view=['orders','prep','payments','sales','menu'].includes(v)?v:'orders';
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  $('#vOrders').hidden=view!=='orders';$('#vPrep').hidden=view!=='prep';$('#vMenu').hidden=view!=='menu';$('#vPay').hidden=view!=='payments';$('#vSales').hidden=view!=='sales';
+  if(view==='menu'){menuDraft=clone(menu);renderMenu()}
+  if(view==='prep')renderPrep();
+  if(view==='payments')renderPayments();
+  if(view==='sales')renderSales();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=(curOutlet?slug(curOutlet)+'-':'')+b.dataset.v;if(location.hash==='#'+h)route();else location.hash=h});
+function route(){
+  const h=location.hash.slice(1).toLowerCase();let o='',v=h;
+  for(const [n] of OUTLETS){const s=slug(n);if(h===s||h.startsWith(s+'-')){o=n;v=h.slice(s.length+1);break}}
+  if(o!==curOutlet){$('#fOutlet').value=o;$('#pOutlet').value=o}
+  curOutlet=o;$('#outletBar').hidden=!o;
+  if(o){$('#obName').textContent=o+' outlet';$('#obAddr').textContent=outletAddr(o)}
+  show(v);render();
+}
+window.addEventListener('hashchange',route);
+$('#obAll').onclick=()=>{location.hash=view};
+$('#oLinks').innerHTML=OUTLETS.map(([n,a])=>'<tr><td><b>'+esc(n)+'</b></td><td class="mut">'+esc(a)+'</td><td><code>'+esc(BASE_URL+'#'+slug(n))+'</code></td><td><button class="ghost cp" data-u="'+esc(BASE_URL+'#'+slug(n))+'">Copy link</button></td></tr>').join('');
+$('#oLinks').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copied — send it to the outlet')}catch(x){toast("Couldn't copy here — select the link and copy it")}});
+
+function allPays(){
+  const out=[];orders.forEach(o=>{if(!isActive(o)&&!paysOf(o).length)return;paysOf(o).forEach(p=>out.push({...p,o}))});
+  return out.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));
+}
+let yFirst=true;
+function renderPayments(){
+  const all=allPays(),dates=[...new Set(all.map(p=>p.date||'none'))].sort().reverse();
+  syncSelect($('#yDate'),[['','All days 所有日期'],...dates.map(d=>[d,d==='none'?'Date not recorded 未记录日期':fmtDay(d)])]);
+  if(yFirst){yFirst=false;if(dates.includes(todayStr()))$('#yDate').value=todayStr()}
+  syncSelect($('#yOutlet'),[['','All outlets 所有门市'],...OUTLETS.map(o=>[o[0],o[0]])]);
+  if(curOutlet)$('#yOutlet').value=curOutlet;$('#yOutlet').disabled=!!curOutlet;
+  syncSelect($('#yMethod'),[['','All methods 所有付款方式'],...METHODS.map(m=>[m,T(m)]),['Not recorded',T('Not recorded')]]);
+  const d=$('#yDate').value,ou=$('#yOutlet').value,mt=$('#yMethod').value,ck=$('#yCheck').value;
+  const stOf=p=>{const c=checkOf(p.o,p);return c?c.state:'pending'};
+  const list=all.filter(p=>(!d||(p.date||'none')===d)&&(!ou||p.o.outlet===ou)&&(!mt||p.method===mt)&&(!ck||stOf(p)===ck));
+  const tot=sumPays(list),by={};list.forEach(p=>by[p.method]=(by[p.method]||0)+(+p.amount||0));
+  const sv=st=>sumPays(list.filter(p=>stOf(p)===st)),sn=st=>list.filter(p=>stOf(p)===st).length;
+  $('#yTot').innerHTML='<div class="pt main"><b>'+money(tot)+'</b><small>'+list.length+' payment'+(list.length===1?'':'s')+' recorded 笔付款</small></div>'
+    +'<div class="pt" style="border-top-color:var(--ok)"><b>'+money(sv('ok'))+'</b><small>Confirmed received 确认已收 · '+sn('ok')+'</small></div>'
+    +'<div class="pt"><b>'+money(sv('pending'))+'</b><small>To check 待核对 · '+sn('pending')+'</small></div>'
+    +(sn('missing')?'<div class="pt" style="border-top-color:var(--red)"><b>'+money(sv('missing'))+'</b><small>Not received 未收到 · '+sn('missing')+'</small></div>':'')
+    +Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([m,v])=>'<div class="pt"><b>'+money(v)+'</b><small>'+esc(m)+'</small><div class="pbar"><i style="width:'+(tot?v/tot*100:0).toFixed(1)+'%"></i></div></div>').join('');
+  $('#yBody').innerHTML=list.map(p=>'<tr data-id="'+esc(p.o.id)+'"><td>'+esc(payWhen(p))+'</td><td><span class="no">'+esc(ono(p.o))+'</span></td><td><b>'+esc(p.o.name)+'</b>'+(p.o.phone?'<br><span class="mut">'+esc(p.o.phone)+'</span>':'')+'</td><td>'+esc(p.o.outlet||'—')+'</td><td>'+esc(T(p.method))+'</td><td class="num"><b>'+money(p.amount)+'</b></td><td>'+(thumbs(p.proofs)||'<span class="mut">None 无</span>')+'<br>'+attachBtn(p.o,p)+'</td><td>'+badge(p.o,p)+(checkOf(p.o,p)?'<br>'+ckLine(p.o,p):'')+'<div class="acts" style="margin-top:6px">'+ckBtns(p.o,p)+'</div></td></tr>').join('');
+  const pn=list.filter(p=>!checkOf(p.o,p)&&savedPay(p.o,p));$('#yAll').hidden=!isHQ||!pn.length;$('#yAll').textContent='Confirm all '+pn.length+' 全部确认';
+  $('#yRole').textContent=(isHQ?'You can confirm payments. 您可以确认付款。':'Only HQ can confirm payments. 只有总部可以确认付款。 You can see what has been confirmed.');
+  $('#yEmpty').hidden=!!list.length;
+  window._yList=list;
+}
+$('#yBody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openOrder(tr.dataset.id)});
+let allArm=0;
+$('#yAll').addEventListener('click',async e=>{
+  const pn=(window._yList||[]).filter(p=>!checkOf(p.o,p)&&savedPay(p.o,p));if(!pn.length)return;
+  if(Date.now()-allArm>3000){allArm=Date.now();e.target.textContent='Tap again to confirm '+pn.length+' payments ('+money(sumPays(pn))+')';setTimeout(()=>renderPayments(),3000);return}
+  allArm=0;for(const p of pn)await setCheck(p.o.id,p.id,'ok');toast(pn.length+' payments confirmed');
+});
+['#yDate','#yOutlet','#yMethod','#yCheck'].forEach(x=>$(x).addEventListener('input',renderPayments));
+$('#yCopy').addEventListener('click',async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['Date received','Time','Order no','Customer','Phone','Outlet','Method','Amount','Screenshots','HQ check','Checked by','Checked at'],...(window._yList||[]).map(p=>[p.date||'',p.at&&p.date===dstr(new Date(p.at))?new Date(p.at).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'',ono(p.o),p.o.name,p.o.phone,p.o.outlet,p.method,(+p.amount).toFixed(2),(p.proofs||[]).length,(c=>c?(c.state==='ok'?'Confirmed received':'Not received'):'To check')(checkOf(p.o,p)),(c=>c?nm(c.by):'')(checkOf(p.o,p)),(c=>c?ckTime(c):'')(checkOf(p.o,p))])];
+  try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));toast('Payments copied — paste into Sheets or Excel')}catch(e){toast("Couldn't copy here — try from the full page")}});
+function salesRows(){
+  const d=$('#sDate').value,fv=$('#sVia').value;
+  const list=orders.filter(o=>isActive(o)&&(!d||o.date===d)&&(!fv||(o.via||'Not recorded')===fv)&&(!curOutlet||o.outlet===curOutlet));
+  const groups=[];menu.forEach(m=>{const g=m.group||m.name;if(!groups.some(x=>x.g===g))groups.push({g,u:unitFix(m.gunit)})});
+  const outs=(curOutlet?[curOutlet]:OUTLETS.map(o=>o[0])).concat(list.some(o=>!o.outlet)?['No outlet']:[]);
+  const rows=outs.map(n=>{const os=list.filter(o=>(o.outlet||'No outlet')===n);const row={n,cnt:os.length,sales:0,paid:0,conf:0,qty:{}};
+    os.forEach(o=>{row.sales+=total(o);row.paid+=paidOf(o);paysOf(o).forEach(p=>{const c=checkOf(o,p);if(c&&c.state==='ok')row.conf+=+p.amount||0});
+      (o.items||[]).forEach(i=>{const g=i.group||i.name;if(!groups.some(x=>x.g===g))groups.push({g,u:unitFix(i.gunit)});row.qty[g]=(row.qty[g]||0)+(+i.amt||1)*i.qty})});
+    row.conf=Math.min(row.conf,row.paid);return row});
+  return {rows,groups};
+}
+function renderSales(){
+  const dates=[...new Set(orders.filter(isActive).map(o=>o.date).filter(Boolean))].sort();
+  syncSelect($('#sDate'),[['','All pickup dates 所有领取日期'],...dates.map(d=>[d,fmtDate(d)])]);
+  syncSelect($('#sVia'),[['','Taken via: all 所有下单方式'],...SOURCES.map(x=>[x,T(x)]),['Not recorded',T('Not recorded')]]);
+  const {rows,groups}=salesRows(),SUM=k=>rows.reduce((a,r)=>a+r[k],0);
+  const ts=SUM('sales'),tp=SUM('paid'),tc=SUM('conf'),tn=SUM('cnt');
+  $('#sTot').innerHTML='<div class="pt main"><b>'+money(ts)+'</b><small>Total sales 总销售 · '+tn+' order'+(tn===1?'':'s')+'</small></div>'
+    +'<div class="pt"><b>'+money(tp)+'</b><small>Collected 已收款</small></div>'
+    +'<div class="pt" style="border-top-color:var(--ok)"><b>'+money(tc)+'</b><small>Confirmed by BackOffice</small></div>'
+    +'<div class="pt" style="border-top-color:var(--red)"><b>'+money(ts-tp)+'</b><small>Balance due 未付余额</small></div>';
+  const max=Math.max(1,...rows.map(r=>r.sales)),sorted=rows.slice().sort((a,b)=>b.sales-a.sales);
+  const pc=(v)=>(v/max*100).toFixed(2)+'%';
+  $('#sBars').innerHTML=sorted.map(r=>'<div class="sb"><span><b style="text-align:start">'+esc(r.n)+'</b> <span class="mut">· '+r.cnt+'</span></span><div class="tr" title="'+esc(r.n)+'"><i class="c" style="width:'+pc(r.conf)+'"></i><i class="p" style="width:'+pc(r.paid-r.conf)+'"></i><i class="d" style="width:'+pc(r.sales-r.paid)+'"></i></div><b>'+money(r.sales)+'</b></div>').join('');
+  const fq=n=>n?fmtN(n):'—';
+  $('#sHead').innerHTML='<tr><th>Outlet 门市</th><th class="num">Orders 订单</th><th class="num">Sales 销售</th><th class="num">Collected 已收款</th><th class="num">Confirmed 已确认</th><th class="num">Balance due 未付余额</th>'+groups.map(g=>'<th class="num">'+esc(g.g)+(g.u?' ('+esc(g.u)+')':'')+'</th>').join('')+'</tr>';
+  $('#sBody').innerHTML=sorted.map(r=>'<tr><td><b>'+esc(r.n)+'</b></td><td class="num">'+r.cnt+'</td><td class="num"><b>'+money(r.sales)+'</b></td><td class="num">'+money(r.paid)+'</td><td class="num">'+money(r.conf)+'</td><td class="num">'+money(r.sales-r.paid)+'</td>'+groups.map(g=>'<td class="num">'+fq(r.qty[g.g]||0)+'</td>').join('')+'</tr>').join('');
+  $('#sFoot').innerHTML=rows.length>1?'<tr><td>Total 总计</td><td class="num">'+tn+'</td><td class="num">'+money(ts)+'</td><td class="num">'+money(tp)+'</td><td class="num">'+money(tc)+'</td><td class="num">'+money(ts-tp)+'</td>'+groups.map(g=>'<td class="num">'+fq(rows.reduce((a,r)=>a+(r.qty[g.g]||0),0))+'</td>').join('')+'</tr>':'';
+}
+['#sDate','#sVia'].forEach(x=>$(x).addEventListener('input',renderSales));
+$('#sCopy').addEventListener('click',async()=>{const {rows,groups}=salesRows(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const out=[['Outlet','Orders','Sales','Collected','Confirmed by BackOffice','Balance due',...groups.map(g=>g.g+(g.u?' ('+g.u+')':''))],...rows.map(r=>[r.n,r.cnt,r.sales.toFixed(2),r.paid.toFixed(2),r.conf.toFixed(2),(r.sales-r.paid).toFixed(2),...groups.map(g=>r.qty[g.g]||0)])];
+  try{await navigator.clipboard.writeText(out.map(r=>r.map(q).join(',')).join('\n'));toast('Sales copied — paste into Sheets or Excel')}catch(e){toast("Couldn't copy here — try from the full page")}});
+function render(){renderFigs();renderOrders();if(view==='prep')renderPrep();if(view==='payments')renderPayments();if(view==='sales')renderSales()}
+
+/* ---------- start ---------- */
+function goLocal(){
+  local=true;loaded=true;isHQ=true;checks=lsGet('cny-checks-v1',{});orders=lsGet('cny-orders-v1',[]);const m=lsGet('cny-menu-v1',null);if(Array.isArray(m)&&m.length)menu=fixMenu(m);
+  $('#saveMode').textContent='Not connected to the server — orders are only being kept in this browser. Check your connection and reload.';
+  render();
+}
+route();
+const timer=setTimeout(()=>{if(!loaded)$('#empty').textContent='Still connecting to your saved orders…'},10000);
+const use=window.claude&&window.claude.use;
+if(!use){clearTimeout(timer);goLocal()}
+else window.claude.use('db').then(d=>{
+  if(!d){clearTimeout(timer);goLocal();return}
+  db=d;$('#saveMode').textContent='Orders save automatically and show the same on every device you open this page on.';
+  db.collection('orders').onSnapshot(s=>{clearTimeout(timer);loaded=true;orders=s.docs.map(x=>clone(x.data()));render()},
+    ()=>{clearTimeout(timer);$('#empty').textContent="Couldn't load saved orders. Check your connection; they'll appear when it's back."});
+  db.collection('checks').onSnapshot(s=>{const c={};s.docs.forEach(x=>{const v=x.data();if(v&&v.key)c[v.key]=clone(v)});checks=c;render();rerenderOpen();resolveNames()},()=>{});
+  window.claude.use('user').then(async u=>{if(!u)return;userNs=u;try{isHQ=!!(await u.canEdit())}catch(e){}try{me=(await u.id())||''}catch(e){}render();rerenderOpen();resolveNames()}).catch(()=>{});
+  db.doc('config/menu').onSnapshot(s=>{if(s.exists){const it=(s.data()||{}).items;if(Array.isArray(it)&&it.length)menu=fixMenu(clone(it))}render()},()=>{});
+}).catch(()=>{clearTimeout(timer);goLocal()});
+if(use)window.claude.use('assets').then(a=>{assets=a||null;render();if(draft||payOrder)rerenderOpen()}).catch(()=>{});
+}
+</script>
+</body></html>

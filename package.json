@@ -1,0 +1,17 @@
+{
+  "name": "dingjian-cny-orders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ding Jian CNY 2027 pre-order book: orders, kitchen prep, payments, sales by outlet",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "DJ_MEMORY_STORE=1 HQ_PIN=8888 STAFF_PIN=1234 node dev-server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/blob": "^1.0.0"
+  }
+}

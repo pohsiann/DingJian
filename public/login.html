@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Ding Jian CNY 2027 orders</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0b);--ink:light-dark(#24100f,#f7ebe8);--mut:light-dark(#7d5f5b,#c2a6a2);--line:light-dark(#f0dfdc,#3d2527);--red:#b5121b;--deep:#6d0710;--gold:#f5b800}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;background:var(--red);background-image:radial-gradient(circle at 90% -10%,#e0312b 0,transparent 45%),radial-gradient(circle at 0 110%,var(--deep) 0,transparent 55%)}
+.card{background:var(--bg);width:min(440px,100%);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.logo{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 0 0 2px rgba(245,184,0,.6)}
+h1{font:700 26px/1.15 "Noto Serif SC",Georgia,serif;margin:18px 0 4px}
+p{margin:0 0 16px;color:var(--mut);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-top:12px}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;font-size:16px;margin-top:4px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{width:100%;margin-top:18px;min-height:50px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+button[disabled]{opacity:.6}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:1.4em;margin-top:10px}
+</style></head><body>
+<form class="card" id="f" novalidate>
+  <img class="logo" src="/logo.jpg" width="1100" height="409" alt="鼎尖 Ding Jian Hong Kong Style Charcoal Roasted">
+  <h1>CNY 2027 orders</h1>
+  <p>Staff sign in. 员工登录</p>
+  <label>Where do you work? 您在哪里工作？<select id="who" required></select></label>
+  <label>Your name 您的名字<input id="name" autocomplete="name" maxlength="40"></label>
+  <label>PIN 密码<input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></label>
+  <button id="go" type="submit">Sign in 登录</button>
+  <div class="err" id="err" role="alert"></div>
+</form>
+<script>
+{
+const OUTLETS=['Bukit Batok','Yishun','Compassvale','Serangoon North','Woodlands','Tuas','Bedok Reservoir','Bukit Panjang'];
+const $=s=>document.querySelector(s);
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('#who').innerHTML='<option value="">Choose…</option><option value="HQ">HQ / Back office</option>'+OUTLETS.map(o=>'<option>'+o+'</option>').join('');
+let last={};try{last=JSON.parse(localStorage.getItem('dj-login')||'{}')}catch(e){}
+if(last.who)$('#who').value=last.who;if(last.name)$('#name').value=last.name;
+const h=location.hash.slice(1);const fromHash=OUTLETS.find(o=>h===slug(o)||h.startsWith(slug(o)+'-'));if(fromHash)$('#who').value=fromHash;
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();const who=$('#who').value,name=$('#name').value.trim(),pin=$('#pin').value.trim();
+  if(!who){$('#err').textContent='Choose where you work.';return}
+  if(!name){$('#err').textContent='Enter your name.';$('#name').focus();return}
+  if(!pin){$('#err').textContent='Enter your PIN.';$('#pin').focus();return}
+  $('#go').disabled=true;$('#err').textContent='';
+  try{
+    const r=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({who,name,pin})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Could not sign in');
+    try{localStorage.setItem('dj-login',JSON.stringify({who,name}))}catch(x){}
+    location.href='/'+(who==='HQ'?'':'#'+slug(who));
+  }catch(x){$('#err').textContent=x.message;$('#pin').value='';$('#pin').focus()}
+  finally{$('#go').disabled=false}
+});
+}
+</script>
+</body></html>

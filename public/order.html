@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ding Jian CNY 2027 pre-order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0b);--ink:light-dark(#24100f,#f7ebe8);--mut:light-dark(#7d5f5b,#c2a6a2);--line:light-dark(#f0dfdc,#3d2527);--card:light-dark(#fdf6f5,#211213);--red:#b5121b;--deep:#6d0710;--gold:#f5b800;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC",Georgia,serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--red);color:#fff;background-image:radial-gradient(circle at 92% -20%,#e0312b 0,transparent 45%),radial-gradient(circle at 0 120%,var(--deep) 0,transparent 55%);padding:22px 0 26px}
+.logo{width:min(380px,100%);height:auto;border-radius:14px;box-shadow:0 0 0 2px rgba(245,184,0,.6);display:block}
+.top h1{font-size:clamp(30px,6vw,44px);margin-top:18px}.top h1 small{display:block;font-size:.6em;color:var(--gold);margin-top:6px}
+.top p{margin:10px 0 0;color:#ffe3de}.top b{color:var(--gold)}
+</style>
+<header class="top"><div class="wrap">
+  <img class="logo" src="logo.jpg" width="1100" height="409" alt="鼎尖 Ding Jian Hong Kong Style Charcoal Roasted 港式炭烧烧腊">
+  <h1>Chinese New Year pre-order<small>2027 新春预订</small></h1>
+  <p>Choose your items and collection outlet, then send your order to us on WhatsApp. 选好食品和领取地点，再用 WhatsApp 发送订单。<br>Order hotline 订购热线 <b>8028 8726</b></p>
+</div></header>
+
+<style>
+main{padding:22px 0 120px}
+section{margin-bottom:26px}
+h2{font-size:24px;margin-bottom:10px}h2 span{font-size:16px;color:var(--mut);font-family:Inter,sans-serif;font-weight:500;margin-left:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}
+.it.on{border-color:var(--gold);background:light-dark(#fff8e0,#2a2108)}
+.it b{display:block;font-size:16px}.it .zh{font-family:"Noto Serif SC",serif;font-weight:700}.it small{color:var(--mut);font-size:14px}
+.it .pr{color:var(--red);font-weight:700}:root[data-theme=dark] .it .pr{color:#ff8a84}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.step output{width:34px;text-align:center;font-weight:700;font-size:18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.g2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,label select,label textarea{margin-top:4px;color:var(--ink);font-weight:400}
+.full{grid-column:1/-1}
+.addr{font-size:14px;color:var(--mut);margin-top:6px;min-height:1.3em}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px}
+.note ol{margin:6px 0 0;padding-left:20px}
+</style>
+<main><div class="wrap">
+  <section>
+    <h2>1. Choose items <span>选择食品</span></h2>
+    <div id="items"></div>
+  </section>
+  <section>
+    <h2>2. Collection <span>领取</span></h2>
+    <div class="g2">
+      <label class="full">Collection outlet 领取地点<select id="outlet"></select><div class="addr" id="addr"></div></label>
+      <label>Pickup date 领取日期<input id="date" type="date"></label>
+      <label>Pickup time 领取时间<select id="slot"></select></label>
+    </div>
+  </section>
+  <section>
+    <h2>3. Your details <span>您的资料</span></h2>
+    <div class="g2">
+      <label>Name 姓名<input id="name" autocomplete="name"></label>
+      <label>Mobile 手机号码<input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label class="full">Notes 备注 (optional)<textarea id="notes" rows="2" placeholder="e.g. chop the duck, sauce separate 例如：鸭要斩件"></textarea></label>
+    </div>
+  </section>
+  <section class="note">
+    <b>How it works 订购流程</b>
+    <ol>
+      <li>Tap <b>Send order on WhatsApp</b>. Your order will be typed out for you; just press send. 按"用 WhatsApp 发送订单"，再按发送。</li>
+      <li>Our staff will reply to confirm and give you payment details. 我们会回复确认订单及付款方式。</li>
+      <li>After paying, send your payment screenshot in the same chat. 付款后，请在同一对话中发送付款截图。</li>
+    </ol>
+    <p style="margin:8px 0 0">Your order is confirmed only after we reply. 订单以我们回复确认为准。</p>
+  </section>
+</div></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1.5px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:12px;align-items:center}
+.tot{flex:1}.tot small{display:block;color:var(--mut);font-size:13px}.tot b{font-size:24px;font-variant-numeric:tabular-nums}
+.send{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:12px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
+.send[aria-disabled=true]{background:var(--line);color:var(--mut);pointer-events:auto}
+.err{color:var(--red);font-weight:600;font-size:14px;margin-top:4px}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="tot"><small id="cnt">No items yet 未选食品</small><b id="total">$0.00</b><div class="err" id="err"></div></div>
+  <a id="send" class="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Send order on WhatsApp<br>用 WhatsApp 发送</a>
+</div></div>
+
+<script>
+{
+const WA='6580288726';
+const MENU=[
+  {id:'d1',en:'Dang Gui duck (whole)',zh:'当归鸭（整只）',price:55},
+  {id:'d2',en:'Dang Gui duck (half)',zh:'当归鸭（半只）',price:30},
+  {id:'c1',en:'Roasted chicken (whole)',zh:'烧鸡（整只）',price:32},
+  {id:'p2',en:'Roast pork (1kg)',zh:'烧肉（1公斤）',price:60},
+  {id:'p1',en:'Roast pork (500g)',zh:'烧肉（500克）',price:32},
+  {id:'s2',en:'Char siew (1kg)',zh:'叉烧（1公斤）',price:60},
+  {id:'s1',en:'Char siew (500g)',zh:'叉烧（500克）',price:32},
+  {id:'sp',en:'Suckling pig (whole)',zh:'乳猪（整只）',price:228}];
+const OUTLETS=[
+  ['Bukit Batok','Blk 440 Bukit Batok West Ave 8, #01-01, S650440'],
+  ['Yishun','Blk 317 Yishun Ave 9, #01-01, S760317'],
+  ['Compassvale','275D Compassvale Link, #01-01, S544275'],
+  ['Serangoon North','147 Serangoon North Ave 1, #01-419, S550147'],
+  ['Woodlands','304 Woodlands Street 31, #01-125, S730304'],
+  ['Tuas','21 Tuas Ave 13, S638988'],
+  ['Bedok Reservoir','740 Bedok Reservoir Road, #01-3143, S470740'],
+  ['Bukit Panjang','101 Bukit Panjang Road, #01-04, Senja-Cashew Community Club, S679910']];
+const SLOTS=['9–11am','11am–1pm','1–3pm','3–5pm','5–7pm','7–9pm'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2);
+const qty={};MENU.forEach(m=>qty[m.id]=0);
+let saved={};try{saved=JSON.parse(localStorage.getItem('dj-cust')||'{}')}catch(e){}
+
+$('#items').innerHTML=MENU.map(m=>'<div class="it" data-id="'+m.id+'"><div><b>'+esc(m.en)+'</b><span class="zh">'+esc(m.zh)+'</span> <small>· <span class="pr">'+money(m.price)+'</span></small></div>'
+  +'<div class="step"><button type="button" data-d="-1" aria-label="Fewer '+esc(m.en)+'">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="More '+esc(m.en)+'">+</button></div></div>').join('');
+$('#outlet').innerHTML='<option value="">Choose outlet 选择领取地点…</option>'+OUTLETS.map(o=>'<option>'+esc(o[0])+'</option>').join('');
+$('#slot').innerHTML='<option value="">Choose time 选择时间…</option>'+SLOTS.map(s=>'<option>'+s+'</option>').join('');
+const t=new Date(),today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+$('#date').min=today;
+['name','phone'].forEach(k=>{if(saved[k])$('#'+k).value=saved[k]});
+
+$('#items').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const row=b.closest('.it'),id=row.dataset.id;
+  qty[id]=Math.max(0,Math.min(50,qty[id]+(+b.dataset.d)));row.querySelector('output').textContent=qty[id];row.classList.toggle('on',qty[id]>0);update()});
+['#outlet','#date','#slot','#name','#phone','#notes'].forEach(s=>$(s).addEventListener('input',update));
+
+function fmtDate(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function missing(){
+  const n=MENU.filter(m=>qty[m.id]>0).length;
+  if(!n)return 'Add at least one item 请选择食品';
+  if(!$('#outlet').value)return 'Choose a collection outlet 请选择领取地点';
+  if(!$('#date').value)return 'Choose a pickup date 请选择领取日期';
+  if(!$('#slot').value)return 'Choose a pickup time 请选择领取时间';
+  if(!$('#name').value.trim())return 'Enter your name 请填写姓名';
+  if($('#phone').value.replace(/\D/g,'').length<8)return 'Enter your mobile number 请填写手机号码';
+  return '';
+}
+function update(){
+  const sel=MENU.filter(m=>qty[m.id]>0),tot=sel.reduce((a,m)=>a+m.price*qty[m.id],0),n=sel.reduce((a,m)=>a+qty[m.id],0);
+  $('#total').textContent=money(tot);$('#cnt').textContent=n?n+' item'+(n===1?'':'s')+' · '+n+' 件':'No items yet 未选食品';
+  const o=OUTLETS.find(x=>x[0]===$('#outlet').value);$('#addr').textContent=o?o[1]:'';
+  const miss=missing(),a=$('#send');a.setAttribute('aria-disabled',miss?'true':'false');
+  if(!miss){
+    $('#err').textContent='';
+    const msg='Hi Ding Jian, I would like to place a CNY 2027 pre-order 新春预订:\n\n'
+      +sel.map(m=>'• '+qty[m.id]+' × '+m.en+' '+m.zh+' — '+money(m.price*qty[m.id])).join('\n')
+      +'\n\nTotal 总额: '+money(tot)
+      +'\nCollect at 领取地点: '+o[0]+' ('+o[1]+')'
+      +'\nPickup 领取: '+fmtDate($('#date').value)+', '+$('#slot').value
+      +'\nName 姓名: '+$('#name').value.trim()+'\nMobile 手机: '+$('#phone').value.trim()
+      +($('#notes').value.trim()?'\nNotes 备注: '+$('#notes').value.trim():'')
+      +'\n\nPlease confirm my order and send payment details. 请确认订单及提供付款方式。';
+    a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  } else a.href='#';
+}
+$('#send').addEventListener('click',e=>{
+  const miss=missing();
+  if(miss){e.preventDefault();$('#err').textContent=miss;return}
+  $('#err').textContent='';
+  try{localStorage.setItem('dj-cust',JSON.stringify({name:$('#name').value.trim(),phone:$('#phone').value.trim()}))}catch(x){}
+});
+update();
+}
+</script>
+</body></html>

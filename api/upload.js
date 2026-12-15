@@ -1,0 +1,38 @@
+// Payment screenshot upload. Body: the raw file. Header x-file-type: its MIME type.
+// Stored in Vercel Blob (connect a Blob store to the project in Vercel > Storage).
+import crypto from 'node:crypto';
+import { send, fail, readRaw, onlyMethods, httpError } from '../lib/http.js';
+import { requireSession } from '../lib/auth.js';
+
+const TYPES = {
+  'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif',
+  'image/heic': 'heic', 'image/heif': 'heif', 'application/pdf': 'pdf',
+};
+
+const mem = globalThis.__djFiles || (globalThis.__djFiles = new Map());
+
+export default async function handler(req, res) {
+  try {
+    onlyMethods(req, ['POST']);
+    requireSession(req);
+    const type = String(req.headers['x-file-type'] || '').toLowerCase();
+    const ext = TYPES[type];
+    if (!ext) throw httpError(415, 'Please upload a photo (JPG, PNG, WebP, HEIC) or a PDF.');
+    const buf = await readRaw(req);
+    if (!buf.length) throw httpError(400, 'Empty file');
+    const name = `payments/${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
+
+    if (process.env.DJ_MEMORY_STORE === '1') {
+      const id = crypto.randomUUID();
+      mem.set(id, { type, buf });
+      return send(res, 200, { id, url: `/api/file?id=${id}`, contentType: type, sizeBytes: buf.length });
+    }
+
+    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+      throw httpError(500, 'File storage not connected. In Vercel, open Storage and add a Blob store to this project.');
+    }
+    const { put } = await import('@vercel/blob');
+    const blob = await put(name, buf, { access: 'public', contentType: type, addRandomSuffix: true });
+    send(res, 200, { id: blob.url, url: blob.url, contentType: type, sizeBytes: buf.length });
+  } catch (e) { fail(res, e); }
+}
