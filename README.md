@@ -27,7 +27,6 @@ These rules are checked on the server, not just hidden on screen.
 1. **Import the project.** In Vercel, go to **Add New → Project** and import `pohsiann/DingJian`. Leave Framework Preset as **Other** and the build settings empty, then deploy. The first deploy will load, but sign-in won't work until steps 2 and 3 are done.
 2. **Add storage.** Open the project's **Storage** tab:
    - **Create Database → Neon (Postgres)**, free plan, region Singapore if offered, then connect it to this project. This adds `DATABASE_URL`. The app creates its table automatically on first use.
-   - **Create → Blob**, choose **Public** access, then connect it to this project. This adds `BLOB_READ_WRITE_TOKEN`, used for payment screenshots.
 3. **Set the PINs.** Go to **Settings → Environment Variables** and add:
 
    | Name | Example | Notes |
@@ -53,7 +52,7 @@ Staff stay signed in for 30 days on each device. To sign everyone out (for examp
 ## Good to know
 
 - Pages refresh every 5 seconds, so orders from other outlets appear without reloading.
-- Payment screenshots are stored in Vercel Blob with long random addresses. Anyone who has a screenshot's exact address can open it, but the addresses aren't listed anywhere public.
+- Payment screenshots are stored in the same Neon database and only open for signed-in staff. Photos are shrunk before upload (about 150–400 KB each), so the free 1 GB plan holds a few thousand.
 - Outlet names appear in `lib/outlets.js`, `public/index.html` (`OUTLETS`), `public/login.html` and `public/order.html`. Keep them identical if you add or rename an outlet.
 - Orders entered in the earlier Claude version of the order book are not copied here automatically.
 
@@ -75,3 +74,5 @@ lib/        shared server code (sessions, permissions, database)
 public/     the pages: index.html (order book), login.html, order.html (customers), app.js, logo.jpg
 vercel.json Vercel settings
 ```
+
+Check the setup at any time at `/api/health` (shows whether PINs and the database are in place; reveals no secrets).

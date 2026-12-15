@@ -351,8 +351,8 @@ const isPdf=f=>/pdf/i.test(f.type||'');
 function thumbs(fs){return (fs||[]).map(f=>'<button type="button" class="thumb" data-pv="'+esc(proofUrl(f))+'" data-pdf="'+(isPdf(f)?1:'')+'" aria-label="View payment screenshot">'+(isPdf(f)?'PDF':'<img src="'+esc(proofUrl(f))+'" alt="" loading="lazy">')+'</button>').join('')}
 function attachBtn(o,p){if(!assets||!savedPay(o,p))return '';return '<label class="att">+ Screenshot 截图<input type="file" accept="image/*,application/pdf" data-att="'+esc(o.id)+'|'+esc(p.id)+'" hidden></label>'}
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('x')),'image/jpeg',0.85)};
+  img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('x')),'image/jpeg',0.8)};
   img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('x'))};img.src=u})}
 async function uploadProof(file){
   if(!assets)throw new Error('Please sign in again to attach screenshots.');
