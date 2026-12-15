@@ -34,7 +34,11 @@ export default async function handler(req, res) {
     }
     const { put } = await import('@vercel/blob');
     const opts = { access: 'public', contentType: type, addRandomSuffix: true };
-    if (!process.env.BLOB_STORE_ID && blobToken()) opts.token = blobToken();
+    // Vercel passes a short-lived sign-in token with each request; hand it to the Blob library.
+    const oidc = req.headers['x-vercel-oidc-token'];
+    if (oidc && !process.env.VERCEL_OIDC_TOKEN) process.env.VERCEL_OIDC_TOKEN = oidc;
+    if (blobToken()) opts.token = blobToken();
+    else if (oidc) opts.oidcToken = oidc;
     const blob = await put(name, buf, opts);
     send(res, 200, { id: blob.url, url: blob.url, contentType: type, sizeBytes: buf.length });
   } catch (e) { fail(res, e); }
