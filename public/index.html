@@ -214,6 +214,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:30;display:grid;place-items:center;padding:16px}.lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:calc(100dvh - 110px);border-radius:8px;background:#fff}
 .lb .lbb{display:flex;gap:10px;justify-content:center;margin-top:10px}.lb a{color:#fff;align-self:center}
+.patt{margin:8px 0 2px}
 .padd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:8px}
 @media(max-width:560px){.padd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.padd button{grid-column:1/-1}}
 .lnk{background:none;border:0;padding:0 2px;min-height:36px;color:var(--red);text-decoration:underline;font-weight:600;font-size:14px}:root[data-theme=dark] .lnk{color:#ff8a84}
@@ -244,6 +245,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
   <h3>Items 食品</h3><div id="oItems"></div>
   <h3 id="oPayH">Payment history 付款记录</h3>
   <div id="oPays"></div>
+  <div class="patt"><label class="att" id="pAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="pFile" accept="image/*,application/pdf" hidden></label><span id="pPend"></span></div>
   <div class="padd">
     <label>Amount ($) 金额<input id="pAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
     <label>Method 付款方式<select id="pMethod"></select></label>
@@ -251,7 +253,6 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
     <button type="button" id="pAdd" class="ghost">Add payment 添加付款</button>
   </div>
   <button type="button" id="pFull" class="lnk">Fill in the full balance 填入全部余额</button>
-  <div class="patt"><label class="att" id="pAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="pFile" accept="image/*,application/pdf" hidden></label><span id="pPend"></span></div>
   <label style="margin-top:12px">Status 状态<select id="oStatus"></select></label>
   <label style="margin-top:12px">Notes 备注<textarea id="oNotes" rows="2" placeholder="e.g. sauce separate 例如：酱汁分开"></textarea></label>
   <div class="sum" id="oSum"></div>
@@ -264,13 +265,13 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
   <div class="sum" id="qSum" style="margin-top:0"></div>
   <h3>Payments so far 已付款项</h3><div id="qPays"></div>
   <h3>New payment 新付款</h3>
+  <div class="patt"><label class="att" id="qAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="qFile" accept="image/*,application/pdf" hidden></label><span id="qPend"></span></div>
   <div class="padd">
     <label>Amount ($) 金额<input id="qAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
     <label>Method 付款方式<select id="qMethod"></select></label>
     <label style="grid-column:span 2">Date received 收款日期<input id="qDay" type="date"></label>
   </div>
   <button type="button" id="qFull" class="lnk">Fill in the full balance 填入全部余额</button>
-  <div class="patt"><label class="att" id="qAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="qFile" accept="image/*,application/pdf" hidden></label><span id="qPend"></span></div>
   <div class="err" id="qErr"></div>
   <footer><span class="sp"></span><button type="button" class="ghost" id="qCancel">Cancel 取消</button><button class="primary" type="submit">Save payment 保存付款</button></footer>
 </form></div>
