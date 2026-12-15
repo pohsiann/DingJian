@@ -280,7 +280,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 
 <script>
 {
-const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上','Dang Gui duck':'当归鸭','Roasted chicken':'烧鸡','Roast pork':'烧肉','Char siew':'叉烧','Suckling pig':'乳猪','pcs':'只','kg':'公斤','pigs':'只','9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
+const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上','Dang Gui duck':'当归鸭','Roasted chicken':'烧鸡','Roast pork':'烧肉','Char siew':'叉烧','Suckling pig':'乳猪','pcs':'只','kg':'公斤','pigs':'只','7–9am':'上午7–9点','9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
 const WK='日一二三四五六';
 const T=v=>ZH[v]?v+' '+ZH[v]:v;
 const opt=(v,sel)=>'<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(T(v))+'</option>';
@@ -313,7 +313,7 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let curOutlet='';
 const codeOf=n=>(OUTLETS.find(o=>o[0]===n)||[])[2]||'';
 const outletAddr=n=>(OUTLETS.find(o=>o[0]===n)||[])[1]||'';
-const SLOTS=['9–11am','11am–1pm','1–3pm','3–5pm','5–7pm','7–9pm'];
+const SLOTS=['7–9am','9–11am','11am–1pm','1–3pm','3–5pm','5–7pm','7–9pm'];
 const STATUSES=['New','Confirmed','Ready','Collected','Cancelled'];
 const METHODS=['Cash','PayNow','Card','Bank transfer'];
 const SOURCES=['HQ hotline','Walk-in at outlet','Phone to outlet','WhatsApp','Online','Other'];
@@ -503,11 +503,11 @@ function syncDates(){document.querySelectorAll('.dwrap').forEach(w=>{const i=w.q
 ['#oDate','#oOrdered','#pDay','#qDay'].forEach(sel=>{const i=$(sel),w=document.createElement('span');w.className='dwrap';i.before(w);w.append(i);const s=document.createElement('span');s.className='dshow';s.setAttribute('aria-hidden','true');w.append(s);['input','change','blur'].forEach(ev=>i.addEventListener(ev,syncDates))});
 function openOrder(id){
   const ex=id&&orders.find(o=>o.id===id);
-  draft=ex?clone(ex):{id:newId(),no:0,name:'',phone:'',date:lastDate,slot:SLOTS[1],outlet:curOutlet||lastOutlet,status:'New',paid:0,payments:[],notes:'',items:[],created:Date.now(),ordered:todayStr(),via:curOutlet?'Walk-in at outlet':'HQ hotline',takenBy:(window.DJ_ME&&DJ_ME.name)||lsGet('cny-staff-name',''),createdBy:me};
+  draft=ex?clone(ex):{id:newId(),no:0,name:'',phone:'',date:lastDate,slot:'11am–1pm',outlet:curOutlet||lastOutlet,status:'New',paid:0,payments:[],notes:'',items:[],created:Date.now(),ordered:todayStr(),via:curOutlet?'Walk-in at outlet':'HQ hotline',takenBy:(window.DJ_ME&&DJ_ME.name)||lsGet('cny-staff-name',''),createdBy:me};
   draft.payments=clone(paysOf(draft));draft.ordered=orderedOf(draft);
   lines=menu.map(m=>{const i=(draft.items||[]).find(x=>x.id===m.id);return i?clone(i):{id:m.id,name:m.name,unit:m.unit,price:+m.price,group:m.group,amt:m.amt,gunit:m.gunit,qty:0}});
   (draft.items||[]).forEach(i=>{if(!lines.some(l=>l.id===i.id))lines.push(clone(i))});
-  $('#oName').value=draft.name;$('#oPhone').value=draft.phone||'';$('#oDate').value=draft.date||'';$('#oSlot').value=SLOTS.includes(draft.slot)?draft.slot:SLOTS[1];$('#oOutlet').value=draft.outlet||'';if(window.DJ_ME&&DJ_ME.role==='outlet'){$('#oOutlet').value=DJ_ME.outlet;$('#oOutlet').disabled=true}else $('#oOutlet').disabled=false;setTitle();
+  $('#oName').value=draft.name;$('#oPhone').value=draft.phone||'';$('#oDate').value=draft.date||'';$('#oSlot').value=SLOTS.includes(draft.slot)?draft.slot:'11am–1pm';$('#oOutlet').value=draft.outlet||'';if(window.DJ_ME&&DJ_ME.role==='outlet'){$('#oOutlet').value=DJ_ME.outlet;$('#oOutlet').disabled=true}else $('#oOutlet').disabled=false;setTitle();
   $('#oOrdered').value=draft.ordered||'';$('#oVia').value=draft.via||'';$('#oBy').value=draft.takenBy||'';$('#pAmt').value='';$('#pMethod').value=METHODS[0];$('#pDay').value=todayStr();pPend=[];$('#pPend').innerHTML='';$('#pAttL').hidden=!assets;renderPays();$('#oStatus').value=draft.status;$('#oNotes').value=draft.notes||'';
   $('#oDel').hidden=!ex||!isHQ;$('#oDel').textContent='Delete 删除';$('#oErr').textContent='';
   renderLines();syncDates();$('#modal').hidden=false;setTimeout(()=>$('#oName').focus(),30);

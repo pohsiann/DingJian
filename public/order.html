@@ -132,7 +132,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+(+n||0).toFixed(2);
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const SLOTZH={'9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
+const SLOTZH={'7–9am':'上午7–9点','9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
 const WK='日一二三四五六';
 let M=null,qty={},opts={},shot=null,lockedOutlet='';
 
