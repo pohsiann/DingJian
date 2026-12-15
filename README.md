@@ -32,9 +32,9 @@ These rules are checked on the server, not just hidden on screen.
 
    | Name | Example | Notes |
    |---|---|---|
-   | `HQ_PIN` | `482913` | Required. HQ / back office PIN. Use 6 digits or more. |
-   | `STAFF_PIN` | `275604` | One PIN for every outlet. |
-   | `OUTLET_PINS` | `{"Yishun":"110233","Tuas":"884120"}` | Optional. A different PIN per outlet; outlets not listed use `STAFF_PIN`. Outlet names must match exactly. |
+   | `HQ_PIN` (or `HQ`) | `482913` | Required. HQ / back office PIN. Use 6 digits or more. |
+   | `STAFF_PIN` (or `STAFF`) | `275604` | One PIN for every outlet that has no PIN of its own. |
+   | `PIN_YISHUN`, `PIN_TUAS`, … | `110233` | Optional. A different PIN for one outlet; outlets without their own use `STAFF_PIN`. Names: `PIN_BUKIT_BATOK`, `PIN_YISHUN`, `PIN_COMPASSVALE`, `PIN_SERANGOON_NORTH`, `PIN_WOODLANDS`, `PIN_TUAS`, `PIN_BEDOK_RESERVOIR`, `PIN_BUKIT_PANJANG`. |
    | `SESSION_SECRET` | any long random text | Optional but recommended. Changing it signs everyone out. |
 
 4. **Redeploy.** Go to **Deployments → ⋯ → Redeploy** so the new settings take effect.
