@@ -63,15 +63,18 @@ export default async function handler(req, res) {
       const shot = b.payment.screenshot || {};
       if (!(amount > 0)) throw httpError(400, 'Please enter the amount you paid. 请填写付款金额。');
       if (amount > total + 0.001) throw httpError(400, 'The amount paid is more than the order total. 付款金额超过订单总额。');
-      if (!IMG[shot.type] || typeof shot.data !== 'string') throw httpError(400, 'Please attach your payment screenshot. 请附上付款截图。');
-      const buf = Buffer.from(shot.data, 'base64');
-      if (!buf.length || buf.length > 3 * 1024 * 1024) throw httpError(413, 'Screenshot is too large. 截图太大。');
-      const fid = crypto.randomUUID();
-      await putFile(fid, shot.type, buf);
+      const proofs = [];
+      if (shot.data) { // screenshot is optional
+        if (!IMG[shot.type] || typeof shot.data !== 'string') throw httpError(400, 'Please attach a photo or screenshot. 请上传图片。');
+        const buf = Buffer.from(shot.data, 'base64');
+        if (!buf.length || buf.length > 3 * 1024 * 1024) throw httpError(413, 'Screenshot is too large. 截图太大。');
+        const fid = crypto.randomUUID();
+        await putFile(fid, shot.type, buf);
+        proofs.push({ id: fid, url: `/api/file?id=${fid}`, type: shot.type, at: Date.now(), by: 'customer' });
+      }
       payments.push({
         id: crypto.randomUUID().slice(0, 12), amount, method: 'PayNow', date: sgToday(), at: Date.now(),
-        proofs: [{ id: fid, url: `/api/file?id=${fid}`, type: shot.type, at: Date.now(), by: 'customer' }],
-        byCustomer: true,
+        proofs, byCustomer: true,
       });
     }
 

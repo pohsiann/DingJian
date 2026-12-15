@@ -83,10 +83,10 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mut)}label.f in
   </section>
   <section class="pay">
     <h2>4. Payment <span>付款（可选）</span></h2>
-    <p id="payInfo">If you've already paid, enter the amount and attach your payment screenshot. Otherwise, leave this blank and our staff will contact you. 如已付款，请填写金额并附上截图；未付款可留空，我们会联系您。</p>
+    <p id="payInfo">If you've already paid, enter the amount. Attaching your payment screenshot is optional but helps us confirm faster. If you haven't paid, leave this blank and our staff will contact you. 如已付款，请填写金额；付款截图可不附，但有助于我们更快确认。未付款可留空，我们会联系您。</p>
     <div class="g2">
       <label class="f">Amount paid 已付金额 ($)<input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
-      <div class="f" style="align-self:end"><label class="att">+ Payment screenshot 付款截图<input id="shot" type="file" accept="image/*" hidden></label></div>
+      <div class="f" style="align-self:end"><label class="att">+ Payment screenshot 付款截图 (optional 可不填)<input id="shot" type="file" accept="image/*" hidden></label></div>
     </div>
     <div class="thumb" id="thumb" hidden><img id="thumbImg" alt="Payment screenshot preview"><button type="button" id="rmShot">Remove 删除</button></div>
   </section>
@@ -139,7 +139,7 @@ async function load(){
   if(o){lockedOutlet=o.name;$('#outlet').value=o.name;$('#outletPick').hidden=true;$('#outletCard').hidden=false;$('#ocName').textContent=o.name+' outlet 门市';$('#ocAddr').textContent=o.address}
   $('#slot').innerHTML='<option value="">Choose time 选择时间…</option>'+M.slots.map(s=>'<option value="'+esc(s)+'">'+esc(s+' '+(SLOTZH[s]||''))+'</option>').join('');
   $('#date').min=M.today;
-  if(M.paynow)$('#payInfo').textContent='Pay by PayNow: '+M.paynow+'. Then enter the amount and attach your payment screenshot. You can also pay later. 请用 PayNow 付款，然后填写金额并附上截图；也可以稍后付款。';
+  if(M.paynow)$('#payInfo').textContent='Pay by PayNow: '+M.paynow+'. Then enter the amount; attaching the screenshot is optional. You can also pay later. 请用 PayNow 付款，然后填写金额（截图可不附）；也可以稍后付款。';
   let saved={};try{saved=JSON.parse(localStorage.getItem('dj-cust')||'{}')}catch(e){}
   if(saved.name)$('#name').value=saved.name;if(saved.phone)$('#phone').value=saved.phone;
   update();
@@ -177,7 +177,6 @@ function missing(){
   if(!$('#name').value.trim())return 'Please enter your name. 请填写姓名。';
   if($('#phone').value.replace(/\D/g,'').length<8)return 'Please enter your mobile number. 请填写手机号码。';
   const a=+$('#amount').value||0;
-  if(a>0&&!shot)return 'Please attach your payment screenshot. 请附上付款截图。';
   if(shot&&!(a>0))return 'Please enter the amount you paid. 请填写付款金额。';
   return '';
 }
@@ -187,7 +186,7 @@ $('#go').addEventListener('click',async()=>{
   $('#go').disabled=true;$('#err').textContent='';
   const body={outlet:$('#outlet').value,date:$('#date').value,slot:$('#slot').value,name:$('#name').value.trim(),phone:$('#phone').value.trim(),notes:$('#notes').value.trim(),website:$('#website').value,
     items:M.items.filter(i=>qty[i.id]>0).map(i=>({id:i.id,qty:qty[i.id],...opts[i.id]})),
-    payment:(+$('#amount').value>0&&shot)?{amount:+$('#amount').value,screenshot:shot}:null};
+    payment:(+$('#amount').value>0||shot)?{amount:+$('#amount').value||0,screenshot:shot||null}:null};
   try{
     const r=await fetch('/api/public-order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Could not send your order. Please try again. 提交失败，请重试。');
