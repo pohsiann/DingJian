@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 import { send, fail, readRaw, onlyMethods, httpError } from '../lib/http.js';
 import { requireSession } from '../lib/auth.js';
-import { blobToken } from '../lib/env.js';
+import { blobToken, blobReady } from '../lib/env.js';
 
 const TYPES = {
   'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif',
@@ -29,11 +29,13 @@ export default async function handler(req, res) {
       return send(res, 200, { id, url: `/api/file?id=${id}`, contentType: type, sizeBytes: buf.length });
     }
 
-    if (!blobToken()) {
+    if (!blobReady()) {
       throw httpError(500, 'File storage not connected. In Vercel, open Storage and add a Blob store to this project. 未连接文件存储。');
     }
     const { put } = await import('@vercel/blob');
-    const blob = await put(name, buf, { access: 'public', contentType: type, addRandomSuffix: true, token: blobToken() });
+    const opts = { access: 'public', contentType: type, addRandomSuffix: true };
+    if (!process.env.BLOB_STORE_ID && blobToken()) opts.token = blobToken();
+    const blob = await put(name, buf, opts);
     send(res, 200, { id: blob.url, url: blob.url, contentType: type, sizeBytes: buf.length });
   } catch (e) { fail(res, e); }
 }
