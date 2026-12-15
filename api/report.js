@@ -53,20 +53,26 @@ export default async function handler(req, res) {
     }
     const fix = x => ({ ...x, sales: r2(x.sales), collected: r2(x.collected), confirmed: r2(x.confirmed), balanceDue: r2(x.sales - x.collected), newTodayValue: r2(x.newTodayValue) });
 
+    // Item quantities (pcs/kg/pigs) for a set of orders, grouped by item
+    const tally = os => {
+      const g = {};
+      os.forEach(o => (o.items || []).forEach(i => {
+        const k = i.group || i.name; g[k] = g[k] || { qty: 0, unit: i.gunit || '' }; g[k].qty += (+i.amt || 1) * (+i.qty || 0);
+      }));
+      return Object.fromEntries(Object.entries(g).map(([k, v]) => [k, { qty: r2(v.qty), unit: v.unit }]));
+    };
+
     // Prep for the next pickup days that have orders
     const days = [...new Set(active.map(o => o.date).filter(d => d && d >= today))].sort().slice(0, 4);
     const prep = days.map(d => {
-      const g = {};
-      active.filter(o => o.date === d).forEach(o => (o.items || []).forEach(i => {
-        const k = i.group || i.name; g[k] = g[k] || { qty: 0, unit: i.gunit || '' }; g[k].qty += (+i.amt || 1) * (+i.qty || 0);
-      }));
-      return { date: d, orders: active.filter(o => o.date === d).length, items: Object.fromEntries(Object.entries(g).map(([k, v]) => [k, { qty: r2(v.qty), unit: v.unit }])) };
+      const os = active.filter(o => o.date === d);
+      return { date: d, orders: os.length, items: tally(os) };
     });
 
     send(res, 200, {
       generatedAt: new Date().toISOString(), today, yesterday,
-      totals: fix(tot),
-      byOutlet: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, fix(v)])),
+      totals: { ...fix(tot), items: tally(active) },
+      byOutlet: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, { ...fix(v), items: tally(active.filter(o => (o.outlet || 'No outlet') === k)) }])),
       payments: { toCheck, toCheckAmount: r2(toCheckAmt), notReceived },
       orderSources: via, statuses: status,
       cancelled: all.filter(o => o.status === 'Cancelled').length,
