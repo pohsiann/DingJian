@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     (await listColl('checks')).forEach(r => { if (r.data && r.data.key) checks[r.data.key] = r.data.state; });
     const active = all.filter(o => o.status !== 'Cancelled' && !o.sample);
 
-    const blank = () => ({ orders: 0, sales: 0, collected: 0, confirmed: 0, newToday: 0, newTodayValue: 0, online: 0 });
+    const blank = () => ({ orders: 0, sales: 0, collected: 0, confirmed: 0, newToday: 0, newTodayValue: 0, newYesterday: 0, newYesterdayValue: 0, onlineYesterday: 0, paidYesterday: 0, online: 0 });
     const by = Object.fromEntries(OUTLETS.map(n => [n, blank()]));
     const tot = blank();
     let toCheck = 0, toCheckAmt = 0, notReceived = 0;
@@ -46,12 +46,14 @@ export default async function handler(req, res) {
       for (const x of [by[o.outlet] || (by[o.outlet || 'No outlet'] = blank()), tot]) {
         x.orders++; x.sales += t; x.collected += paid; x.confirmed += Math.min(conf, paid);
         if (orderedDay(o) === today) { x.newToday++; x.newTodayValue += t; }
+        if (orderedDay(o) === yesterday) { x.newYesterday++; x.newYesterdayValue += t; if (o.via === 'Online') x.onlineYesterday++; }
+        x.paidYesterday += ps.filter(p => p.date === yesterday).reduce((a, p) => a + (+p.amount || 0), 0);
         if (o.via === 'Online') x.online++;
       }
       via[o.via || 'Not recorded'] = (via[o.via || 'Not recorded'] || 0) + 1;
       status[o.status || 'New'] = (status[o.status || 'New'] || 0) + 1;
     }
-    const fix = x => ({ ...x, sales: r2(x.sales), collected: r2(x.collected), confirmed: r2(x.confirmed), balanceDue: r2(x.sales - x.collected), newTodayValue: r2(x.newTodayValue) });
+    const fix = x => ({ ...x, sales: r2(x.sales), collected: r2(x.collected), confirmed: r2(x.confirmed), balanceDue: r2(x.sales - x.collected), newTodayValue: r2(x.newTodayValue), newYesterdayValue: r2(x.newYesterdayValue), paidYesterday: r2(x.paidYesterday) });
 
     // Item quantities (pcs/kg/pigs) for a set of orders, grouped by item
     const tally = os => {
@@ -69,7 +71,9 @@ export default async function handler(req, res) {
       return { date: d, orders: os.length, items: tally(os) };
     });
 
+    const pickups = d => active.filter(o => o.date === d).length;
     send(res, 200, {
+      pickupsToday: pickups(today), pickupsTomorrow: pickups(sgToday(1)),
       generatedAt: new Date().toISOString(), today, yesterday,
       totals: { ...fix(tot), items: tally(active) },
       byOutlet: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, { ...fix(v), items: tally(active.filter(o => (o.outlet || 'No outlet') === k)) }])),
