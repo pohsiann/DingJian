@@ -6,7 +6,7 @@ An order book for Ding Jian's Chinese New Year roast meat pre-orders. It covers 
 |---|---|---|
 | Order book | `/` | HQ and outlet staff (PIN sign-in) |
 | Sign in | `/login.html` | Staff |
-| Customer pre-order | `/order.html` | Customers (no sign-in, sends the order by WhatsApp) |
+| Customer order form | `/order.html#yishun` (one link per outlet) | Customers (no sign-in). Orders go straight into the order book as *Online*. |
 
 ## Who can do what
 
@@ -47,7 +47,7 @@ Staff stay signed in for 30 days on each device. To sign everyone out (for examp
 - **Payments:** tap **Pay** on an order, record the amount and method, and attach the screenshot. It shows as *To check* until HQ taps **Confirm received** on the Payments tab.
 - **Kitchen Preparation:** totals per day and outlet, plus the pickup schedule.
 - **Sales:** sales, collected, confirmed and balance due per outlet. **Copy CSV** pastes into Excel or Google Sheets.
-- **Customer page:** share `/order.html` with customers. It builds a WhatsApp message to 8028 8726 with their order. Its prices are written in `public/order.html`; update them there if the menu changes.
+- **Customer order form:** share each outlet's link (`/order.html#bukit-batok`, `#yishun`, `#compassvale`, `#serangoon-north`, `#woodlands`, `#tuas`, `#bedok-reservoir`, `#bukit-panjang`). The links are also listed in Menu & outlets. Customers choose items, pickup date and time, and can attach a payment screenshot. The order appears in the app straight away with the next number for that outlet, taken via *Online*; any payment shows as *To check* for HQ. Prices always come from the menu saved in the app. Optional: set `PAYNOW_INFO` (e.g. `UEN 201912345A, Ding Jian Pte Ltd`) to show PayNow details on the form.
 
 ## Good to know
 

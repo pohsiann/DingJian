@@ -181,8 +181,8 @@ td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:10
   <p class="mut" style="margin-top:-6px">Prices are from the Ding Jian CNY 2027 price list. Price changes apply to new orders; orders already taken keep their price. "Counts as" tells the kitchen prep page how to add portions up (a half duck counts as 0.5 pcs). 价格更改只适用于新订单。</p>
   <table class="stack menu"><thead><tr><th>Item 食品</th><th>Portion 分量</th><th>Price ($) 价格</th><th>Prep group 备货类别</th><th>Counts as 折算为</th><th></th></tr></thead><tbody id="mBody"></tbody></table>
   <h3 style="font-size:22px;margin:32px 0 6px">Outlet links 门市链接</h3>
-  <p class="mut" style="margin-top:0">Send each outlet its own link. Staff who open it see only that outlet's orders, totals and kitchen prep, and new orders start with that outlet filled in. Staff sign in with their outlet's PIN; an outlet PIN only opens that outlet's orders. Only the HQ PIN can confirm payments and change the menu. 每个门市有自己的链接，员工用门市密码登录。</p>
-  <table class="stack"><thead><tr><th>Outlet 门市</th><th>Address 地址</th><th>Link 链接</th><th></th></tr></thead><tbody id="oLinks"></tbody></table>
+  <p class="mut" style="margin-top:0">Send each outlet its own link. Staff who open it see only that outlet's orders, totals and kitchen prep, and new orders start with that outlet filled in. Staff sign in with their outlet's PIN; an outlet PIN only opens that outlet's orders. Customer order forms need no sign-in; orders arrive here as "Online". Only the HQ PIN can confirm payments and change the menu. 每个门市有自己的链接，员工用门市密码登录。</p>
+  <table class="stack"><thead><tr><th>Outlet 门市</th><th>Staff sign-in 员工登录</th><th>Customer order form 顾客订购表格</th></tr></thead><tbody id="oLinks"></tbody></table>
 </div></section>
 </main>
 
@@ -316,7 +316,7 @@ const outletAddr=n=>(OUTLETS.find(o=>o[0]===n)||[])[1]||'';
 const SLOTS=['9–11am','11am–1pm','1–3pm','3–5pm','5–7pm','7–9pm'];
 const STATUSES=['New','Confirmed','Ready','Collected','Cancelled'];
 const METHODS=['Cash','PayNow','Card','Bank transfer'];
-const SOURCES=['HQ hotline','Walk-in at outlet','Phone to outlet','WhatsApp','Other'];
+const SOURCES=['HQ hotline','Walk-in at outlet','Phone to outlet','WhatsApp','Online','Other'];
 const dstr=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const todayStr=()=>dstr(new Date());
 const orderedOf=o=>o.ordered||(o.created?dstr(new Date(o.created)):'');
@@ -680,7 +680,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 $('#obAll').onclick=()=>{location.hash=view};
-$('#oLinks').innerHTML=OUTLETS.map(([n,a])=>'<tr><td><b>'+esc(n)+'</b></td><td class="mut">'+esc(a)+'</td><td><code>'+esc(BASE_URL+'#'+slug(n))+'</code></td><td><button class="ghost cp" data-u="'+esc(BASE_URL+'#'+slug(n))+'">Copy link</button></td></tr>').join('');
+$('#oLinks').innerHTML=OUTLETS.map(([n,a])=>{const st=BASE_URL+'login.html#'+slug(n),cu=BASE_URL+'order.html#'+slug(n);return '<tr><td><b>'+esc(n)+'</b><br><span class="mut">'+esc(a)+'</span></td><td><code>'+esc(st)+'</code><br><button class="ghost cp" data-u="'+esc(st)+'">Copy 复制</button></td><td><code>'+esc(cu)+'</code><br><button class="ghost cp" data-u="'+esc(cu)+'">Copy 复制</button></td></tr>'}).join('');
 $('#oLinks').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copied 链接已复制')}catch(x){toast("Couldn't copy here — select the link and copy it 无法复制，请手动复制链接")}});
 
 function allPays(){
