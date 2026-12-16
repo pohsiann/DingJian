@@ -115,6 +115,7 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--mut)}label.f in
 .done{padding-top:28px;padding-bottom:60px}
 .card{border:2px solid var(--gold);border-radius:18px;padding:20px;background:var(--card)}
 .card h2{font-size:26px}.big{font:800 34px/1.1 Inter,sans-serif;color:var(--red);margin:6px 0 12px;letter-spacing:.02em}
+.card .row.notes{border-top:1px solid var(--line);margin-top:10px}.card .row.notes b{font-weight:600;text-align:end;white-space:pre-wrap;overflow-wrap:anywhere}
 .card ul{padding-left:20px;margin:8px 0}.card .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-variant-numeric:tabular-nums}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btns a,.btns button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -210,7 +211,7 @@ $('#go').addEventListener('click',async()=>{
 
 function showDone(j,body){
   const lines=j.items.map(i=>i.qty+'× '+i.name+' ('+i.unit+')'+(i.cut?' · Need cut 斩件':'')+(i.head?' · Need head 要头':'')+(i.limbs?' · Need hand & leg 要手脚':''));
-  const msg='Hi Ding Jian, I just placed online order '+j.no+' 我刚提交了网上订单 '+j.no+'\n'+lines.map(l=>'• '+l).join('\n')+'\nTotal 总额: '+money(j.total)+(j.paid?'\nPaid 已付: '+money(j.paid):'')+'\nPickup 领取: '+fmtDate(j.date)+', '+j.slot+' @ '+j.outlet+'\nName 姓名: '+body.name+' · '+body.phone;
+  const msg='Hi Ding Jian, I just placed online order '+j.no+' 我刚提交了网上订单 '+j.no+'\n'+lines.map(l=>'• '+l).join('\n')+'\nTotal 总额: '+money(j.total)+(j.paid?'\nPaid 已付: '+money(j.paid):'')+'\nPickup 领取: '+fmtDate(j.date)+', '+j.slot+' @ '+j.outlet+(body.notes?'\nNotes 备注: '+body.notes:'')+'\nName 姓名: '+body.name+' · '+body.phone;
   $('#f').hidden=true;$('#bar').hidden=true;document.querySelector('main').hidden=true;
   const d=$('#done');d.hidden=false;
   d.innerHTML='<div class="card"><h2>Thank you! 谢谢您的订购！</h2><p class="mut">Your order number 订单号码</p><div class="big">'+esc(j.no)+'</div>'
@@ -220,6 +221,7 @@ function showDone(j,body){
     +'<div class="row"><span>Balance 余额</span><b>'+money(j.total-j.paid)+'</b></div>'
     +'<div class="row"><span>Pickup 领取</span><b>'+esc(fmtDate(j.date)+', '+j.slot)+'</b></div>'
     +'<div class="row"><span>Collect at 领取门市</span><b>'+esc(j.outlet)+'</b></div><p class="mut" style="margin:4px 0 0">'+esc(j.address)+'</p>'
+    +(body.notes?'<div class="row notes"><span>Notes 备注</span><b>'+esc(body.notes)+'</b></div>':'')
     +'<p style="margin-top:14px">Please take a screenshot of this page. Our staff will contact you to confirm. Questions? Call 8028 8726. 请截图保存此页面，我们的员工会联系您确认。</p>'
     +'<div class="btns"><a class="wa" href="https://wa.me/6580288726?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send to us on WhatsApp 用 WhatsApp 发送</a><button type="button" id="again">Place another order 再下一单</button></div></div>';
   $('#again').onclick=()=>location.reload();
