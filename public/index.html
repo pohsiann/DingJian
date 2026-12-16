@@ -99,7 +99,7 @@ td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:10
     <select id="fStatus" aria-label="Status">
       <option value="all">All statuses 所有状态</option><option value="open">Not yet collected 未领取</option>
       <option>New</option><option>Confirmed 已确认</option><option>Ready</option><option>Collected 已收款</option><option>Cancelled</option></select>
-    <button id="copyCsv" class="ghost">Copy CSV 复制 CSV</button>
+    <button id="copyCsv" class="ghost">Copy for Excel 复制到Excel</button><button id="xlsx" class="ghost">Download Excel 下载Excel</button>
   </div>
   <div id="listWrap">
     <table class="stack"><thead><tr><th>No. 编号</th><th>Customer 顾客</th><th>Pickup 领取</th><th>Items 食品</th><th class="num">Total 总额</th><th>Payment 付款</th><th>Status 状态</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
@@ -146,7 +146,7 @@ td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:10
     <select id="yOutlet" aria-label="Outlet" style="width:auto"></select>
     <select id="yMethod" aria-label="Method" style="width:auto"></select>
     <select id="yCheck" aria-label="Check status" style="width:auto"><option value="">All payments 所有付款</option><option value="pending">To check 待核对</option><option value="ok">Confirmed received 确认已收</option><option value="missing">Not received 未收到</option></select>
-    <button id="yCopy" class="ghost">Copy CSV 复制 CSV</button><button id="yAll" class="primary" hidden>Confirm all shown 确认全部</button></div>
+    <button id="yCopy" class="ghost">Copy for Excel 复制到Excel</button><button id="yXlsx" class="ghost">Download Excel 下载Excel</button><button id="yAll" class="primary" hidden>Confirm all shown 确认全部</button></div>
   <p class="mut" style="margin-top:-6px">Every payment taken, with the day it was received and how it was paid. Use it to check a customer's payment or to tally each outlet's cash and PayNow at the end of the day. Each payment stays <b>To check 待核对</b> until HQ confirms it was received; only HQ can confirm. 每笔付款在总部确认收到前显示为「待核对」，只有总部可以确认。</p>
   <p id="yRole" class="mut"></p>
   <div id="yTot" class="ptot"></div>
@@ -168,7 +168,7 @@ td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:10
   <div class="bar"><h2>Sales by outlet 各门市销售</h2>
     <select id="sDate" aria-label="Pickup date" style="width:auto"></select>
     <select id="sVia" aria-label="Order taken via" style="width:auto"></select>
-    <button id="sCopy" class="ghost">Copy CSV 复制 CSV</button></div>
+    <button id="sCopy" class="ghost">Copy for Excel 复制到Excel</button><button id="sXlsx" class="ghost">Download Excel 下载Excel</button></div>
   <p class="mut" style="margin-top:-6px">Sales are the value of all orders not cancelled, counted by collection outlet. Collected is money recorded; confirmed is what BackOffice has checked as received. 销售额按领取门市计算，不含已取消订单。</p>
   <div id="sTot" class="ptot"></div>
   <div class="key"><span><i style="background:var(--ok)"></i>Confirmed by BackOffice 后台已确认</span><span><i style="background:var(--gold)"></i>Collected, to check 已收款，待核对</span><span><i style="background:light-dark(#e58f88,#8f2c31)"></i>Balance due 未付余额</span></div>
@@ -484,14 +484,14 @@ $('#clearSamples').addEventListener('click',e=>{
   clearArm=0;orders.filter(o=>o.sample).forEach(o=>delOrder(o.id));toast('Sample orders removed 示例订单已删除');
 });
 
-$('#copyCsv').addEventListener('click',async()=>{
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function ordersTable(){
   const head=['Order no','Order date','Taken via','Taken by','Customer','Phone','Outlet','Pickup date','Time slot',...menu.map(label),'Other items','Need cut / head / hand & leg','Total','Paid','Balance','Payment','Payment history','Status','Notes'];
   const rows=filtered().map(o=>{const ids=menu.map(m=>m.id),other=(o.items||[]).filter(i=>!ids.includes(i.id));
     return [ono(o),orderedOf(o),o.via||'',o.takenBy||'',o.name,o.phone,o.outlet,o.date,o.slot,...menu.map(m=>{const i=(o.items||[]).find(x=>x.id===m.id);return i?i.qty:''}),other.map(i=>i.qty+'x '+label(i)).join('; '),(o.items||[]).filter(i=>isCut(i)||i.head||i.limbs).map(i=>i.qty+'x '+label(i)).join('; '),total(o).toFixed(2),paidOf(o).toFixed(2),(total(o)-paidOf(o)).toFixed(2),payOf(o),paysOf(o).map(p=>(p.date||'no date')+' '+p.method+' '+(+p.amount).toFixed(2)).join('; '),o.status,o.notes]});
-  const csv=[head,...rows].map(r=>r.map(q).join(',')).join('\n');
-  try{await navigator.clipboard.writeText(csv);toast(rows.length+' orders copied 订单已复制')}catch(e){toast("Couldn't copy here 无法复制")}
-});
+  return [head,...rows];
+}
+$('#copyCsv').addEventListener('click',()=>{const t=ordersTable();copyTable(t,(t.length-1)+' orders copied — paste into Excel 订单已复制')});
+$('#xlsx').addEventListener('click',()=>downloadXlsx(ordersTable(),'Orders'));
 
 /* ---------- order form ---------- */
 $('#oSlot').innerHTML=SLOTS.map(s=>opt(s)).join('');
@@ -719,9 +719,11 @@ $('#yAll').addEventListener('click',async e=>{
   allArm=0;for(const p of pn)await setCheck(p.o.id,p.id,'ok');toast(pn.length+' payments confirmed 笔付款已确认');
 });
 ['#yDate','#yOutlet','#yMethod','#yCheck'].forEach(x=>$(x).addEventListener('input',renderPayments));
-$('#yCopy').addEventListener('click',async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function paysTable(){
   const rows=[['Date received','Time','Order no','Customer','Phone','Outlet','Method','Amount','Screenshots','HQ check','Checked by','Checked at'],...(window._yList||[]).map(p=>[p.date||'',p.at&&p.date===dstr(new Date(p.at))?new Date(p.at).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'',ono(p.o),p.o.name,p.o.phone,p.o.outlet,p.method,(+p.amount).toFixed(2),(p.proofs||[]).length,(c=>c?(c.state==='ok'?'Confirmed received':'Not received'):'To check')(checkOf(p.o,p)),(c=>c?nm(c.by):'')(checkOf(p.o,p)),(c=>c?ckTime(c):'')(checkOf(p.o,p))])];
-  try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(',')).join('\n'));toast('Payments copied 付款记录已复制')}catch(e){toast("Couldn't copy here 无法复制")}});
+  return rows}
+$('#yCopy').addEventListener('click',()=>copyTable(paysTable(),'Payments copied — paste into Excel 付款记录已复制'));
+$('#yXlsx').addEventListener('click',()=>downloadXlsx(paysTable(),'Payments'));
 function salesRows(){
   const d=$('#sDate').value,fv=$('#sVia').value;
   const list=orders.filter(o=>isActive(o)&&(!d||o.date===d)&&(!fv||(o.via||'Not recorded')===fv)&&(!curOutlet||o.outlet===curOutlet));
@@ -752,9 +754,61 @@ function renderSales(){
   $('#sFoot').innerHTML=rows.length>1?'<tr><td>Total 总计</td><td class="num">'+tn+'</td><td class="num">'+money(ts)+'</td><td class="num">'+money(tp)+'</td><td class="num">'+money(tc)+'</td><td class="num">'+money(ts-tp)+'</td>'+groups.map(g=>'<td class="num">'+fq(rows.reduce((a,r)=>a+(r.qty[g.g]||0),0))+'</td>').join('')+'</tr>':'';
 }
 ['#sDate','#sVia'].forEach(x=>$(x).addEventListener('input',renderSales));
-$('#sCopy').addEventListener('click',async()=>{const {rows,groups}=salesRows(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function salesTable(){const {rows,groups}=salesRows();
   const out=[['Outlet','Orders','Sales','Collected','Confirmed by BackOffice','Balance due',...groups.map(g=>g.g+(g.u?' ('+g.u+')':''))],...rows.map(r=>[r.n,r.cnt,r.sales.toFixed(2),r.paid.toFixed(2),r.conf.toFixed(2),(r.sales-r.paid).toFixed(2),...groups.map(g=>r.qty[g.g]||0)])];
-  try{await navigator.clipboard.writeText(out.map(r=>r.map(q).join(',')).join('\n'));toast('Sales copied 销售数据已复制')}catch(e){toast("Couldn't copy here 无法复制")}});
+  return out}
+$('#sCopy').addEventListener('click',()=>copyTable(salesTable(),'Sales copied — paste into Excel 销售数据已复制'));
+$('#sXlsx').addEventListener('click',()=>downloadXlsx(salesTable(),'Sales'));
+// ---- Excel export: copy as a table Excel splits into columns, and a real .xlsx download ----
+const xlNum=v=>typeof v==='number'?isFinite(v):(typeof v==='string'&&(/^-?\d+\.\d+$/.test(v)||/^-?\d{1,4}$/.test(v)));
+async function copyTable(rows,msg){
+  const cell=v=>String(v??'').replace(/[\t\r\n]+/g,' ');
+  const tsv=rows.map(r=>r.map(cell).join('\t')).join('\r\n');
+  const he=v=>cell(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const html='<html><head><meta charset="utf-8"></head><body><table>'+rows.map((r,i)=>'<tr>'+r.map(v=>(i?'<td':'<th')+(xlNum(v)?'':' style="mso-number-format:\'\\@\'"')+'>'+he(v)+(i?'</td>':'</th>')).join('')+'</tr>').join('')+'</table></body></html>';
+  try{
+    if(window.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([tsv],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);
+    else await navigator.clipboard.writeText(tsv);
+    toast(msg)
+  }catch(e){try{await navigator.clipboard.writeText(tsv);toast(msg)}catch(x){toast("Couldn't copy here — use Download Excel 无法复制，请下载Excel")}}
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  for(const [name,text] of files){
+    const nm=enc.encode(name),data=enc.encode(text),c=crc32(data);
+    const common=[...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0)];
+    const lh=new Uint8Array([...u32(0x04034b50),...common]);
+    parts.push(lh,nm,data);
+    cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...common,...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+    off+=lh.length+nm.length+data.length;
+  }
+  const cl=cen.reduce((a,b)=>a+b.length,0);
+  return new Blob([...parts,...cen,new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cl),...u32(off),...u16(0)])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function downloadXlsx(rows,name){
+  const x=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+  const widths=(rows[0]||[]).map((_,c)=>Math.min(50,Math.max(8,...rows.map(r=>String(r[c]??'').length+2))));
+  const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    +'<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'
+    +rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>{const ref=col(ci)+(ri+1),st=ri?'':' s="1"';
+      if(v===''||v==null)return '';
+      return ri&&xlNum(v)?'<c r="'+ref+'"'+(String(v).includes('.')?' s="2"':'')+'><v>'+(+v)+'</v></c>':'<c r="'+ref+'" t="inlineStr"'+st+'><is><t xml:space="preserve">'+x(v)+'</t></is></c>'}).join('')+'</row>').join('')
+    +'</sheetData></worksheet>';
+  const blob=zipStore([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+x(name)+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="2" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ['xl/worksheets/sheet1.xml',sheet]]);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Ding Jian CNY 2027 '+name+' '+todayStr()+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast(name+' Excel downloaded 已下载Excel');
+}
+
 function render(){renderFigs();renderOrders();if(view==='prep')renderPrep();if(view==='payments')renderPayments();if(view==='sales')renderSales()}
 
 /* ---------- start ---------- */
