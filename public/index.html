@@ -200,6 +200,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 .it .nm b{display:block;font-size:15px}.it .nm span{font-size:13px;color:var(--mut)}
 .step{display:flex;align-items:center;gap:4px}.step button{width:44px;padding:0;background:var(--card);border-color:var(--line);font-size:20px}
 .step input{width:56px;text-align:center;padding:8px 4px}
+.mc{background:var(--ok);color:#fff;white-space:nowrap}#pSched .mc{min-height:36px;padding:0 12px;margin-inline-start:6px;font-size:14px}
 .it.on{background:light-dark(#fff8e0,#2a2108)}
 .it .xs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:-2px}
 .it .xo{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 10px;min-height:40px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;white-space:nowrap}.it .xo:has(input:checked){border-color:var(--red);background:light-dark(#fdecea,#3a1416)}.it .xo input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--red)}
@@ -260,6 +261,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
   <div class="err" id="oErr"></div>
   <footer><button type="button" id="oDel" class="ghost danger">Delete 删除</button><button type="button" id="oCopy" class="ghost">Copy confirmation 复制确认信息</button><span class="sp"></span><button type="button" class="ghost" id="oCancel">Cancel 取消</button><button class="primary" type="submit">Save order 保存订单</button></footer>
 </form></div>
+<div id="mcModal" class="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mcH" style="width:min(440px,100%)"><h2 id="mcH" style="font-size:22px">Balance still owed 尚有余额未付</h2><p id="mcTxt" style="margin:10px 0 16px"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="gold" id="mcPay">Take payment first 先收款</button><button type="button" class="ghost" id="mcAny">Mark collected anyway 仍标记已领取</button><button type="button" class="ghost" id="mcCancel">Cancel 取消</button></div></div></div>
 <div id="payModal" class="ov" hidden><form id="pf" class="sheet" novalidate style="width:min(520px,100%)">
   <header><h2 id="qTitle">Add payment 添加付款</h2><button type="button" class="x" id="qClose" aria-label="Close">×</button></header>
   <p id="qWho" style="margin:0 0 6px"></p>
@@ -462,7 +464,7 @@ function renderOrders(){
     +'<td class="num"><b>'+money(total(o))+'</b></td>'
     +'<td><span class="chip '+p+'">'+T(p)+'</span>'+(due>0.001&&isActive(o)?'<br><span class="mut">'+money(due)+' due</span>':'')+(()=>{const ps=paysOf(o);if(!ps.length)return '';const l=ps[ps.length-1];const tc=ps.filter(p=>!checkOf(o,p)).length,nr=ps.filter(p=>{const c=checkOf(o,p);return c&&c.state==='missing'}).length;return '<br><span class="mut">Last paid 最近付款 '+esc(l.date?fmtDay(l.date):'—')+' · '+esc(T(l.method))+'</span>'+(nr?'<br><span class="chip Unpaid">'+nr+' not received 未收到</span>':tc?'<br><span class="chip Deposit">'+tc+' to check 待核对</span>':'<br><span class="chip Paid">✓ Confirmed 已确认</span>')})()+'</td>'
     +'<td><select class="st" aria-label="Status for order '+esc(ono(o))+'">'+STATUSES.map(s=>opt(s,s===o.status)).join('')+'</select></td>'
-    +'<td class="acts"><button class="gold pb">Pay 付款</button><button class="ghost ed">Edit 编辑</button></td></tr>'}).join('');
+    +'<td class="acts">'+mcBtn(o)+'<button class="gold pb">Pay 付款</button><button class="ghost ed">Edit 编辑</button></td></tr>'}).join('');
   const em=$('#empty');$('#listWrap').hidden=!list.length;
   if(!loaded){em.hidden=false}
   else if(!orders.length){em.hidden=false;em.innerHTML='No orders yet. 还没有订单。<br><button class="primary" id="emptyNew">+ Take the first order 新订单</button>'}
@@ -476,7 +478,7 @@ $('#tbody').addEventListener('change',e=>{
   const n=clone(o);n.status=s.value;n.updated=Date.now();s.blur();saveOrder(n);toast(ono(n)+' → '+T(n.status));
 });
 $('#tbody').addEventListener('focusout',()=>{if(pendingRender){pendingRender=false;setTimeout(render,0)}});
-$('#tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const pb=e.target.closest('.pb');if(pb){openPay(tr.dataset.id);return}if(e.target.closest('select'))return;openOrder(tr.dataset.id)});
+$('#tbody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const pb=e.target.closest('.pb');if(pb){openPay(tr.dataset.id);return}if(e.target.closest('.mc')){markCollected(tr.dataset.id);return}if(e.target.closest('select'))return;openOrder(tr.dataset.id)});
 $('#oChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fOutlet').value=b.dataset.o;renderOrders()});
 $('#empty').addEventListener('click',e=>{if(e.target.id==='emptyNew')openOrder()});
 ['#q','#fDate','#fOutlet','#fVia','#fStatus'].forEach(s=>$(s).addEventListener('input',renderOrders));
@@ -605,6 +607,21 @@ function openPay(id){
   renderQ();syncDates();$('#payModal').hidden=false;setTimeout(()=>$('#qAmt').focus(),30);
 }
 const closePay=()=>{$('#payModal').hidden=true;payOrder=null};
+/* ---------- one-tap Mark collected ---------- */
+const canCollect=o=>!['Collected','Cancelled'].includes(o.status);
+const mcBtn=o=>canCollect(o)?'<button type="button" class="mc" data-id="'+esc(o.id)+'" aria-label="Mark order '+esc(ono(o))+' collected">✓ Collected 已领取</button>':'';
+let mcId=null;
+function doCollect(o){const prev=o.status,n=clone(o);n.status='Collected';n.collectedAt=Date.now();n.updated=Date.now();saveOrder(n);
+  toast(ono(n)+' collected 已领取',()=>{const c=orders.find(x=>x.id===n.id);if(!c)return;const u=clone(c);u.status=prev;delete u.collectedAt;u.updated=Date.now();saveOrder(u)})}
+function markCollected(id){const o=orders.find(x=>x.id===id);if(!o||!canCollect(o))return;const due=total(o)-paidOf(o);
+  if(due>0.001){mcId=id;$('#mcTxt').textContent=ono(o)+' · '+o.name+' still owes '+money(due)+'. Take the payment before handing over the order. 此订单尚欠 '+money(due)+'，请先收款再交货。';$('#mcModal').hidden=false;setTimeout(()=>$('#mcPay').focus(),30);return}
+  doCollect(o)}
+const closeMc=()=>{$('#mcModal').hidden=true;mcId=null};
+$('#mcPay').onclick=()=>{const id=mcId;closeMc();openPay(id)};
+$('#mcAny').onclick=()=>{const o=orders.find(x=>x.id===mcId);closeMc();if(o)doCollect(o)};
+$('#mcCancel').onclick=closeMc;
+$('#mcModal').addEventListener('click',e=>{if(e.target.id==='mcModal')closeMc()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mcModal').hidden)closeMc()});
 $('#qFull').onclick=()=>{const bal=Math.max(0,total(payOrder)-sumPays(payOrder.payments));$('#qAmt').value=bal?bal.toFixed(2):'';$('#qAmt').focus()};
 $('#pf').addEventListener('submit',e=>{
   e.preventDefault();const a=Math.round((+$('#qAmt').value||0)*100)/100;
@@ -644,9 +661,10 @@ function renderPrep(){
   const slots={};list.forEach(o=>{const k=(d?'':fmtDate(o.date)+' · ')+(o.slot?T(o.slot):'No slot 无时段');(slots[k]=slots[k]||[]).push(o)});
   const keys=Object.keys(slots).sort((a,b)=>cmp(slots[a][0],slots[b][0]));
   $('#pSched').innerHTML=keys.length?keys.map(k=>'<div class="slot"><b>'+esc(k)+'</b><ul>'+slots[k].sort(cmp).map(o=>{const p=payOf(o);
-    return '<li><span class="no">'+ono(o)+'</span> <b>'+esc(o.name)+'</b>'+(o.outlet&&!po?' <span class="mut">@ '+esc(o.outlet)+'</span>':'')+' — '+esc(itemsText(o))+' <span class="chip '+p+'">'+(p==='Paid'?T('Paid'):money(total(o)-paidOf(o))+' due 未付')+'</span>'+(o.status==='Collected'?' <span class="mut">collected 已领取</span>':o.status==='Ready'?' <span class="mut">ready 已备好</span>':'')+'</li>'}).join('')+'</ul></div>').join(''):'<p class="mut">No orders for this date and outlet. 此日期和门市没有订单。</p>';
+    return '<li><span class="no">'+ono(o)+'</span> <b>'+esc(o.name)+'</b>'+(o.outlet&&!po?' <span class="mut">@ '+esc(o.outlet)+'</span>':'')+' — '+esc(itemsText(o))+' <span class="chip '+p+'">'+(p==='Paid'?T('Paid'):money(total(o)-paidOf(o))+' due 未付')+'</span>'+(o.status==='Collected'?' <span class="mut">collected 已领取</span>':o.status==='Ready'?' <span class="mut">ready 已备好</span>':'')+(canCollect(o)?' '+mcBtn(o):'')+'</li>'}).join('')+'</ul></div>').join(''):'<p class="mut">No orders for this date and outlet. 此日期和门市没有订单。</p>';
 }
-$('#pDate').addEventListener('input',renderPrep);$('#pOutlet').addEventListener('input',renderPrep);
+$('#pDate').addEventListener('input',renderPrep);
+$('#pSched').addEventListener('click',e=>{const b=e.target.closest('.mc');if(b)markCollected(b.dataset.id)});$('#pOutlet').addEventListener('input',renderPrep);
 
 /* ---------- menu editor ---------- */
 function renderMenu(){
