@@ -201,8 +201,9 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 .step{display:flex;align-items:center;gap:4px}.step button{width:44px;padding:0;background:var(--card);border-color:var(--line);font-size:20px}
 .step input{width:56px;text-align:center;padding:8px 4px}
 .it.on{background:light-dark(#fff8e0,#2a2108)}
-.it .xs{display:block}
-.it .xo{display:inline-flex;align-items:center;gap:6px;margin:6px 14px 0 0;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.it .xo input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--red)}
+.it .xs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:-2px}
+.it .xo{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 10px;min-height:40px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;white-space:nowrap}.it .xo:has(input:checked){border-color:var(--red);background:light-dark(#fdecea,#3a1416)}.it .xo input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--red)}
+@media(max-width:420px){.it{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.it .nm{grid-column:1/-1}.it .lt{text-align:end}}
 .sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin-top:14px;font-variant-numeric:tabular-nums}
 .sum b{font-size:20px}
 .sheet footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.sp{flex:1}
@@ -280,7 +281,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 
 <script>
 {
-const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','CDC vouchers':'CDC购物券','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上','Dang Gui duck':'当归鸭','Roasted chicken':'烧鸡','Roast pork':'烧肉','Char siew':'叉烧','Suckling pig':'乳猪','pcs':'只','kg':'公斤','pigs':'只','7–9am':'上午7–9点','9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
+const ZH={'New':'新订单','Confirmed':'已确认','Ready':'已备好','Collected':'已领取','Cancelled':'已取消','Cash':'现金','CDC vouchers':'CDC购物券','Card':'刷卡','Bank transfer':'银行转账','Not recorded':'未记录','HQ hotline':'总部热线','Walk-in at outlet':'门市现场','Phone to outlet':'致电门市','Other':'其他','Unpaid':'未付','Deposit':'已付订金','Paid':'已付清','Online':'网上','Dang Gui Duck':'当归鸭','Roasted Chicken':'烧鸡','Roast Pork':'烧肉','Char Siew':'叉烧','Suckling Pig':'乳猪','pcs':'只','kg':'公斤','pigs':'只','7–9am':'上午7–9点','9–11am':'上午9–11点','11am–1pm':'上午11点–下午1点','1–3pm':'下午1–3点','3–5pm':'下午3–5点','5–7pm':'下午5–7点','7–9pm':'晚上7–9点'};
 const WK='日一二三四五六';
 const T=v=>ZH[v]?v+' '+ZH[v]:v;
 const opt=(v,sel)=>'<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(T(v))+'</option>';
@@ -289,16 +290,18 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'$'+(Math.round((+n||0)*100)/100).toFixed(2);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const unitFix=u=>/^birds?$/i.test(String(u||'').trim())?'pcs':(u||'');
-const fixMenu=m=>m.map(x=>({...x,gunit:unitFix(x.gunit)}));
+const tcase=v=>String(v??'').replace(/(^|[\s(\/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const fixMenu=m=>m.map(x=>({...x,name:tcase(x.name),group:tcase(x.group),gunit:unitFix(x.gunit)}));
+const fixOrder=o=>{if(o&&Array.isArray(o.items))o.items=o.items.map(i=>({...i,name:tcase(i.name),...(i.group?{group:tcase(i.group)}:{})}));return o};
 const DEFAULT_MENU=[
-  {id:'d1',name:'Dang Gui duck 当归鸭',unit:'whole',price:55,group:'Dang Gui duck',amt:1,gunit:'pcs'},
-  {id:'d2',name:'Dang Gui duck 当归鸭',unit:'half',price:30,group:'Dang Gui duck',amt:0.5,gunit:'pcs'},
-  {id:'c1',name:'Roasted chicken 烧鸡',unit:'whole',price:32,group:'Roasted chicken',amt:1,gunit:'pcs'},
-  {id:'p2',name:'Roast pork 烧肉',unit:'1kg',price:60,group:'Roast pork',amt:1,gunit:'kg'},
-  {id:'p1',name:'Roast pork 烧肉',unit:'500g',price:32,group:'Roast pork',amt:0.5,gunit:'kg'},
-  {id:'s2',name:'Char siew 叉烧',unit:'1kg',price:60,group:'Char siew',amt:1,gunit:'kg'},
-  {id:'s1',name:'Char siew 叉烧',unit:'500g',price:32,group:'Char siew',amt:0.5,gunit:'kg'},
-  {id:'sp',name:'Suckling pig 乳猪',unit:'whole',price:228,group:'Suckling pig',amt:1,gunit:'pigs'}];
+  {id:'d1',name:'Dang Gui Duck 当归鸭',unit:'whole',price:55,group:'Dang Gui Duck',amt:1,gunit:'pcs'},
+  {id:'d2',name:'Dang Gui Duck 当归鸭',unit:'half',price:30,group:'Dang Gui Duck',amt:0.5,gunit:'pcs'},
+  {id:'c1',name:'Roasted Chicken 烧鸡',unit:'whole',price:32,group:'Roasted Chicken',amt:1,gunit:'pcs'},
+  {id:'p2',name:'Roast Pork 烧肉',unit:'1kg',price:60,group:'Roast Pork',amt:1,gunit:'kg'},
+  {id:'p1',name:'Roast Pork 烧肉',unit:'500g',price:32,group:'Roast Pork',amt:0.5,gunit:'kg'},
+  {id:'s2',name:'Char Siew 叉烧',unit:'1kg',price:60,group:'Char Siew',amt:1,gunit:'kg'},
+  {id:'s1',name:'Char Siew 叉烧',unit:'500g',price:32,group:'Char Siew',amt:0.5,gunit:'kg'},
+  {id:'sp',name:'Suckling Pig 乳猪',unit:'whole',price:228,group:'Suckling Pig',amt:1,gunit:'pigs'}];
 const OUTLETS=[
   ['Bukit Batok','Blk 440 Bukit Batok West Ave 8, #01-01, S650440','BB'],
   ['Yishun','Blk 317 Yishun Ave 9, #01-01, S760317','YS'],
@@ -378,7 +381,7 @@ const sumPays=ps=>ps.reduce((a,p)=>a+(+p.amount||0),0);
 const fmtDay=s=>{if(!s)return 'Date not recorded 未记录日期';const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'})+' (周'+WK[dt.getDay()]+')'};
 const payWhen=p=>fmtDay(p.date)+(p.at&&p.date===dstr(new Date(p.at))?', '+new Date(p.at).toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'');
 const DEFAULT_DATE='2027-02-05';
-let menu=clone(DEFAULT_MENU),orders=[],db=null,local=false,loaded=false,view='orders',draft=null,lines=[],menuDraft=null,pendingRender=false,lastDate=DEFAULT_DATE,lastOutlet='';
+let menu=fixMenu(clone(DEFAULT_MENU)),orders=[],db=null,local=false,loaded=false,view='orders',draft=null,lines=[],menuDraft=null,pendingRender=false,lastDate=DEFAULT_DATE,lastOutlet='';
 
 const total=o=>(o.items||[]).reduce((a,i)=>a+(+i.price||0)*(+i.qty||0),0);
 const paidOf=o=>Math.min(sumPays(paysOf(o)),total(o));
@@ -415,7 +418,7 @@ async function delOrder(id){
   try{await db.doc('orders/'+id).delete()}catch(e){toast("Couldn't delete — try again 删除失败，请重试")}
 }
 async function saveMenu(m){
-  menu=clone(m);render();
+  menu=fixMenu(clone(m));render();
   if(local){lsSet('cny-menu-v1',menu);toast('Menu saved 菜单已保存');return}
   try{await db.doc('config/menu').set({items:menu});toast('Menu saved 菜单已保存')}catch(e){toast("Couldn't save the menu — try again 菜单保存失败")}
 }
@@ -518,9 +521,10 @@ function setTitle(){if(!draft)return;const ex=orders.some(o=>o.id===draft.id),ou
   $('#mTitle').textContent=(ex?'Order 订单 ':'New order 新订单 ')+(out?ono({outlet:out,no:previewNo()}):'')}
 $('#oOutlet').addEventListener('input',setTitle);
 function renderLines(){
-  $('#oItems').innerHTML=lines.map((l,i)=>'<div class="it'+(l.qty>0?' on':'')+'" data-i="'+i+'"><div class="nm"><b>'+esc(l.name)+'</b><span>'+esc(l.unit||'')+' · '+money(l.price)+'</span>'+(isBird(l)?'<div class="xs"><label class="xo"><input type="checkbox" class="cutx"'+(isCut(l)?' checked':'')+'>Need cut 斩件</label>'+EXTRAS.map(([k,t])=>'<label class="xo"><input type="checkbox" data-x="'+k+'"'+(l[k]?' checked':'')+'>'+t+'</label>').join('')+'</div>':'')+'</div>'
+  $('#oItems').innerHTML=lines.map((l,i)=>'<div class="it'+(l.qty>0?' on':'')+'" data-i="'+i+'"><div class="nm"><b>'+esc(l.name)+'</b><span>'+esc(l.unit||'')+' · '+money(l.price)+'</span>'+'</div>'
     +'<div class="step"><button type="button" data-d="-1" aria-label="Fewer '+esc(label(l))+'">−</button><input type="number" min="0" step="1" inputmode="numeric" value="'+(l.qty||0)+'" aria-label="Quantity of '+esc(label(l))+'"><button type="button" data-d="1" aria-label="More '+esc(label(l))+'">+</button></div>'
-    +'<div class="num lt">'+money(l.price*l.qty)+'</div></div>').join('');
+    +'<div class="num lt">'+money(l.price*l.qty)+'</div>'
+    +(isBird(l)?'<div class="xs"><label class="xo"><input type="checkbox" class="cutx"'+(isCut(l)?' checked':'')+'>Need cut 斩件</label>'+EXTRAS.map(([k,t])=>'<label class="xo"><input type="checkbox" data-x="'+k+'"'+(l[k]?' checked':'')+'>'+t+'</label>').join('')+'</div>':'')+'</div>').join('');
   renderSum();
 }
 function renderSum(){
@@ -813,7 +817,7 @@ function render(){renderFigs();renderOrders();if(view==='prep')renderPrep();if(v
 
 /* ---------- start ---------- */
 function goLocal(){
-  local=true;loaded=true;isHQ=true;checks=lsGet('cny-checks-v1',{});orders=lsGet('cny-orders-v1',[]);const m=lsGet('cny-menu-v1',null);if(Array.isArray(m)&&m.length)menu=fixMenu(m);
+  local=true;loaded=true;isHQ=true;checks=lsGet('cny-checks-v1',{});orders=lsGet('cny-orders-v1',[]).map(fixOrder);const m=lsGet('cny-menu-v1',null);if(Array.isArray(m)&&m.length)menu=fixMenu(m);
   $('#saveMode').textContent='Not connected to the server — orders are only being kept in this browser. Check your connection and reload.';
   render();
 }
@@ -824,7 +828,7 @@ if(!use){clearTimeout(timer);goLocal()}
 else window.claude.use('db').then(d=>{
   if(!d){clearTimeout(timer);goLocal();return}
   db=d;$('#saveMode').textContent='Orders save automatically and show the same on every device. 订单自动保存，所有设备同步显示。';
-  db.collection('orders').onSnapshot(s=>{clearTimeout(timer);loaded=true;orders=s.docs.map(x=>clone(x.data()));render()},
+  db.collection('orders').onSnapshot(s=>{clearTimeout(timer);loaded=true;orders=s.docs.map(x=>fixOrder(clone(x.data())));render()},
     ()=>{clearTimeout(timer);$('#empty').textContent="Couldn't load saved orders. Check your connection. 无法加载订单，请检查网络。"});
   db.collection('checks').onSnapshot(s=>{const c={};s.docs.forEach(x=>{const v=x.data();if(v&&v.key)c[v.key]=clone(v)});checks=c;render();rerenderOpen();resolveNames()},()=>{});
   window.claude.use('user').then(async u=>{if(!u)return;userNs=u;try{isHQ=!!(await u.canEdit())}catch(e){}try{me=(await u.id())||''}catch(e){}render();rerenderOpen();resolveNames()}).catch(()=>{});

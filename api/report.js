@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 import { send, fail, query, httpError } from '../lib/http.js';
 import { listColl } from '../lib/store.js';
-import { sgToday } from '../lib/catalog.js';
+import { sgToday, titleCase } from '../lib/catalog.js';
 import { OUTLETS } from '../lib/outlets.js';
 
 const r2 = n => Math.round(n * 100) / 100;
@@ -59,7 +59,7 @@ export default async function handler(req, res) {
     const tally = os => {
       const g = {};
       os.forEach(o => (o.items || []).forEach(i => {
-        const k = i.group || i.name; g[k] = g[k] || { qty: 0, unit: i.gunit || '' }; g[k].qty += (+i.amt || 1) * (+i.qty || 0);
+        const k = titleCase(i.group || i.name); g[k] = g[k] || { qty: 0, unit: i.gunit || '' }; g[k].qty += (+i.amt || 1) * (+i.qty || 0);
       }));
       return Object.fromEntries(Object.entries(g).map(([k, v]) => [k, { qty: r2(v.qty), unit: v.unit }]));
     };
