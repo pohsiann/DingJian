@@ -357,12 +357,26 @@ const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.startsWith('00'))d=
 // Ready when every payment on the order has been confirmed received by HQ.
 const payChecked=o=>{const ps=paysOf(o);return ps.length>0&&ps.every(p=>{const c=checkOf(o,p);return c&&c.state==='ok'})};
 const waReady=o=>isActive(o)&&payChecked(o);
-function confirmMsg(o){const t=total(o),p=paidOf(o);
-  return 'Hi '+(o.name||'there')+', your Ding Jian 鼎尖 CNY 2027 order '+ono(o)+' is confirmed. We have received your payment of '+money(p)+'. Thank you!\n您的新春订单 '+ono(o)+' 已确认，我们已收到您的付款 '+money(p)+'。谢谢！\n\n'
-    +(o.items||[]).filter(i=>i.qty>0).map(i=>'• '+i.qty+'× '+label(i)+' — '+money(i.price*i.qty)).join('\n')
-    +'\nTotal 总额: '+money(t)+'\nPaid 已付: '+money(p)+(t-p>0.001?'\nBalance to pay at pickup 领取时付余额: '+money(t-p):'\nFully paid 已付清')
-    +'\nPickup 领取: '+fmtDate(o.date)+(o.slot?', '+T(o.slot):'')+(o.outlet?'\nCollect at 领取地点: '+o.outlet+' — '+outletAddr(o.outlet):'')+(o.notes?'\nNotes 备注: '+o.notes:'')
-    +'\nQuestions? Call 8028 8726 如有疑问请致电 8028 8726\n\nGong xi fa cai! 恭喜发财'}
+// English block on top, Chinese block below (Tiffany found mixed lines confusing).
+const enPart=s=>{const m=String(s||'').match(/^[^\u3400-\u9fff]*/)[0].trim();return m||String(s||'')};
+const zhPart=s=>{const m=String(s||'').match(/[\u3400-\u9fff].*$/);return m?m[0].trim():''};
+const UNIT_ZH={whole:'整只',half:'半只'};
+const itemEn=i=>enPart(i.name)+(i.unit?' ('+i.unit+')':'')+(isCut(i)?', cut':'')+(i.head?', with head':'')+(i.limbs?', with hand & leg':'');
+const itemZh=i=>(zhPart(i.name)||ZH[enPart(i.name)]||enPart(i.name))+(i.unit?'（'+(UNIT_ZH[i.unit]||i.unit)+'）':'')+(isCut(i)?'，斩件':'')+(i.head?'，要头':'')+(i.limbs?'，要手脚':'');
+const dateEn=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const dateZh=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return y+'年'+m+'月'+d+'日（周'+WK[new Date(y,m-1,d).getDay()]+'）'};
+function confirmMsg(o){const t=total(o),p=paidOf(o),bal=t-p,its=(o.items||[]).filter(i=>i.qty>0),addr=o.outlet?o.outlet+' — '+outletAddr(o.outlet):'';
+  const en=['Hi '+(o.name||'there')+', your Ding Jian CNY 2027 order '+ono(o)+' is confirmed. We have received your payment of '+money(p)+'. Thank you!','',
+    ...its.map(i=>'• '+i.qty+'× '+itemEn(i)+' — '+money(i.price*i.qty)),
+    'Total: '+money(t),'Paid: '+money(p),bal>0.001?'Balance to pay at pickup: '+money(bal):'Fully paid',
+    'Pickup: '+dateEn(o.date)+(o.slot?', '+o.slot:''),...(addr?['Collect at: '+addr]:[]),...(o.notes?['Notes: '+o.notes]:[]),
+    'Questions? Call 8028 8726','','Gong xi fa cai!'];
+  const zh=['您好'+(o.name?' '+o.name:'')+'，您的鼎尖新春订单 '+ono(o)+' 已确认，我们已收到您的付款 '+money(p)+'。谢谢！','',
+    ...its.map(i=>'• '+i.qty+'× '+itemZh(i)+' — '+money(i.price*i.qty)),
+    '总额：'+money(t),'已付：'+money(p),bal>0.001?'领取时需付余额：'+money(bal):'已付清',
+    '领取：'+dateZh(o.date)+(o.slot?' '+(ZH[o.slot]||o.slot):''),...(addr?['领取地点：'+addr]:[]),...(o.notes?['备注：'+o.notes]:[]),
+    '如有疑问请致电 8028 8726','','恭喜发财！'];
+  return en.join('\n')+'\n\n————————\n\n'+zh.join('\n')}
 const waSentLine=o=>o.waSent?'<span class="chip Paid">✓ Confirmation sent 已发确认</span><br><span class="mut">'+esc((o.waSent.by||'HQ')+', '+new Date(o.waSent.at).toLocaleString('en-SG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</span>':'';
 function waBtn(o){if(!isHQ||!waReady(o))return '';const n=waNum(o.phone);
   if(!n)return '<span class="mut">No phone number for WhatsApp 无电话号码</span>';
