@@ -80,7 +80,7 @@ td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:10
 .Unpaid{background:light-dark(#fde2e1,#4a1416);color:var(--red)}:root[data-theme=dark] .Unpaid{color:#ff8a84}
 .Deposit{background:light-dark(#fff1c2,#3d3006);color:light-dark(#7a5600,#ffd25e)}
 .Paid{background:light-dark(#dcf3e5,#0f3a22);color:var(--ok)}
-#tbody tr,#yBody tr{cursor:pointer}.acts{white-space:nowrap}.acts button{margin:0 4px 4px 0}
+#tbody tr,#yBody tr{cursor:pointer}.acts{white-space:nowrap}.acts button,.acts .wa{margin:0 4px 4px 0}
 .ilist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px}.ilist b{text-align:end;font-variant-numeric:tabular-nums}
 .no{font-weight:700;color:var(--red)}:root[data-theme=dark] .no{color:#ff8a84}
 .st-Collected,.st-Cancelled{opacity:.55}.st-Cancelled td:nth-child(4){text-decoration:line-through}
@@ -146,7 +146,7 @@ td select{min-height:40px;padding:6px 8px;font-size:15px;width:auto;max-width:10
     <select id="yDate" aria-label="Payment date" style="width:auto"></select>
     <select id="yOutlet" aria-label="Outlet" style="width:auto"></select>
     <select id="yMethod" aria-label="Method" style="width:auto"></select>
-    <select id="yCheck" aria-label="Check status" style="width:auto"><option value="">All payments 所有付款</option><option value="pending">To check 待核对</option><option value="ok">Confirmed received 确认已收</option><option value="missing">Not received 未收到</option></select>
+    <select id="yCheck" aria-label="Check status" style="width:auto"><option value="">All payments 所有付款</option><option value="pending">To check 待核对</option><option value="ok">Confirmed received 确认已收</option><option value="missing">Not received 未收到</option><option value="wa">Ready to send WhatsApp 待发确认</option></select>
     <button id="yCopy" class="ghost">Copy for Excel 复制到Excel</button><button id="yXlsx" class="ghost">Download Excel 下载Excel</button><button id="yAll" class="primary" hidden>Confirm all shown 确认全部</button></div>
   <p class="mut" style="margin-top:-6px">Every payment taken, with the day it was received and how it was paid. Use it to check a customer's payment or to tally each outlet's cash and PayNow at the end of the day. Each payment stays <b>To check 待核对</b> until HQ confirms it was received; only HQ can confirm. 每笔付款在总部确认收到前显示为「待核对」，只有总部可以确认。</p>
   <p id="yRole" class="mut"></p>
@@ -201,6 +201,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 .it .nm b{display:block;font-size:15px}.it .nm span{font-size:13px;color:var(--mut)}
 .step{display:flex;align-items:center;gap:4px}.step button{width:44px;padding:0;background:var(--card);border-color:var(--line);font-size:20px}
 .step input{width:56px;text-align:center;padding:8px 4px}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;background:#25d366;color:#06301a;font-weight:600;text-decoration:none;text-align:center}.wa.again{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .mc{background:var(--ok);color:#fff;white-space:nowrap}#pSched .mc{min-height:36px;padding:0 12px;margin-inline-start:6px;font-size:14px}
 .note{margin-top:6px;padding:6px 10px;border-radius:8px;background:light-dark(#fff3c4,#3a2f0a);border-inline-start:4px solid var(--gold);font-size:14px;overflow-wrap:anywhere;color:var(--ink)}.note span{white-space:pre-wrap}#pSched .note{margin:4px 0 2px}
 .it.on{background:light-dark(#fff8e0,#2a2108)}
@@ -268,7 +269,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
   <header><h2 id="qTitle">Add payment 添加付款</h2><button type="button" class="x" id="qClose" aria-label="Close">×</button></header>
   <p id="qWho" style="margin:0 0 6px"></p>
   <div class="sum" id="qSum" style="margin-top:0"></div>
-  <h3>Payments so far 已付款项</h3><div id="qPays"></div>
+  <h3>Payments so far 已付款项</h3><div id="qPays"></div><div id="qWa"></div>
   <h3>New payment 新付款</h3>
   <div class="patt"><label class="att" id="qAttL">+ Attach payment screenshot 附上付款截图<input type="file" id="qFile" accept="image/*,application/pdf" hidden></label><span id="qPend"></span></div>
   <div class="padd">
@@ -350,6 +351,26 @@ async function setCheck(oid,pid,state){
   catch(e){if(prev)checks[k]=prev;else delete checks[k];render();rerenderOpen();toast("Not saved — only HQ can confirm payments 只有总部可以确认付款")}
 }
 function rerenderOpen(){if(draft&&!$('#modal').hidden)renderPays();if(payOrder&&!$('#payModal').hidden)renderQ()}
+/* ---------- HQ: WhatsApp "order confirmed" once payment is checked ---------- */
+// Singapore numbers: 8 digits starting 3/6/8/9 get 65 in front. Other numbers are used as typed (digits only).
+const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===8&&/^[3689]/.test(d))d='65'+d;return d.length>=10?d:''};
+// Ready when every payment on the order has been confirmed received by HQ.
+const payChecked=o=>{const ps=paysOf(o);return ps.length>0&&ps.every(p=>{const c=checkOf(o,p);return c&&c.state==='ok'})};
+const waReady=o=>isActive(o)&&payChecked(o);
+function confirmMsg(o){const t=total(o),p=paidOf(o);
+  return 'Hi '+(o.name||'there')+', your Ding Jian 鼎尖 CNY 2027 order '+ono(o)+' is confirmed. We have received your payment of '+money(p)+'. Thank you!\n您的新春订单 '+ono(o)+' 已确认，我们已收到您的付款 '+money(p)+'。谢谢！\n\n'
+    +(o.items||[]).filter(i=>i.qty>0).map(i=>'• '+i.qty+'× '+label(i)+' — '+money(i.price*i.qty)).join('\n')
+    +'\nTotal 总额: '+money(t)+'\nPaid 已付: '+money(p)+(t-p>0.001?'\nBalance to pay at pickup 领取时付余额: '+money(t-p):'\nFully paid 已付清')
+    +'\nPickup 领取: '+fmtDate(o.date)+(o.slot?', '+T(o.slot):'')+(o.outlet?'\nCollect at 领取地点: '+o.outlet+' — '+outletAddr(o.outlet):'')+(o.notes?'\nNotes 备注: '+o.notes:'')
+    +'\nQuestions? Call 8028 8726 如有疑问请致电 8028 8726\n\nGong xi fa cai! 恭喜发财'}
+const waSentLine=o=>o.waSent?'<span class="chip Paid">✓ Confirmation sent 已发确认</span><br><span class="mut">'+esc((o.waSent.by||'HQ')+', '+new Date(o.waSent.at).toLocaleString('en-SG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</span>':'';
+function waBtn(o){if(!isHQ||!waReady(o))return '';const n=waNum(o.phone);
+  if(!n)return '<span class="mut">No phone number for WhatsApp 无电话号码</span>';
+  return '<a class="wa'+(o.waSent?' again':'')+'" data-wa="'+esc(o.id)+'" href="https://wa.me/'+n+'?text='+encodeURIComponent(confirmMsg(o))+'" target="_blank" rel="noopener">'+(o.waSent?'Send again 再发一次':'WhatsApp: order confirmed 发送确认')+'</a>'}
+document.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.stopPropagation();
+  const o=orders.find(x=>x.id===a.dataset.wa);if(!o)return;const n=clone(o);
+  n.waSent={by:(window.DJ_ME&&DJ_ME.name)||'HQ',at:Date.now()};if(n.status==='New')n.status='Confirmed';n.updated=Date.now();
+  saveOrder(n);rerenderOpen();toast('WhatsApp opened — press Send there 已打开WhatsApp，请按发送 · '+ono(n))},true);
 async function resolveNames(){if(!userNs)return;const ids=[...new Set(Object.values(checks).map(c=>c.by).filter(Boolean))].filter(i=>!names[i]);if(!ids.length)return;
   try{const ps=await userNs.profiles(ids);ids.forEach(i=>{names[i]=(ps&&ps[i]&&ps[i].name)||'Someone'});render();rerenderOpen()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('.ckb');if(!b)return;e.stopPropagation();const[oid,pid]=b.dataset.ck.split('|');setCheck(oid,pid,b.dataset.st)},true);
@@ -464,9 +485,9 @@ function renderOrders(){
     +'<td>'+esc(fmtDate(o.date))+'<br><span class="mut">'+esc(T(o.slot||''))+(o.outlet?' · '+esc(o.outlet):'')+'</span></td>'
     +'<td><div class="ilist">'+(o.items||[]).filter(i=>i.qty>0).map(i=>'<b>'+i.qty+'×</b><span>'+esc(label(i))+'</span>').join('')+'</div>'+noteTag(o)+'</td>'
     +'<td class="num"><b>'+money(total(o))+'</b></td>'
-    +'<td><span class="chip '+p+'">'+T(p)+'</span>'+(due>0.001&&isActive(o)?'<br><span class="mut">'+money(due)+' due</span>':'')+(()=>{const ps=paysOf(o);if(!ps.length)return '';const l=ps[ps.length-1];const tc=ps.filter(p=>!checkOf(o,p)).length,nr=ps.filter(p=>{const c=checkOf(o,p);return c&&c.state==='missing'}).length;return '<br><span class="mut">Last paid 最近付款 '+esc(l.date?fmtDay(l.date):'—')+' · '+esc(T(l.method))+'</span>'+(nr?'<br><span class="chip Unpaid">'+nr+' not received 未收到</span>':tc?'<br><span class="chip Deposit">'+tc+' to check 待核对</span>':'<br><span class="chip Paid">✓ Confirmed 已确认</span>')})()+'</td>'
+    +'<td><span class="chip '+p+'">'+T(p)+'</span>'+(due>0.001&&isActive(o)?'<br><span class="mut">'+money(due)+' due</span>':'')+(()=>{const ps=paysOf(o);if(!ps.length)return '';const l=ps[ps.length-1];const tc=ps.filter(p=>!checkOf(o,p)).length,nr=ps.filter(p=>{const c=checkOf(o,p);return c&&c.state==='missing'}).length;return '<br><span class="mut">Last paid 最近付款 '+esc(l.date?fmtDay(l.date):'—')+' · '+esc(T(l.method))+'</span>'+(nr?'<br><span class="chip Unpaid">'+nr+' not received 未收到</span>':tc?'<br><span class="chip Deposit">'+tc+' to check 待核对</span>':'<br><span class="chip Paid">✓ Confirmed 已确认</span>')})()+(o.waSent?'<br><span class="chip Paid">✓ WhatsApp sent 已发确认</span>':'')+'</td>'
     +'<td><select class="st" aria-label="Status for order '+esc(ono(o))+'">'+STATUSES.map(s=>opt(s,s===o.status)).join('')+'</select></td>'
-    +'<td class="acts">'+mcBtn(o)+'<button class="gold pb">Pay 付款</button><button class="ghost ed">Edit 编辑</button></td></tr>'}).join('');
+    +'<td class="acts">'+(o.waSent?'':waBtn(o))+mcBtn(o)+'<button class="gold pb">Pay 付款</button><button class="ghost ed">Edit 编辑</button></td></tr>'}).join('');
   const em=$('#empty');$('#listWrap').hidden=!list.length;
   if(!loaded){em.hidden=false}
   else if(!orders.length){em.hidden=false;em.innerHTML='No orders yet. 还没有订单。<br><button class="primary" id="emptyNew">+ Take the first order 新订单</button>'}
@@ -601,6 +622,7 @@ function renderQ(){
   $('#qWho').innerHTML='<b>'+esc(o.name)+'</b> <span class="mut">'+esc(itemsText(o))+'</span>';
   $('#qSum').innerHTML='<span>Total <b>'+money(t)+'</b></span><span>Paid '+money(Math.min(pd,t))+'</span><span>Balance <b>'+money(Math.max(0,t-pd))+'</b></span>';
   $('#qPays').innerHTML=o.payments.length?o.payments.map(p=>'<div class="pay"><span>'+esc(payWhen(p))+' · '+esc(T(p.method))+' '+badge(o,p)+(checkOf(o,p)?'<br>'+ckLine(o,p):'')+'<br>'+thumbs(p.proofs)+attachBtn(o,p)+'</span><b>'+money(p.amount)+'</b>'+ckBtns(o,p)+'</div>').join(''):'<p class="mut" style="margin:4px 0">No payments yet. 还没有付款。</p>';
+  {const so=orders.find(x=>x.id===o.id)||o;const w=waBtn(so),l=waSentLine(so);$('#qWa').innerHTML=w||l?'<div class="acts" style="margin-top:8px;flex-wrap:wrap;align-items:center">'+(l?'<span>'+l+'</span>':'')+w+'</div>':''}
 }
 function openPay(id){
   const o=orders.find(x=>x.id===id);if(!o)return;
@@ -722,7 +744,7 @@ function renderPayments(){
   syncSelect($('#yMethod'),[['','All methods 所有付款方式'],...[...new Set([...METHODS,...all.map(p=>p.method).filter(m=>m&&m!=='Not recorded')])].map(m=>[m,T(m)]),['Not recorded',T('Not recorded')]]);
   const d=$('#yDate').value,ou=$('#yOutlet').value,mt=$('#yMethod').value,ck=$('#yCheck').value;
   const stOf=p=>{const c=checkOf(p.o,p);return c?c.state:'pending'};
-  const list=all.filter(p=>(!d||(p.date||'none')===d)&&(!ou||p.o.outlet===ou)&&(!mt||p.method===mt)&&(!ck||stOf(p)===ck));
+  const list=all.filter(p=>(!d||(p.date||'none')===d)&&(!ou||p.o.outlet===ou)&&(!mt||p.method===mt)&&(!ck||(ck==='wa'?waReady(p.o)&&!p.o.waSent:stOf(p)===ck)));
   const tot=sumPays(list),by={};list.forEach(p=>by[p.method]=(by[p.method]||0)+(+p.amount||0));
   const sv=st=>sumPays(list.filter(p=>stOf(p)===st)),sn=st=>list.filter(p=>stOf(p)===st).length;
   $('#yTot').innerHTML='<div class="pt main"><b>'+money(tot)+'</b><small>'+list.length+' payment'+(list.length===1?'':'s')+' recorded 笔付款</small></div>'
@@ -730,7 +752,7 @@ function renderPayments(){
     +'<div class="pt"><b>'+money(sv('pending'))+'</b><small>To check 待核对 · '+sn('pending')+'</small></div>'
     +(sn('missing')?'<div class="pt" style="border-top-color:var(--red)"><b>'+money(sv('missing'))+'</b><small>Not received 未收到 · '+sn('missing')+'</small></div>':'')
     +Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([m,v])=>'<div class="pt"><b>'+money(v)+'</b><small>'+esc(m)+'</small><div class="pbar"><i style="width:'+(tot?v/tot*100:0).toFixed(1)+'%"></i></div></div>').join('');
-  $('#yBody').innerHTML=list.map(p=>'<tr data-id="'+esc(p.o.id)+'"><td>'+esc(payWhen(p))+'</td><td><span class="no">'+esc(ono(p.o))+'</span></td><td><b>'+esc(p.o.name)+'</b>'+(p.o.phone?'<br><span class="mut">'+esc(p.o.phone)+'</span>':'')+'</td><td>'+esc(p.o.outlet||'—')+'</td><td>'+esc(T(p.method))+'</td><td class="num"><b>'+money(p.amount)+'</b></td><td>'+(thumbs(p.proofs)||'<span class="mut">None 无</span>')+'<br>'+attachBtn(p.o,p)+'</td><td>'+badge(p.o,p)+(checkOf(p.o,p)?'<br>'+ckLine(p.o,p):'')+'<div class="acts" style="margin-top:6px">'+ckBtns(p.o,p)+'</div></td></tr>').join('');
+  $('#yBody').innerHTML=list.map(p=>'<tr data-id="'+esc(p.o.id)+'"><td>'+esc(payWhen(p))+'</td><td><span class="no">'+esc(ono(p.o))+'</span></td><td><b>'+esc(p.o.name)+'</b>'+(p.o.phone?'<br><span class="mut">'+esc(p.o.phone)+'</span>':'')+'</td><td>'+esc(p.o.outlet||'—')+'</td><td>'+esc(T(p.method))+'</td><td class="num"><b>'+money(p.amount)+'</b></td><td>'+(thumbs(p.proofs)||'<span class="mut">None 无</span>')+'<br>'+attachBtn(p.o,p)+'</td><td>'+badge(p.o,p)+(checkOf(p.o,p)?'<br>'+ckLine(p.o,p):'')+'<div class="acts" style="margin-top:6px">'+ckBtns(p.o,p)+'</div>'+(p.o.waSent?waSentLine(p.o):(isHQ&&waReady(p.o)?'<div class="acts" style="margin-top:6px">'+waBtn(p.o)+'</div>':''))+'</td></tr>').join('');
   const pn=list.filter(p=>!checkOf(p.o,p)&&savedPay(p.o,p));$('#yAll').hidden=!isHQ||!pn.length;$('#yAll').textContent='Confirm all '+pn.length+' 全部确认';
   $('#yRole').textContent=(isHQ?'You can confirm payments. 您可以确认付款。':'Only HQ can confirm payments. 只有总部可以确认付款。 You can see what has been confirmed.');
   $('#yEmpty').hidden=!!list.length;
