@@ -90,7 +90,7 @@ export default async function handler(req, res) {
     };
     await putDoc('orders/' + id, order);
 
-    const code = { 'Bukit Batok': 'BB', Yishun: 'YS', Compassvale: 'CV', 'Serangoon North': 'SN', Woodlands: 'WL', Tuas: 'TS', 'Bedok Reservoir': 'BR', 'Bukit Panjang': 'BP' }[outlet];
+    const code = { 'Bukit Batok': 'BB', Yishun: 'YS', Compassvale: 'CV', 'Serangoon North': 'SN', Woodlands: 'WL', Tuas: 'TS', 'Bedok Reservoir': 'BR', 'Bukit Panjang': 'BP', 'MediaCorp Campus': 'MC' }[outlet];
     send(res, 200, { ok: true, no: code + '-' + String(no).padStart(3, '0'), total, paid: order.paid, outlet, address: OUTLET_INFO[outlet], date, slot, items: items.map(i => ({ name: i.name, unit: i.unit, qty: i.qty, price: i.price, cut: !!i.cut, head: !!i.head, limbs: !!i.limbs })) });
   } catch (e) { fail(res, e); }
 }

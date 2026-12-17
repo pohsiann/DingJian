@@ -33,7 +33,7 @@ These rules are checked on the server, not just hidden on screen.
    |---|---|---|
    | `HQ_PIN` (or `HQ`) | `482913` | Required. HQ / back office PIN. Use 6 digits or more. |
    | `STAFF_PIN` (or `STAFF`) | `275604` | One PIN for every outlet that has no PIN of its own. |
-   | `PIN_YISHUN`, `PIN_TUAS`, … | `110233` | Optional. A different PIN for one outlet; outlets without their own use `STAFF_PIN`. Names: `PIN_BUKIT_BATOK`, `PIN_YISHUN`, `PIN_COMPASSVALE`, `PIN_SERANGOON_NORTH`, `PIN_WOODLANDS`, `PIN_TUAS`, `PIN_BEDOK_RESERVOIR`, `PIN_BUKIT_PANJANG`. |
+   | `PIN_YISHUN`, `PIN_TUAS`, … | `110233` | Optional. A different PIN for one outlet; outlets without their own use `STAFF_PIN`. Names: `PIN_BUKIT_BATOK`, `PIN_YISHUN`, `PIN_COMPASSVALE`, `PIN_SERANGOON_NORTH`, `PIN_WOODLANDS`, `PIN_TUAS`, `PIN_BEDOK_RESERVOIR`, `PIN_BUKIT_PANJANG`, `PIN_MEDIACORP_CAMPUS`. |
    | `SESSION_SECRET` | any long random text | Optional but recommended. Changing it signs everyone out. |
 
 4. **Redeploy.** Go to **Deployments → ⋯ → Redeploy** so the new settings take effect.
@@ -48,7 +48,7 @@ Staff stay signed in for 30 days on each device. To sign everyone out (for examp
 - **WhatsApp order confirmed (HQ):** once HQ has confirmed every payment on an order as received, a green **WhatsApp: order confirmed** button appears on the order row, in the Payments tab and in the payment window. It opens WhatsApp with the customer's number and the order details filled in; HQ just presses Send. The order is marked *WhatsApp sent* (with who and when) and moves from New to Confirmed. Singapore numbers without +65 are fine. To find orders still waiting, set the Payments filter to **Ready to send WhatsApp**.
 - **Kitchen Preparation:** totals per day and outlet, plus the pickup schedule.
 - **Sales:** sales, collected, confirmed and balance due per outlet. **Copy CSV** pastes into Excel or Google Sheets.
-- **Customer order form:** share each outlet's link (`/order.html#bukit-batok`, `#yishun`, `#compassvale`, `#serangoon-north`, `#woodlands`, `#tuas`, `#bedok-reservoir`, `#bukit-panjang`). The links are also listed in Menu & outlets. Customers choose items, pickup date and time, and can attach a payment screenshot. The order appears in the app straight away with the next number for that outlet, taken via *Online*; any payment shows as *To check* for HQ. Prices always come from the menu saved in the app. Optional: set `PAYNOW_INFO` (e.g. `UEN 201912345A, Ding Jian Pte Ltd`) to show PayNow details on the form.
+- **Customer order form:** share each outlet's link (`/order.html#bukit-batok`, `#yishun`, `#compassvale`, `#serangoon-north`, `#woodlands`, `#tuas`, `#bedok-reservoir`, `#bukit-panjang`, `#mediacorp-campus`). The links are also listed in Menu & outlets. Customers choose items, pickup date and time, and can attach a payment screenshot. The order appears in the app straight away with the next number for that outlet, taken via *Online*; any payment shows as *To check* for HQ. Prices always come from the menu saved in the app. Optional: set `PAYNOW_INFO` (e.g. `UEN 201912345A, Ding Jian Pte Ltd`) to show PayNow details on the form.
 
 ## Good to know
 

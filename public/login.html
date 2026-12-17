@@ -33,7 +33,7 @@ button[disabled]{opacity:.6}
 </form>
 <script>
 {
-const OUTLETS=['Bukit Batok','Yishun','Compassvale','Serangoon North','Woodlands','Tuas','Bedok Reservoir','Bukit Panjang'];
+const OUTLETS=['Bukit Batok','Yishun','Compassvale','Serangoon North','Woodlands','Tuas','Bedok Reservoir','Bukit Panjang','MediaCorp Campus'];
 const $=s=>document.querySelector(s);
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 $('#who').innerHTML='<option value="">Choose 请选择…</option><option value="HQ">HQ / Back office 总部</option>'+OUTLETS.map(o=>'<option>'+o+'</option>').join('');
