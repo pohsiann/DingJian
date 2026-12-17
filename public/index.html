@@ -369,7 +369,7 @@ function waBtn(o){if(!isHQ||!waReady(o))return '';const n=waNum(o.phone);
   return '<a class="wa'+(o.waSent?' again':'')+'" data-wa="'+esc(o.id)+'" href="https://wa.me/'+n+'?text='+encodeURIComponent(confirmMsg(o))+'" target="_blank" rel="noopener">'+(o.waSent?'Send again 再发一次':'WhatsApp: order confirmed 发送确认')+'</a>'}
 document.addEventListener('click',e=>{const a=e.target.closest('a.wa');if(!a)return;e.stopPropagation();
   const o=orders.find(x=>x.id===a.dataset.wa);if(!o)return;const n=clone(o);
-  n.waSent={by:(window.DJ_ME&&DJ_ME.name)||'HQ',at:Date.now()};if(n.status==='New')n.status='Confirmed';n.updated=Date.now();
+  n.waSent={by:(window.DJ_ME&&DJ_ME.name)||nm(me),at:Date.now()};if(n.status==='New')n.status='Confirmed';n.updated=Date.now();
   saveOrder(n);rerenderOpen();toast('WhatsApp opened — press Send there 已打开WhatsApp，请按发送 · '+ono(n))},true);
 async function resolveNames(){if(!userNs)return;const ids=[...new Set(Object.values(checks).map(c=>c.by).filter(Boolean))].filter(i=>!names[i]);if(!ids.length)return;
   try{const ps=await userNs.profiles(ids);ids.forEach(i=>{names[i]=(ps&&ps[i]&&ps[i].name)||'Someone'});render();rerenderOpen()}catch(e){}}
