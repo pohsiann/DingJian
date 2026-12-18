@@ -50,7 +50,6 @@ export default async function handler(req, res) {
       const line = { id: m.id, name: m.name, unit: m.unit || '', price: +m.price || 0, group: m.group || m.name, amt: +m.amt || 1, gunit: m.gunit || '', qty };
       if (isBird(m)) {
         if (it.cut) line.cut = 'Cut 斩件';
-        if (it.head) line.head = true;
         if (it.limbs) line.limbs = true;
       }
       items.push(line);
