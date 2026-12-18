@@ -230,7 +230,7 @@ label{display:block;font-size:14px;font-weight:600;color:var(--mut)}label input,
 .dwrap input{color:transparent}
 .dwrap .dshow{position:absolute;left:13.5px;top:calc(50% + 2px);transform:translateY(-50%);pointer-events:none;font-size:16px;font-weight:400;color:var(--ink);white-space:nowrap}
 .dwrap .dshow.ph{color:var(--mut)}
-.dwrap:focus-within input{color:var(--ink)}.dwrap:focus-within .dshow{visibility:hidden}
+.dwrap input::-webkit-datetime-edit{opacity:0}.dwrap input{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px)}
 .toast button{background:var(--gold);color:#3a0508;min-height:36px}
 </style>
@@ -546,8 +546,8 @@ $('#xlsx').addEventListener('click',()=>downloadXlsx(ordersTable(),'Orders'));
 $('#oSlot').innerHTML=SLOTS.map(s=>opt(s)).join('');
 $('#oOutlet').innerHTML='<option value="">Choose outlet…</option>'+OUTLETS.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' — '+esc(o[1])+'</option>').join('');
 $('#oStatus').innerHTML=STATUSES.map(s=>opt(s)).join('');
-function syncDates(){document.querySelectorAll('.dwrap').forEach(w=>{const i=w.querySelector('input'),s=w.querySelector('.dshow'),t=dmy(i.value);s.textContent=t||'DD MMM YYYY';s.classList.toggle('ph',!t)})}
-['#oDate','#oOrdered','#pDay','#qDay'].forEach(sel=>{const i=$(sel),w=document.createElement('span');w.className='dwrap';i.before(w);w.append(i);const s=document.createElement('span');s.className='dshow';s.setAttribute('aria-hidden','true');w.append(s);['input','change','blur'].forEach(ev=>i.addEventListener(ev,syncDates))});
+function syncDates(){document.querySelectorAll('.dwrap').forEach(w=>{const i=w.querySelector('input'),s=w.querySelector('.dshow'),t=i.value?dateEn(i.value):'';s.textContent=t||'DD MMM YYYY';s.classList.toggle('ph',!t)})}
+['#oDate','#oOrdered','#pDay','#qDay'].forEach(sel=>{const i=$(sel),w=document.createElement('span');w.className='dwrap';i.before(w);w.append(i);const s=document.createElement('span');s.className='dshow';s.setAttribute('aria-hidden','true');w.append(s);['input','change','blur'].forEach(ev=>i.addEventListener(ev,syncDates));i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}})});
 function openOrder(id){
   const ex=id&&orders.find(o=>o.id===id);
   draft=ex?clone(ex):{id:newId(),no:0,name:'',phone:'',date:lastDate,slot:'11am–1pm',outlet:curOutlet||lastOutlet,status:'New',paid:0,payments:[],notes:'',items:[],created:Date.now(),ordered:todayStr(),via:curOutlet?'Walk-in at outlet':'HQ hotline',takenBy:(window.DJ_ME&&DJ_ME.name)||lsGet('cny-staff-name',''),createdBy:me};
