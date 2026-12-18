@@ -359,7 +359,8 @@ const waNum=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.startsWith('00'))d=
 const payChecked=o=>{const ps=paysOf(o);return ps.length>0&&ps.every(p=>{const c=checkOf(o,p);return c&&c.state==='ok'})};
 const waReady=o=>isActive(o)&&payChecked(o);
 // Sent, and no new payment confirmed since. A later payment brings the green button back with the new amounts.
-const waDone=o=>!!o.waSent&&(o.waSent.paid==null||paidOf(o)<=o.waSent.paid+0.001);
+// Also catches messages sent before the paid amount was saved: any payment recorded after the message counts as new.
+const waDone=o=>{const w=o.waSent;if(!w)return false;if(w.paid!=null&&paidOf(o)>w.paid+0.001)return false;return !paysOf(o).some(p=>(+p.at||0)>(+w.at||0))};
 // English block on top, Chinese block below (Tiffany found mixed lines confusing).
 const enPart=s=>{const m=String(s||'').match(/^[^\u3400-\u9fff]*/)[0].trim();return m||String(s||'')};
 const zhPart=s=>{const m=String(s||'').match(/[\u3400-\u9fff].*$/);return m?m[0].trim():''};
@@ -896,5 +897,8 @@ else window.claude.use('db').then(d=>{
 }).catch(()=>{clearTimeout(timer);goLocal()});
 if(use)window.claude.use('assets').then(a=>{assets=a||null;render();if(draft||payOrder)rerenderOpen()}).catch(()=>{});
 }
+/* Phones keep the app open for days; reload after 10+ minutes in the background so staff get the latest version. */
+let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
+  if(hiddenAt&&Date.now()-hiddenAt>600000&&!document.querySelector('.ov:not([hidden])'))location.reload()});
 </script>
 </body></html>
