@@ -27,6 +27,7 @@ th{background:var(--card)}
 .steps{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;list-style:none;margin:10px 0 0}
 .steps a{color:var(--red);font-weight:600}
 @media(prefers-color-scheme:dark){.steps a{color:var(--gold)}}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:15px/1.5 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;white-space:pre-wrap;overflow-x:auto}
 footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
 [hidden]{display:none!important}
 </style></head><body>
@@ -40,7 +41,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
 <main class="wrap">
 <!-- ===================== ENGLISH ===================== -->
 <section data-en lang="en">
-<ul class="steps"><li><a href="#en-1">1. Sign in</a></li><li><a href="#en-2">2. New order</a></li><li><a href="#en-3">3. Payment</a></li><li><a href="#en-4">4. Find or change</a></li><li><a href="#en-5">5. Online orders</a></li><li><a href="#en-6">6. Pickup day</a></li></ul>
+<ul class="steps"><li><a href="#en-1">1. Sign in</a></li><li><a href="#en-2">2. New order</a></li><li><a href="#en-3">3. Payment</a></li><li><a href="#en-4">4. Find or change</a></li><li><a href="#en-5">5. Online orders</a></li><li><a href="#en-6">6. Pickup day</a></li><li><a href="#en-7">7. Sales report</a></li></ul>
 
 <h2>Before you start</h2>
 <p>All CNY 2027 pre-orders are now taken in the online order book, not on paper.</p>
@@ -112,6 +113,48 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
 <li>Tapped by mistake? Tap <b>Undo</b> on the message at the bottom of the screen.</li>
 </ol>
 
+<h2 id="en-7">Step 7. End-of-day sales report</h2>
+<ol>
+<li><b>You do not need to key CNY orders into the cashier POS.</b> The order app is the record.</li>
+<li>When you send the day's sales report to the group chat, add the CNY orders at the bottom, under <b>新年订单</b> and the date. List each CNY payment received that day by method (CDC, PayNow, cash), with the order number from the app and the amount.</li>
+<li><b>Pack the cash collected from CNY orders in a separate bag</b>, and put it into that day's sales pack.</li>
+</ol>
+<p>Example:</p>
+<pre>21 Tuas Roasted
+
+Date：23/1/2026
+Sales:$2331.6
+Paynow:$340.6
+CDC  ：$284
+Variance: $
+Grab food : $156.5
+Payment:$ 52
+Balance Cash: $1655
+
+煮了：
+鸭-18
+鸡 -12
+烧肉- 3
+叉烧- 5
+
+剩下:
+鸭-
+鸡-
+烧肉-
+叉烧-
+..........................
+
+新年订单:23/1/2026
+
+CDC付款：
+TS-001 - $78 （CDC)
+
+PAYNOW:
+TS-002 - $50 (Paynow)
+
+現錢
+TS-003 - $100 (现金）</pre>
+
 <h2>Good to know</h2>
 <ul>
 <li><b>Every order goes into the app</b>, including phone and WhatsApp orders. No paper order slips.</li>
@@ -132,7 +175,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
 
 <!-- ===================== 中文 ===================== -->
 <section data-zh lang="zh-Hans" hidden>
-<ul class="steps"><li><a href="#zh-1">1. 登录</a></li><li><a href="#zh-2">2. 接新订单</a></li><li><a href="#zh-3">3. 付款</a></li><li><a href="#zh-4">4. 查找或修改</a></li><li><a href="#zh-5">5. 网上订单</a></li><li><a href="#zh-6">6. 领取当天</a></li></ul>
+<ul class="steps"><li><a href="#zh-1">1. 登录</a></li><li><a href="#zh-2">2. 接新订单</a></li><li><a href="#zh-3">3. 付款</a></li><li><a href="#zh-4">4. 查找或修改</a></li><li><a href="#zh-5">5. 网上订单</a></li><li><a href="#zh-6">6. 领取当天</a></li><li><a href="#zh-7">7. 销售报告</a></li></ul>
 
 <h2>开始之前</h2>
 <p>所有2027新春预订现在都在网上订单系统登记，不再用纸本。</p>
@@ -204,6 +247,48 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
 <li>如果尚有余额，系统会提示 <b>尚有余额未付</b>。请按 <b>先收款</b>，记录付款后再标记已领取。</li>
 <li>按错了？按屏幕下方提示中的 <b>撤销</b>。</li>
 </ol>
+
+<h2 id="zh-7">第7步：每日销售报告</h2>
+<ol>
+<li><b>新春订单不用输入收银机（POS）。</b> 订单系统就是记录。</li>
+<li>每天把销售报告发到群组时，在最后加上新春订单：写 <b>新年订单</b> 和日期，再按付款方式（CDC、PayNow、现金）列出当天收到的每笔新春订单付款，写上系统里的订单编号和金额。</li>
+<li><b>新春订单收到的现金要另外装一个袋子</b>，再放进当天的销售款袋里。</li>
+</ol>
+<p>例子：</p>
+<pre>21 Tuas Roasted
+
+Date：23/1/2026
+Sales:$2331.6
+Paynow:$340.6
+CDC  ：$284
+Variance: $
+Grab food : $156.5
+Payment:$ 52
+Balance Cash: $1655
+
+煮了：
+鸭-18
+鸡 -12
+烧肉- 3
+叉烧- 5
+
+剩下:
+鸭-
+鸡-
+烧肉-
+叉烧-
+..........................
+
+新年订单:23/1/2026
+
+CDC付款：
+TS-001 - $78 （CDC)
+
+PAYNOW:
+TS-002 - $50 (Paynow)
+
+現錢
+TS-003 - $100 (现金）</pre>
 
 <h2>注意事项</h2>
 <ul>
