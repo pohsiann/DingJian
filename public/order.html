@@ -147,7 +147,7 @@ async function load(){
   M.items.forEach(i=>{qty[i.id]=0;opts[i.id]={}});
   $('#items').innerHTML=M.items.map(i=>'<div class="it" data-id="'+esc(i.id)+'"><div><b>'+esc(i.name)+'</b><small>'+esc(i.unit)+' · <span class="pr">'+money(i.price)+'</span></small></div>'
     +'<div class="step"><button type="button" data-d="-1" aria-label="Fewer '+esc(i.name)+'">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="More '+esc(i.name)+'">+</button></div>'
-    +(i.options?'<div class="opts" hidden><label><input type="checkbox" data-o="cut">Need cut 斩件</label><label><input type="checkbox" data-o="limbs">Need hand &amp; leg 要手脚</label></div>':'')+'</div>').join('');
+    +(i.options?'<div class="opts" hidden><label><input type="checkbox" data-o="cut">Need cut 斩件</label><label><input type="checkbox" data-o="head">Need head 要头</label><label><input type="checkbox" data-o="limbs">Need hand &amp; leg 要手脚</label></div>':'')+'</div>').join('');
   const h=location.hash.slice(1).toLowerCase();const o=M.outlets.find(x=>slug(x.name)===h);
   $('#outlet').innerHTML='<option value="">Choose outlet 选择门市…</option>'+M.outlets.map(x=>'<option>'+esc(x.name)+'</option>').join('');
   if(o){lockedOutlet=o.name;$('#outlet').value=o.name;$('#outletPick').hidden=true;$('#outletCard').hidden=false;$('#ocName').textContent=o.name+' outlet 门市';$('#ocAddr').textContent=o.address}

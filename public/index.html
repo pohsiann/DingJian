@@ -432,7 +432,7 @@ const payOf=o=>{const t=total(o),p=sumPays(paysOf(o));return p<=0?'Unpaid':p>=t-
 const isCut=i=>!!i.cut&&/^Cut/.test(i.cut);
 const label=i=>i.name+(i.unit?' ('+i.unit+')':'')+(isCut(i)?' · Need cut 斩件':'')+(i.head?' · Need head 要头':'')+(i.limbs?' · Need hand & leg 要手脚':'');
 const CUTS=['Cut 斩件','Not cut 不斩'];
-const EXTRAS=[['limbs','Need hand & leg 要手脚']];
+const EXTRAS=[['head','Need head 要头'],['limbs','Need hand & leg 要手脚']];
 const isBird=i=>/duck|chicken/i.test((i.group||'')+' '+(i.name||''));
 const itemsText=o=>(o.items||[]).filter(i=>i.qty>0).map(i=>i.qty+'× '+label(i)).join(', ');
 const isActive=o=>o.status!=='Cancelled';
