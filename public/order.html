@@ -138,7 +138,8 @@ const SLOTZH={'7–9am':'上午7–9点','9–11am':'上午9–11点','11am–1p
 const WK='日一二三四五六';
 let M=null,qty={},opts={},shot=null,lockedOutlet='';
 
-function fmtDate(s){const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' (周'+WK[dt.getDay()]+')'}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(s){const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return String(d).padStart(2,'0')+' '+MON[m-1]+' '+y+' (周'+WK[dt.getDay()]+')'}
 
 async function load(){
   try{

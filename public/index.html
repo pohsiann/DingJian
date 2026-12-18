@@ -367,7 +367,9 @@ const zhPart=s=>{const m=String(s||'').match(/[\u3400-\u9fff].*$/);return m?m[0]
 const UNIT_ZH={whole:'整只',half:'半只'};
 const itemEn=i=>enPart(i.name)+(i.unit?' ('+i.unit+')':'')+(isCut(i)?', cut':'')+(i.head?', with head':'')+(i.limbs?', with hand & leg':'');
 const itemZh=i=>(zhPart(i.name)||ZH[enPart(i.name)]||enPart(i.name))+(i.unit?'（'+(UNIT_ZH[i.unit]||i.unit)+'）':'')+(isCut(i)?'，斩件':'')+(i.head?'，要头':'')+(i.limbs?'，要手脚':'');
-const dateEn=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dmy=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return '';const[y,m,d]=s.split('-');return d+' '+MON[+m-1]+' '+y};
+const dateEn=s=>s?dmy(s):'';
 const dateZh=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return y+'年'+m+'月'+d+'日（周'+WK[new Date(y,m-1,d).getDay()]+'）'};
 function confirmMsg(o){const t=total(o),p=paidOf(o),bal=t-p,its=(o.items||[]).filter(i=>i.qty>0),addr=o.outlet?o.outlet+' — '+outletAddr(o.outlet):'';
   const en=['Hi '+(o.name||'there')+', your Ding Jian CNY 2027 order '+ono(o)+' is confirmed. We have received your payment of '+money(p)+'. Thank you!','',
@@ -436,7 +438,7 @@ const EXTRAS=[['head','Need head 要头'],['limbs','Need hand & leg 要手脚']]
 const isBird=i=>/duck|chicken/i.test((i.group||'')+' '+(i.name||''));
 const itemsText=o=>(o.items||[]).filter(i=>i.qty>0).map(i=>i.qty+'× '+label(i)).join(', ');
 const isActive=o=>o.status!=='Cancelled';
-const fmtDate=s=>{if(!s)return 'No date 无日期';const[y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' (周'+WK[dt.getDay()]+')'};
+const fmtDate=s=>{if(!s)return 'No date 无日期';const[y,m,d]=s.split('-').map(Number);return dmy(s)+' (周'+WK[new Date(y,m-1,d).getDay()]+')'};
 const slotIdx=s=>{const i=SLOTS.indexOf(s);return i<0?99:i};
 const cmp=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||slotIdx(a.slot)-slotIdx(b.slot)||(a.no||0)-(b.no||0);
 const ono=o=>{const c=codeOf(o.outlet);return (c?c+'-':'#')+String(o.no||0).padStart(3,'0')};
@@ -534,7 +536,7 @@ $('#clearSamples').addEventListener('click',e=>{
 function ordersTable(){
   const head=['Order no','Order date','Taken via','Taken by','Customer','Phone','Outlet','Pickup date','Time slot',...menu.map(label),'Other items','Need cut / head / hand & leg','Total','Paid','Balance','Payment','Payment history','Status','Notes'];
   const rows=filtered().map(o=>{const ids=menu.map(m=>m.id),other=(o.items||[]).filter(i=>!ids.includes(i.id));
-    return [ono(o),orderedOf(o),o.via||'',o.takenBy||'',o.name,o.phone,o.outlet,o.date,o.slot,...menu.map(m=>{const i=(o.items||[]).find(x=>x.id===m.id);return i?i.qty:''}),other.map(i=>i.qty+'x '+label(i)).join('; '),(o.items||[]).filter(i=>isCut(i)||i.head||i.limbs).map(i=>i.qty+'x '+label(i)).join('; '),total(o).toFixed(2),paidOf(o).toFixed(2),(total(o)-paidOf(o)).toFixed(2),payOf(o),paysOf(o).map(p=>(p.date||'no date')+' '+p.method+' '+(+p.amount).toFixed(2)).join('; '),o.status,o.notes]});
+    return [ono(o),orderedOf(o),o.via||'',o.takenBy||'',o.name,o.phone,o.outlet,dmy(o.date),o.slot,...menu.map(m=>{const i=(o.items||[]).find(x=>x.id===m.id);return i?i.qty:''}),other.map(i=>i.qty+'x '+label(i)).join('; '),(o.items||[]).filter(i=>isCut(i)||i.head||i.limbs).map(i=>i.qty+'x '+label(i)).join('; '),total(o).toFixed(2),paidOf(o).toFixed(2),(total(o)-paidOf(o)).toFixed(2),payOf(o),paysOf(o).map(p=>(p.date||'no date')+' '+p.method+' '+(+p.amount).toFixed(2)).join('; '),o.status,o.notes]});
   return [head,...rows];
 }
 $('#copyCsv').addEventListener('click',()=>{const t=ordersTable();copyTable(t,(t.length-1)+' orders copied — paste into Excel 订单已复制')});
@@ -544,8 +546,6 @@ $('#xlsx').addEventListener('click',()=>downloadXlsx(ordersTable(),'Orders'));
 $('#oSlot').innerHTML=SLOTS.map(s=>opt(s)).join('');
 $('#oOutlet').innerHTML='<option value="">Choose outlet…</option>'+OUTLETS.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[0])+' — '+esc(o[1])+'</option>').join('');
 $('#oStatus').innerHTML=STATUSES.map(s=>opt(s)).join('');
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const dmy=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return '';const[y,m,d]=s.split('-');return d+' '+MON[+m-1]+' '+y};
 function syncDates(){document.querySelectorAll('.dwrap').forEach(w=>{const i=w.querySelector('input'),s=w.querySelector('.dshow'),t=dmy(i.value);s.textContent=t||'DD MMM YYYY';s.classList.toggle('ph',!t)})}
 ['#oDate','#oOrdered','#pDay','#qDay'].forEach(sel=>{const i=$(sel),w=document.createElement('span');w.className='dwrap';i.before(w);w.append(i);const s=document.createElement('span');s.className='dshow';s.setAttribute('aria-hidden','true');w.append(s);['input','change','blur'].forEach(ev=>i.addEventListener(ev,syncDates))});
 function openOrder(id){
