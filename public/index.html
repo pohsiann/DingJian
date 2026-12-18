@@ -440,7 +440,8 @@ const fmtDate=s=>{if(!s)return 'No date 无日期';const[y,m,d]=s.split('-').map
 const slotIdx=s=>{const i=SLOTS.indexOf(s);return i<0?99:i};
 const cmp=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||slotIdx(a.slot)-slotIdx(b.slot)||(a.no||0)-(b.no||0);
 const ono=o=>{const c=codeOf(o.outlet);return (c?c+'-':'#')+String(o.no||0).padStart(3,'0')};
-const nextNo=out=>orders.filter(o=>(o.outlet||'')===(out||'')).reduce((m,o)=>Math.max(m,+o.no||0),0)+1;
+const FIRST_NO=801; // order numbers start at 801 at every outlet
+const nextNo=out=>orders.filter(o=>(o.outlet||'')===(out||'')).reduce((m,o)=>Math.max(m,+o.no||0),FIRST_NO-1)+1;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- toast ---------- */

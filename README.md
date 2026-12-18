@@ -43,7 +43,7 @@ Staff stay signed in for 30 days on each device. To sign everyone out (for examp
 
 ## Day-to-day
 
-- **New orders:** `+ New order`. Hotline orders taken by HQ still choose the collection outlet, so they get that outlet's number (for example `YS-004`).
+- **New orders:** `+ New order`. Hotline orders taken by HQ still choose the collection outlet, so they get that outlet's number (for example `YS-804`). Numbers start at 801 at every outlet.
 - **Payments:** tap **Pay** on an order, record the amount and method, and attach the screenshot. It shows as *To check* until HQ taps **Confirm received** on the Payments tab.
 - **WhatsApp order confirmed (HQ):** once HQ has confirmed every payment on an order as received, a green **WhatsApp: order confirmed** button appears on the order row, in the Payments tab and in the payment window. It opens WhatsApp with the customer's number and the order details filled in; HQ just presses Send. The order is marked *WhatsApp sent* (with who and when) and moves from New to Confirmed. Singapore numbers without +65 are fine. To find orders still waiting, set the Payments filter to **Ready to send WhatsApp**.
 - **Kitchen Preparation:** totals per day and outlet, plus the pickup schedule.
