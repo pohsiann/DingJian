@@ -17,7 +17,7 @@ http.createServer(async (req, res) => {
       const mod = await import(pathToFileURL(path.join(root, 'api', name + '.js')).href);
       return await mod.default(req, res);
     }
-    let file = path.join(root, 'public', url.pathname === '/' ? 'index.html' : url.pathname);
+    let file = path.join(root, 'public', url.pathname === '/' ? 'index.html' : ({ '/order': 'order.html', '/guide': 'guide.html' }[url.pathname] || url.pathname));
     if (!file.startsWith(path.join(root, 'public'))) throw new Error('bad path');
     const body = await fs.readFile(file);
     res.setHeader('Content-Type', TYPES[path.extname(file)] || 'application/octet-stream');

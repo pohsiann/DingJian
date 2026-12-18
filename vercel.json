@@ -37,6 +37,10 @@
     {
       "source": "/guide",
       "destination": "/guide.html"
+    },
+    {
+      "source": "/order",
+      "destination": "/order.html"
     }
   ]
 }

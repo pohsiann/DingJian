@@ -746,7 +746,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 $('#obAll').onclick=()=>{location.hash=view};
-$('#oLinks').innerHTML=OUTLETS.map(([n,a])=>{const st=BASE_URL+'login.html#'+slug(n),cu=BASE_URL+'order.html#'+slug(n);return '<tr><td><b>'+esc(n)+'</b><br><span class="mut">'+esc(a)+'</span></td><td><code>'+esc(st)+'</code><br><button class="ghost cp" data-u="'+esc(st)+'">Copy 复制</button></td><td><code>'+esc(cu)+'</code><br><button class="ghost cp" data-u="'+esc(cu)+'">Copy 复制</button></td></tr>'}).join('');
+$('#oLinks').innerHTML=(()=>{const cu=BASE_URL+'order';return '<tr><td><b>All outlets 所有门市</b><br><span class="mut">Customer chooses the outlet 顾客自选门市</span></td><td><span class="mut">—</span></td><td><code>'+esc(cu)+'</code><br><button class="ghost cp" data-u="'+esc(cu)+'">Copy 复制</button></td></tr>'})()+OUTLETS.map(([n,a])=>{const st=BASE_URL+'login.html#'+slug(n),cu=BASE_URL+'order.html#'+slug(n);return '<tr><td><b>'+esc(n)+'</b><br><span class="mut">'+esc(a)+'</span></td><td><code>'+esc(st)+'</code><br><button class="ghost cp" data-u="'+esc(st)+'">Copy 复制</button></td><td><code>'+esc(cu)+'</code><br><button class="ghost cp" data-u="'+esc(cu)+'">Copy 复制</button></td></tr>'}).join('');
 $('#oLinks').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copied 链接已复制')}catch(x){toast("Couldn't copy here — select the link and copy it 无法复制，请手动复制链接")}});
 
 function allPays(){
