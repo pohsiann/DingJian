@@ -369,7 +369,7 @@ const itemEn=i=>enPart(i.name)+(i.unit?' ('+i.unit+')':'')+(isCut(i)?', cut':'')
 const itemZh=i=>(zhPart(i.name)||ZH[enPart(i.name)]||enPart(i.name))+(i.unit?'（'+(UNIT_ZH[i.unit]||i.unit)+'）':'')+(isCut(i)?'，斩件':'')+(i.head?'，要头':'')+(i.limbs?'，要手脚':'');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const dmy=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return '';const[y,m,d]=s.split('-');return d+' '+MON[+m-1]+' '+y};
-const dateEn=s=>s?dmy(s):'';
+const WKEN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const dateEn=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return dmy(s)+' ('+WKEN[new Date(y,m-1,d).getDay()]+')'};
 const dateZh=s=>{if(!s)return '';const[y,m,d]=s.split('-').map(Number);return y+'年'+m+'月'+d+'日（周'+WK[new Date(y,m-1,d).getDay()]+'）'};
 function confirmMsg(o){const t=total(o),p=paidOf(o),bal=t-p,its=(o.items||[]).filter(i=>i.qty>0),addr=o.outlet?o.outlet+' — '+outletAddr(o.outlet):'';
   const en=['Hi '+(o.name||'there')+', your Ding Jian CNY 2027 order '+ono(o)+' is confirmed. We have received your payment of '+money(p)+'. Thank you!','',
@@ -438,7 +438,7 @@ const EXTRAS=[['head','Need head 要头'],['limbs','Need hand & leg 要手脚']]
 const isBird=i=>/duck|chicken/i.test((i.group||'')+' '+(i.name||''));
 const itemsText=o=>(o.items||[]).filter(i=>i.qty>0).map(i=>i.qty+'× '+label(i)).join(', ');
 const isActive=o=>o.status!=='Cancelled';
-const fmtDate=s=>{if(!s)return 'No date 无日期';const[y,m,d]=s.split('-').map(Number);return dmy(s)+' (周'+WK[new Date(y,m-1,d).getDay()]+')'};
+const fmtDate=s=>s?dateEn(s):'No date 无日期';
 const slotIdx=s=>{const i=SLOTS.indexOf(s);return i<0?99:i};
 const cmp=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||slotIdx(a.slot)-slotIdx(b.slot)||(a.no||0)-(b.no||0);
 const ono=o=>{const c=codeOf(o.outlet);return (c?c+'-':'#')+String(o.no||0).padStart(3,'0')};
