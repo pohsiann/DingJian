@@ -19,6 +19,8 @@ function rateLimit(req) {
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 const round2 = n => Math.round(n * 100) / 100;
 
+const FIRST_NO = 801; // first order number at every outlet
+
 export default async function handler(req, res) {
   try {
     onlyMethods(req, ['POST']);
@@ -78,9 +80,9 @@ export default async function handler(req, res) {
       });
     }
 
-    // Next running number for this outlet
+    // Next running number for this outlet. Numbers start at 801 (Tiffany, Dec 2026).
     const rows = await listColl('orders');
-    const no = rows.filter(r => r.data && r.data.outlet === outlet).reduce((m, r) => Math.max(m, +r.data.no || 0), 0) + 1;
+    const no = rows.filter(r => r.data && r.data.outlet === outlet).reduce((m, r) => Math.max(m, +r.data.no || 0), FIRST_NO - 1) + 1;
     const id = Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
     const order = {
       id, no, name, phone, date, slot, outlet, status: 'New',
